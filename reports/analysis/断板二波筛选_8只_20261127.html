@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>断板二波筛选·8只（11/27 收盘口径）</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  /* header */
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#ff5a5f,#a78bfa);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  /* hero */
+  .hero{padding:20px 0 6px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.red{color:#ffd0d1;border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.1)}
+  .chip.amber{color:#ffe4b3;border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.1)}
+  .chip.blue{color:#cfe0ff;border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.1)}
+  h1{font-size:27px;line-height:1.25;margin:0 0 8px;letter-spacing:-.5px}
+  h1 small{display:block;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:7px}
+  .verdict{margin:16px 0 0;padding:17px;border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(255,90,95,.14),rgba(167,139,250,.10) 55%,rgba(21,26,38,.9));
+    border:1px solid rgba(255,90,95,.25)}
+  .verdict .tag{font-size:11px;color:var(--amber);letter-spacing:1.5px;font-weight:700}
+  .verdict p{margin:7px 0 0;color:#ccd3e1;font-size:14px}
+  .verdict p b{color:#fff}
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 0}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+  .metric .k{font-size:10.5px;color:var(--dim);letter-spacing:.5px}
+  .metric .v{font-size:21px;font-weight:800;line-height:1.25;margin-top:2px}
+  .metric .v small{font-size:11px;font-weight:600;color:var(--muted)}
+  .metric.go .v{color:var(--up)} .metric.wait .v{color:var(--amber)}
+  .metric.no .v{color:var(--muted)}
+  /* sections */
+  section{margin:30px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+  .sec-no{font-size:11px;color:var(--dim);font-weight:700;letter-spacing:1px;padding-top:2px}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:-.2px}
+  .sec-sub{font-size:12.5px;color:var(--muted);margin:0 0 13px;padding-left:26px}
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;margin-bottom:10px}
+  .card.hl{border-color:rgba(255,90,95,.35);background:linear-gradient(165deg,rgba(255,90,95,.10),rgba(21,26,38,.9) 60%)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .nm{font-size:16px;font-weight:700;line-height:1.3}
+  .nm span{font-size:11.5px;color:var(--dim);font-weight:500;margin-left:5px}
+  .pill{flex:none;font-size:11px;padding:4px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .pill.go{color:#ffd6d7;background:rgba(255,90,95,.16);border:1px solid rgba(255,90,95,.4)}
+  .pill.wait{color:#ffe4b3;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.38)}
+  .pill.watch{color:#cfe0ff;background:rgba(79,140,255,.13);border:1px solid rgba(79,140,255,.34)}
+  .pill.drop{color:#a8b0bf;background:rgba(143,152,170,.12);border:1px solid rgba(143,152,170,.3)}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 0}
+  .t{font-size:10.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);
+    padding:2px 7px;border-radius:6px}
+  .kv3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px;
+    padding-top:11px;border-top:1px dashed var(--line)}
+  .kv3 .k{font-size:10px;color:var(--dim)}
+  .kv3 .v{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kv3 .v.up{color:var(--up)} .kv3 .v.down{color:var(--down)}
+  .why{font-size:12.5px;color:#b9c2d3;margin:9px 0 0}
+  /* bars */
+  .bars{margin-top:10px;display:grid;gap:6px}
+  .bar-row{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:8px}
+  .bar-row .lab{font-size:10.5px;color:var(--dim)}
+  .bar{height:5px;border-radius:999px;background:#20283a;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px}
+  .bar i.b2{background:linear-gradient(90deg,#ff5a5f,#a78bfa)}
+  .bar i.bd{background:linear-gradient(90deg,#22c55e,#4f8cff)}
+  .bar-row .num{font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  /* details */
+  details{border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:8px;overflow:hidden}
+  details[open]{background:var(--card2)}
+  summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;font-size:14px;font-weight:650}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{color:var(--dim);font-size:12px;transition:transform .2s}
+  details[open] summary .chev{transform:rotate(90deg)}
+  summary .code{color:var(--dim);font-weight:500;font-size:11.5px;margin-left:5px}
+  .dbody{padding:0 14px 14px;border-top:1px solid var(--line);margin-top:-1px;padding-top:12px}
+  .item{display:flex;gap:9px;margin-bottom:9px}
+  .item:last-child{margin-bottom:0}
+  .item .n{flex:none;width:19px;height:19px;border-radius:6px;background:var(--bg2);
+    border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700;
+    display:grid;place-items:center;margin-top:3px}
+  .item p{margin:0;font-size:13px;line-height:1.62;color:#cfd6e4}
+  .item p em{font-style:normal;color:#fff;font-weight:650}
+  .item p s{text-decoration:none;color:var(--up)}
+  .item p u{text-decoration:none;color:var(--down)}
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .tbl th{font-size:10.5px;color:var(--dim);font-weight:600;text-align:left;
+    padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:8px 6px;border-bottom:1px solid rgba(36,44,61,.6);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl .r{color:var(--up)} .tbl .g{color:var(--down)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
+  /* timeline */
+  .tl{position:relative;padding-left:22px;margin-top:12px}
+  .tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .step{position:relative;padding-bottom:16px}
+  .step:last-child{padding-bottom:0}
+  .step:before{content:"";position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--blue)}
+  .step.key:before{border-color:var(--up);box-shadow:0 0 0 3px rgba(255,90,95,.14)}
+  .step .h{font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .step .h small{font-size:10.5px;color:var(--dim);font-weight:500;margin-left:6px}
+  .step .b{font-size:12.5px;color:#b9c2d3}
+  /* rules */
+  .rules{display:grid;gap:7px;margin-top:10px}
+  .rule{display:flex;gap:8px;font-size:12.5px;color:#c2cad9;background:var(--bg2);
+    border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .rule b{color:#fff;font-weight:650}
+  .rule .m{flex:none;color:var(--amber)}
+  .rule.stop .m{color:var(--down)}
+  .note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:9px}
+  .warn{border-left:2px solid var(--amber);padding:2px 0 2px 11px;font-size:12.5px;
+    color:#c9cfdb;margin-top:11px}
+  /* bottom bar */
+  .bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(11,14,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+  .bottom .wrap{display:flex;gap:8px}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:700;
+    padding:11px 8px;border-radius:12px;border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn.primary{background:linear-gradient(135deg,#ff5a5f,#e0454a);border-color:transparent;color:#fff}
+  footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11px;color:var(--dim);line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand">
+    <div class="logo">断</div>
+    <div><b>断板二波筛选</b><span>8 只候选 · 逐只二次筛选</span></div>
+  </div>
+  <div class="date">数据截至<br>2026-11-27 收盘</div>
+</div></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip red">情绪 91 · 亢奋</span>
+      <span class="chip">涨停 200 / 炸板 41 / 跌停 0</span>
+      <span class="chip">2 板 ×3 · 1 板 ×5</span>
+    </div>
+    <h1>整组只做一只
+      <small>其余 7 只是“反抽撞套牢区”，不是“主升洗盘”</small>
+    </h1>
+
+    <div class="verdict">
+      <div class="tag">核心判断</div>
+      <p>8 只全部是 <b>11-17～11-20 暴跌后的 4-6 日反抽票</b>（7 只距 11 月上旬高点仍有 -5.4%～-46%，只有青山纸业创区间新高）。11-27 的断板是反抽撞上 11-19/20 套牢区下沿——<b>不是洗盘</b>。情绪 91＋“防兑现”的窗口里，只做 <b>福达股份</b> 的回踩（≤2%），岳阳林纸备选，其余 6 只 0 仓位。</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric go"><div class="k">值得低吸</div><div class="v">1 <small>只</small></div></div>
+      <div class="metric wait"><div class="k">等回踩</div><div class="v">1 <small>只</small></div></div>
+      <div class="metric no"><div class="k">观察/放弃</div><div class="v">6 <small>只</small></div></div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section id="how-read">
+    <div class="sec-head"><div class="sec-no">01</div><h2>这份页在讲什么</h2></div>
+    <p class="sec-sub">口径、评分含义、怎么用结论</p>
+
+    <div class="card">
+      <div class="nm">断板口径</div>
+      <p class="why">涨停日 S（11-26）的下一交易日 F（11-27）未再出现在涨停池，即“断板”。本组 8 只全部是 <b>最新断板</b>（S=11-26 → F=11-27）。所有指标只用 F 日收盘及之前，不含 11-30 之后任何数据。</p>
+      <div class="kv3">
+        <div><div class="k">涨停日</div><div class="v">11-26</div></div>
+        <div><div class="k">断板日</div><div class="v">11-27</div></div>
+        <div><div class="k">可用窗口</div><div class="v">11-30</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="nm">两个分数怎么读</div>
+      <p class="why"><b>二波分</b>＝承接 30／量能 20／身位 20／题材 15／资金 15；<b>低吸分</b>＝位置 50／回撤 20／换手 30。两者都是<b>启发式评分，不是概率</b>。本页另给了按“3 日内再涨停/有效突破”重排的二波名次，和按“位置/承接/止损距离”重排的低吸名次——两套名次不同时，以前者看空间、后者看赔率。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:75%"></i></div><span class="num">0-100</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:50%"></i></div><span class="num">0-50</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="nm">同类基准＝你的期望值锚</div>
+      <p class="why">每个候选都有“近 90 日同板数 × 同断板幅度”的历史样本（n／3 日再涨停率／3 日中位收益），按 F 收盘买、3 日后收盘卖。<b>本组基准只有 9.1%～17.1% 的 3 日再涨停率，中位数 -1.14%～-3.62%</b>——二波本身就是低概率事件，所以只有赔率 ≥3:1 的那一只值得 2% 仓。</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th>代码</th><th>同类 n</th><th>3 日再涨停</th><th>3 日中位</th></tr>
+        <tr><td>600229</td><td class="n">111</td><td class="n r">17.1%</td><td class="n g">-3.59%</td></tr>
+        <tr><td>600963</td><td class="n">1225</td><td class="n">11.7%</td><td class="n g">-1.96%</td></tr>
+        <tr><td>600103</td><td class="n">80</td><td class="n">12.5%</td><td class="n g">-3.62%</td></tr>
+        <tr><td>603166</td><td class="n">426</td><td class="n">10.3%</td><td class="n g">-2.70%</td></tr>
+        <tr><td>600227</td><td class="n">80</td><td class="n">12.5%</td><td class="n g">-3.62%</td></tr>
+        <tr><td>002639</td><td class="n">1225</td><td class="n">11.7%</td><td class="n g">-1.96%</td></tr>
+        <tr><td>600629</td><td class="n">1225</td><td class="n">11.7%</td><td class="n g">-1.96%</td></tr>
+        <tr><td>600127</td><td class="n">850</td><td class="n">9.1%</td><td class="n g">-1.14%</td></tr>
+      </table></div>
+      <p class="note">注意：城市传媒的 17.1% 是组内最高，但中位 -3.59% 同样最低——高胜率来自 2 板小幅断板样本，赔率反而更差。</p>
+    </div>
+
+    <div class="card">
+      <div class="nm">三个结论标签</div>
+      <div class="rules">
+        <div class="rule"><span class="m">●</span><div><b>值得低吸</b>：位置可接受、承接有实证、赔率 ≥3:1，给 2% 仓，只做回踩。</div></div>
+        <div class="rule"><span class="m">◐</span><div><b>等回踩</b>：止损近但空间小，只有回到带内且缩量才动手，1-2 日窗口。</div></div>
+        <div class="rule stop"><span class="m">○</span><div><b>只观察 / 放弃</b>：观察＝留价但 0 仓位；放弃＝连价都不留，任何反弹不参与。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="why">
+    <div class="sec-head"><div class="sec-no">02</div><h2>为什么整组只能做一只</h2></div>
+    <p class="sec-sub">三个结构性事实，决定了这不是“二波起点”</p>
+
+    <div class="card">
+      <div class="nm">① 结构：全部是 V 型反抽的第 4-6 天</div>
+      <p class="why">25 日收盘轨迹复算：11-10～11-13 见高点 → 11-17～11-20 暴跌 → 11-23/24 起反弹 → 11-25/26 涨停 → 11-27 断板。<b>涨停出现在反抽的第 4-5 天，断板出现在第 5-6 天</b>。只有青山纸业是真突破（创 60 日新高，20 日 +49%），其余 7 只距 11 月上旬高点还有 -5.4%～-46%。</p>
+      <div class="scroll"><table class="tbl">
+        <tr><th>标的</th><th>11 月上旬高</th><th>11-20 低</th><th>11-27 收</th><th>距前高</th></tr>
+        <tr><td>城市传媒</td><td class="n">6.59</td><td class="n">4.86</td><td class="n">6.04</td><td class="n g">-8.4%</td></tr>
+        <tr><td>岳阳林纸</td><td class="n">4.11</td><td class="n">3.06</td><td class="n">3.53</td><td class="n g">-14.1%</td></tr>
+        <tr><td>青山纸业</td><td class="n">4.16</td><td class="n">2.79</td><td class="n">4.06</td><td class="n r">新高</td></tr>
+        <tr><td>福达股份</td><td class="n">11.84</td><td class="n">8.93</td><td class="n">11.20</td><td class="n g">-5.4%</td></tr>
+        <tr><td>雪人集团</td><td class="n">16.10</td><td class="n">11.47</td><td class="n">12.97</td><td class="n g">-19.4%</td></tr>
+        <tr><td>华建集团</td><td class="n">16.51</td><td class="n">11.89</td><td class="n">13.43</td><td class="n g">-18.7%</td></tr>
+        <tr><td>金健米业</td><td class="n">11.19</td><td class="n">7.95</td><td class="n">9.14</td><td class="n g">-18.3%</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="nm">② 压力：断板正好发生在 11-19/20 套牢区下沿</div>
+      <p class="why">“突破断板日高点”在这组几乎没有区分度：5 只 1 板票收盘都在当日振幅 75%～97%，距断板日高点只有 0.2%～1.2%。真正卡住它们的是 11-19/20 暴跌留下的密集套牢：雪人 13.07、华建 14.04、金健 9.80、岳阳 3.65、福达 11.31。<b>看突破，要看这几个价，不是看昨天的高点。</b></p>
+    </div>
+
+    <div class="card">
+      <div class="nm">③ 情绪：91 分是兑现窗口，不是起涨窗口</div>
+      <p class="why">11-27 涨停家数创阶段高位、跌停仅 1 家，属普涨一致性高潮。这种位置的规律不是“强者更强”，而是<b>次日高开分歧、高位股先兑现</b>。所以本组一律不追高开、只做回踩，且总仓不新增。</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="rank">
+    <div class="sec-head"><div class="sec-no">03</div><h2>8 只横向排序</h2></div>
+    <p class="sec-sub">二波看空间，低吸看赔率，两套名次分开看</p>
+
+    <div class="card hl">
+      <div class="card-top">
+        <div class="nm">603166 福达股份<span>1 板 · 人形机器人</span></div>
+        <div class="pill go">值得低吸</div>
+      </div>
+      <div class="tags"><span class="t">二波 #1</span><span class="t">低吸 #1</span><span class="t">断板日创新高</span><span class="t">主线净流入 246.7 亿</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v up">+5.46%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">86%</div></div>
+        <div><div class="k">换手</div><div class="v">7.69%</div></div>
+      </div>
+      <p class="why">唯一“断板日继续涨＋收 86%＋换手未过热”的组合，7 日内 2 涨停＋一次 -8.79% 深洗。到 11.84 只差 5.6%。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:70.3%"></i></div><span class="num">70.3</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:60%"></i></div><span class="num">30</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600963 岳阳林纸<span>1 板 · 组织变革</span></div>
+        <div class="pill wait">等回踩</div>
+      </div>
+      <div class="tags"><span class="t">二波 #6</span><span class="t">低吸 #2</span><span class="t">唯一机构净买</span><span class="t">缩量 1.24×</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v up">+1.15%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">75%</div></div>
+        <div><div class="k">换手</div><div class="v">4.79%</div></div>
+      </div>
+      <p class="why">机构净买 4,918 万、止损只 -2.1%，但 MA20 下方、上方 3.4% 就到套牢区，空间太小。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:72%"></i></div><span class="num">72</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:60%"></i></div><span class="num">30</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600103 青山纸业<span>2 板 · 光模块</span></div>
+        <div class="pill drop">放弃</div>
+      </div>
+      <div class="tags"><span class="t">二波 #2</span><span class="t">低吸 #7</span><span class="t">净卖 2.18 亿</span><span class="t">换手 35.11%</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v down">-2.40%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">62%</div></div>
+        <div><div class="k">距 MA10</div><div class="v up">+15.41%</div></div>
+      </div>
+      <p class="why">4 天 3 板＋31 亿成交＋CPO 真主线，二波概率组内第 2；但 35% 换手＋龙虎榜净卖 2.18 亿，赔率完全不匹配。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:70.5%"></i></div><span class="num">70.5</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:46%"></i></div><span class="num">23</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600229 城市传媒<span>2 板 · AIGC</span></div>
+        <div class="pill watch">只观察</div>
+      </div>
+      <div class="tags"><span class="t">二波 #3</span><span class="t">低吸 #6</span><span class="t">系统二波分最高 74.5</span><span class="t">一字炸板</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v up">+1.51%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">46%</div></div>
+        <div><div class="k">距 MA5</div><div class="v up">+10.54%</div></div>
+      </div>
+      <p class="why">一字开 6.55 炸到 5.61、收 6.04，打板盘全套在 6.55；6.59 双顶压着，距现价 +8.4% 才有意义。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:74.5%"></i></div><span class="num">74.5</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:40%"></i></div><span class="num">20</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600227 赤天化<span>2 板 · 尿素</span></div>
+        <div class="pill drop">放弃</div>
+      </div>
+      <div class="tags"><span class="t">二波 #4</span><span class="t">低吸 #5</span><span class="t">涨停日净卖 1.30 亿</span><span class="t">换手 28.02%</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v down">-1.41%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">56%</div></div>
+        <div><div class="k">振幅</div><div class="v">12.1%</div></div>
+      </div>
+      <p class="why">11-26 涨停当天龙虎榜就净卖 1.3 亿（游资 -6,110 万）——最硬的负面证据，R:R 4.9 是假象。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:64.7%"></i></div><span class="num">64.7</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:66%"></i></div><span class="num">33</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">002639 雪人集团<span>1 板 · 冰雪产业</span></div>
+        <div class="pill watch">只观察</div>
+      </div>
+      <div class="tags"><span class="t">二波 #5</span><span class="t">低吸 #4</span><span class="t">收位 97%</span><span class="t">卡在 13.07 下方</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v up">+2.77%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">97%</div></div>
+        <div><div class="k">换手</div><div class="v">19.21%</div></div>
+      </div>
+      <p class="why">单日承接最强、长下影 8.2%，但 MA10 下方，13.00 高点正好卡在 11-19 收盘 13.07 下沿。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:59.7%"></i></div><span class="num">59.7</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:60%"></i></div><span class="num">30</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600629 华建集团<span>1 板 · 工程设计</span></div>
+        <div class="pill watch">只观察</div>
+      </div>
+      <div class="tags"><span class="t">二波 #7</span><span class="t">低吸 #3</span><span class="t">低吸分最高 50</span><span class="t">换手仅 3.08%</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v up">+2.68%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">83%</div></div>
+        <div><div class="k">距 MA5</div><div class="v">+4.76%</div></div>
+      </div>
+      <p class="why">位置最好、止损最近，但 3.08% 换手＝抛压小也买盘小，无量票要涨停需要外部催化。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:58%"></i></div><span class="num">58</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:100%"></i></div><span class="num">50</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="nm">600127 金健米业<span>1 板 · 粮油龙头</span></div>
+        <div class="pill drop">放弃</div>
+      </div>
+      <div class="tags"><span class="t">二波 #8</span><span class="t">低吸 #8</span><span class="t">换手 38.65%</span><span class="t">游资一日反手</span></div>
+      <div class="kv3">
+        <div><div class="k">断板幅</div><div class="v down">-2.87%</div></div>
+        <div><div class="k">收盘位置</div><div class="v">58%</div></div>
+        <div><div class="k">距 60 日高</div><div class="v down">-46.4%</div></div>
+      </div>
+      <p class="why">11-26 净买 2.52 亿 → 11-27 净卖 1.92 亿（游资 -1.39 亿），6 日换手累计 144.6%，纯接盘风险。</p>
+      <div class="bars">
+        <div class="bar-row"><span class="lab">二波分</span><div class="bar"><i class="b2" style="width:58%"></i></div><span class="num">58</span></div>
+        <div class="bar-row"><span class="lab">低吸分</span><div class="bar"><i class="bd" style="width:96%"></i></div><span class="num">48</span></div>
+      </div>
+    </div>
+
+    <div class="warn">两类必须分开：<b>二波强但位置高</b>＝青山、城市传媒（不做）；<b>位置好但二波弱</b>＝华建、岳阳（只小仓低吸，不给二波预期）。赤天化和金健看似“回踩位”，实际筹码已烂，直接放弃。</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="detail">
+    <div class="sec-head"><div class="sec-no">04</div><h2>逐只 7 项</h2></div>
+    <p class="sec-sub">断板性质 / 承接 / 位置筹码 / 题材身位 / 资金 / 二波路径 / 结论</p>
+
+    <details open>
+      <summary>603166 福达股份<span class="code">1 板 · 机器人</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：开 10.73、低 10.43、高 11.33（创 5 日新高）、收 11.20（+5.46%），收位 86%、下影 6.9%。断板日继续上涨并收高位＝<s>强势换手</s>，不是退潮。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：唯一“涨幅为正＋收位 86%＋换手 7.69% 未过热（1.87×）”的组合。7 日内 11-23 涨停→11-24 +7.74%→11-25 -8.79% 深洗→11-26 再涨停，筹码已换手充分。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +7.96%（MA5=10.374）、MA10 +10.13%、MA20 +7.7%。上方 11.31 / 11.84 / 12.05 三层压力，距 60 日高 -7.1%，不算高位。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：人形机器人＝当日第一主线（14 家涨停），机器人概念板块净流入 246.7 亿，汽车零部件净 +28.7 亿。1 板身位，属主线内补涨、非龙头。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 龙虎榜净 +1,647 万（游资 +1,191 万、机构 0）；11-27 涨 5.46% 未达 7% 上榜线，无记录属正常缺失。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：站上 11.33 且机器人板块 ≥5 家涨停 → 11.84 / 12.05。<s>证伪</s>：收在 10.43 下方，或板块涨停 <5 家。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<s>值得低吸</s>。带 10.43-10.58、止损 10.22（-2.7%）、目标 11.33 / 11.84（+7.9% / +12.7%），R:R 2.9 / 4.7，仓位 2%，1-3 日窗口，只做回踩不追突破。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600963 岳阳林纸<span class="code">1 板 · 组织变革</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：开 3.54、高 3.57、低 3.41、收 3.53，收位 75%，换手 4.79%（1.24×）、成交 2.94 亿（1.23×）。缩量窄幅＝主动洗盘特征，无放量派发。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：下影只 0.12（3.4%），收在 75%，是组内最干净的一天；但 4.79% 换手说明是“没人卖”，不是“有人买”。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +6.39%、MA10 +5.59%，但在 MA20 之下（-3.4%）；3.65-3.87 密集套牢在头上，60 日高 4.22。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：组织变革／央企改革，题材孤立；造纸印刷板块 #295、净 -2.4 亿（板块涨但资金流出）。1 板，身位最低。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 龙虎榜净 +4,918 万、机构 +1,093 万、净买率 20.4%——组内唯一有机构净买的票；11-27 涨幅 1.15% 未上榜。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：放量过 3.57 → 3.65-3.72。<s>证伪</s>：破 3.41，或造纸板块资金继续流出。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<s>等回踩</s>。带 3.41-3.48、止损 3.34（-2.1%）、目标 3.57 / 3.72，R:R 1.2 / 2.6，2%，1-2 日，高开 >3.60 不追。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600103 青山纸业<span class="code">2 板 · 光模块</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：高 4.24 创 60 日新高后砸到 3.76，收 4.06（-2.40%），振幅 11.8%、换手 35.11%、成交 31.17 亿。高位冲高回落＋天量＝兑现。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：收位 62%、下影 7.4% 看似能接，但 35.11% 换手（5 日均 24.40%）把接盘换了一遍；11-27 龙虎榜净卖 2.18 亿，承接被证伪。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +7.01%、MA10 +15.41%（组内最高）、MA20 +24.3%，距 60 日高仅 -4.2%。20 日从 2.79 到 4.16（+49%），无上方套牢也无支撑。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：CPO 是真主线（板块 #20、+12.68%、净 +310.7 亿），但主业板块造纸印刷净 -2.4 亿。4 天 3 板，身位最高。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 净 +3,971 万（游资 +6,897 万）→ 11-27 净 -21,776 万（游资 -3,817 万），一日反手，明确派发。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：守住 3.94（MA5）再站 4.16 → 4.24。<s>证伪</s>：破 3.76，或 CPO 退潮。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<s>放弃</s>。二波概率组内第 2（前高只差 4.4%、31 亿流动性、板块真强），但赔率完全不匹配；CPO 若续强，换板块内未加速的低位票。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600229 城市传媒<span class="code">2 板 · AIGC</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：11-27 开 6.55＝涨停价（一字开），砸到 5.61（较开盘 -14.3%），收 6.04，振幅 15.8%。<u>一字炸板后的主动兑现</u>，不是洗盘。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：收位仅 46%、实体阴线 -7.8%，换手 13.14%（2.68×）、成交 5.32 亿（2.05×），放量长阴＝承接差。11-30 守 5.61 才有讨论价值。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +10.54%（组内第 2 高）、MA10 +12.21%。6.55 打板盘＋11-10 收盘 6.59＋60 日高 7.06 三层压力叠在头上。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：AIGC 不在当日五大主线（机器人 14／算力租赁 13／半导体设备 9／昇腾 8／算力 4），文化传媒未进资金榜前 60。2 板身位居中。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 净 +2,455 万（游资 +1,322 万、机构 0）；11-27 振幅 15.8% 未进前 5，无记录＝缺失，13.14% 换手的对手方无法识别。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：站回 5.95 且 30 分钟不破 5.90 → 6.55。<s>证伪</s>：收在 5.61 下方，或 AIGC 当日无新增涨停。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<u>只观察</u>。带 5.61-5.72（距现价 -5.3%～-7.1%），回踩到位往往已是破 5.95 平台，不主动买；11-30 若一字涨停 6.64 买不到，直接放弃当日。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600227 赤天化<span class="code">2 板 · 尿素</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：开 3.51、高 3.69、低 3.26、收 3.50（-1.41%），振幅 12.1%，换手 28.02%（2.26×）。2 板后剧烈换手收中位，多空对砍。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：收位 56%，下影 6.9% 但上影 5.1%，上下影对称＝无方向。11-30 守 3.26 才谈承接。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +8.43%、MA20 +11.4%。60 日高 5.45（9 月），上方 3.6-5.45 是三个月套牢区，距 60 日高 -35.8%，空间被压死。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：尿素／煤化工，化学原料 #266、+4.93% 但净 -1.0 亿（涨而资金流出）。2 板，题材孤立。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 涨停日龙虎榜净 -13,004 万（游资 -6,110 万）——涨停当天就被净卖 1.3 亿，组内最硬负面证据。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：放量过 3.69 且尿素/化工品有催化 → 3.85。<s>证伪</s>：破 3.26。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<s>放弃</s>。R:R 看着有 4.9（3.275→3.69），但主力涨停日已在出货，高 R:R 是假象。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>002639 雪人集团<span class="code">1 板 · 冰雪</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：开 12.80、低 11.91、高 13.00、收 12.97（+2.77%），收位 97%、下影 8.2%。盘中被砸 8.6% 后拉回最高附近，单日承接最强，但发生在 -28.8% 下跌后的第 2 根反抽。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：收位 97% 组内第一，但换手 19.21%（1.78×）、成交 15.82 亿（1.60×），强承接伴随大换手＝有资金也在出货。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +5.36%，但在 MA10 之下（-0.33%）、MA20 -7.2%。13.07 是 11-19 跌停日收盘，13.00 的高点正好卡在其下方，13.07-14.5 密集套牢。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：冰雪产业，季节性，旅游酒店板块 #458、-1.26%、净 -1.5 亿，无板块资金。1 板。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：无龙虎榜——换手 19.21% 差 0.79pct 未达深市 20% 阈值、振幅 8.6%＜15%、涨幅 2.77%＜7%，属正常缺失，<b>不能推断“无主力”</b>。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：先过 13.07 缺口位，再看 13.57。<s>证伪</s>：破 11.91，或冰雪概念无跟随。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<u>只观察</u>。带 11.91-12.15、止损 11.67；除非 11-30 缩量（<12%）回踩带内不破且板块有跟随，否则 0 仓位。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600629 华建集团<span class="code">1 板 · 工程设计</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：开 13.20、低 12.74、高 13.57、收 13.43（+2.68%），收位 83%，换手仅 3.08%（1.38×）、成交 4.68 亿。缩量上涨＝抛压小，但买盘也小。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：收位 83%、下影 5.1% 不错；3.08% 换手意味着没有资金进场，“无人问津式上涨”，承接无法验证。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +4.76%（组内最低）、MA10 -1.12%、MA20 -3.3%。上方 14.04 / 14.17 / 15.60，距 60 日高 -32.5%，套牢极重。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：工程设计／上海国资，工程建设 #145、-0.26%、净 +3.9 亿（板块走平）。1 板，题材孤立。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：无龙虎榜（换手 3.08% 远离阈值），资金项全部缺失；3.08% 换手本身说明无主力痕迹。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：必须放量（换手 >6%）站上 13.57 才有 14.04。<s>证伪</s>：破 12.74。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<u>只观察</u>。位置组内最好、止损最近（12.49，-2.0%），但无量票要涨停需外部催化，1-3 日窗口概率最低。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>600127 金健米业<span class="code">1 板 · 粮油</span><span class="chev">›</span></summary>
+      <div class="dbody">
+        <div class="item"><div class="n">1</div><p><em>断板性质</em>：平开 9.41、高 9.55、低 8.57（-8.9%）、收 9.14（-2.87%），收位 58%、换手 38.65%、成交 22.23 亿。平开低走＋天量＝高位派发。</p></div>
+        <div class="item"><div class="n">2</div><p><em>承接质量</em>：6 个交易日换手 20.31／22.11／18.20／23.78／21.56／38.65%，累计 144.6%，筹码整体换手 1.5 遍，没有稳定承接方。</p></div>
+        <div class="item"><div class="n">3</div><p><em>位置筹码</em>：距 MA5 +3.21%（看着最近），但 MA20 -4.4%、60 日高 17.05（-46.4%）。9.80 / 10.95 / 11.19 层层套牢，是“位置近但结构烂”。</p></div>
+        <div class="item"><div class="n">4</div><p><em>题材身位</em>：粮油／粮食安全，孤立，无对应板块资金。1 板。</p></div>
+        <div class="item"><div class="n">5</div><p><em>资金</em>：11-26 净 +25,179 万（游资 +8,959 万、净买率 20.1%）→ 11-27 净 -19,156 万（游资 -13,943 万），游资一日反手清仓。</p></div>
+        <div class="item"><div class="n">6</div><p><em>二波路径</em>：缩量到 20% 以下并站回 9.41。<s>证伪</s>：破 8.57。</p></div>
+        <div class="item"><div class="n">7</div><p><em>结论</em>：<s>放弃</s>。38.65% 换手＋游资 -1.39 亿＝纯接盘风险，R:R 1.9 也最差。</p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5 -->
+  <section id="ops">
+    <div class="sec-head"><div class="sec-no">05</div><h2>怎么操作</h2></div>
+    <p class="sec-sub">11-30（周一）一天的时间表，照做即可</p>
+
+    <div class="card">
+      <div class="tl">
+        <div class="step">
+          <div class="h">盘前 08:30-09:15<small>筛掉不该做的日子</small></div>
+          <div class="b">看三件事：隔夜美股/亚太、机器人板块是否有新增涨停前排、是否有个股公告。若上证高开预期 >1.5%，仓位全部砍半；若机器人板块无前排，福达也不做。</div>
+        </div>
+        <div class="step key">
+          <div class="h">集合竞价 09:15-09:25<small>只判断，不下单</small></div>
+          <div class="b">福达竞价 10.85-11.20＝正常，等开盘回踩；11.20-11.54＝偏强，只在 10.43-10.58 才买；&gt;11.54＝不参与；&lt;10.43＝观察 15 分钟不收回则放弃。</div>
+        </div>
+        <div class="step key">
+          <div class="h">盘中 09:30-10:30<small>唯一的买入窗口</small></div>
+          <div class="b">价格进入带内且分时不破下沿才买，一次成交、不分批摊低。福达 10.43-10.58；岳阳 3.41-3.48 且半日换手 &lt;3.5%。10:30 前两只都没触发，当日就空仓。</div>
+        </div>
+        <div class="step">
+          <div class="h">尾盘 14:30-14:55<small>补一次机会</small></div>
+          <div class="b">若收在带的上沿附近、且量能缩到前一日 70% 以下，可买（次日 T 卖出）。量不缩不买——放量收在带上沿往往是次日低开的前兆。</div>
+        </div>
+        <div class="step">
+          <div class="h">次日 T+1<small>只做一件事：执行</small></div>
+          <div class="b">到 11.33 减半、到 11.84 清；破 10.22 无条件走。高开 &gt;3% 但不封板，减半。不因为“再等等”而改变计划。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="nm">买入触发表</div>
+      <div class="scroll"><table class="tbl">
+        <tr><th>标的</th><th>触发价</th><th>仓位</th><th>止损 / 失效</th></tr>
+        <tr><td>603166 福达</td><td class="n">10.43-10.58<br><span class="note">首 30 分钟不破 10.43</span></td><td class="n">2%</td><td>10.22；收 10.43 以下失效</td></tr>
+        <tr><td>603166 福达</td><td class="n">高开 &gt;11.54</td><td class="n">0</td><td>不追，等 11.00-11.10 再看</td></tr>
+        <tr><td>600963 岳阳</td><td class="n">3.41-3.48<br><span class="note">半日换手 &lt;3.5%</span></td><td class="n">2%</td><td>3.34；高开 &gt;3.60 不追</td></tr>
+        <tr><td>002639 雪人</td><td class="n">12.15-12.40</td><td class="n">2% 试</td><td>11.67；无板块跟随则不买</td></tr>
+        <tr><td>600629 华建</td><td class="n">换手 &gt;6% 站 13.57</td><td class="n">2% 试</td><td>12.49</td></tr>
+        <tr><td>600229 城市传媒</td><td class="n">5.61-5.72</td><td class="n">0</td><td>只记录，不买</td></tr>
+        <tr><td>600103 / 600227 / 600127</td><td class="n">任意反弹</td><td class="n">0</td><td>持有则 4.10／3.55／9.30 减，破 3.76／3.26／8.57 清</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="nm">纪律（比选股重要）</div>
+      <div class="rules">
+        <div class="rule"><span class="m">1</span><div><b>单票 ≤2%，本组 ≤4%</b>（福达 2% ＋ 岳阳 2%）。不新增总仓，从现有仓位置换。</div></div>
+        <div class="rule"><span class="m">2</span><div><b>只做回踩、不做突破追高</b>。情绪 91 的位置，追高的期望值是负的。</div></div>
+        <div class="rule stop"><span class="m">3</span><div><b>破断板日低点即止损</b>，不等收盘确认。福达 10.43 / 岳阳 3.41 / 雪人 11.91 / 华建 12.74。</div></div>
+        <div class="rule stop"><span class="m">4</span><div><b>不接一字、不接秒板、ST 不参与</b>。福达若一字涨停 12.32，当日直接放弃。</div></div>
+        <div class="rule stop"><span class="m">5</span><div><b>连续两笔止损当天停手</b>，不做“回本单”。</div></div>
+      </div>
+      <div class="warn"><b>组合级失效（任一成立，当日全部触发作废）</b>：上证高开 &gt;1.5% 后 30 分钟翻绿；按同口径涨停家数较 11-27 腰斩（≈100 家以下）；机器人板块涨停 &lt;5 家。</div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="gap">
+    <div class="sec-head"><div class="sec-no">06</div><h2>数据缺口与不确定性</h2></div>
+    <p class="sec-sub">哪些结论是硬的，哪些只是推断</p>
+
+    <div class="card">
+      <div class="rules">
+        <div class="rule"><span class="m">!</span><div><b>5m 分时缺失</b>：11-27 缓存仅 48 条 5m，早盘/尾盘资金结构无法验证；“下影、收盘位置”全部由日线 OHLC 推断。</div></div>
+        <div class="rule"><span class="m">!</span><div><b>龙虎榜 5/8 缺失属正常</b>：城市（振幅未进前 5）、雪人（换手差 0.79pct）、华建（3.08%）、福达（涨 5.46%）、岳阳（1.15%）均未达上榜阈值，<b>不能据此说“无主力”</b>。青山 -2.18 亿、金健 -1.92 亿、赤天化 -1.30 亿是实数。</div></div>
+        <div class="rule"><span class="m">!</span><div><b>涨跌停口径不一致</b>：本页沿用表格的 200/41/0；按涨停价精确复算全市场（含 ST/北交所）为 <b>437/68/1</b>。情绪 91 的分位若与 200 口径绑定，两者不可同表引用。</div></div>
+        <div class="rule"><span class="m">!</span><div><b>开板次数/封单缺失</b>：炸板池为空表，无法判断 11-26 封板质量；8 只从 OHLC 看均为换手板（无一一字）。</div></div>
+        <div class="rule"><span class="m">!</span><div><b>题材归属冲突</b>：福达风险列写“同题材涨停 ≤2 家”，但当日人形机器人 14 家涨停、板块净流入 246.7 亿——应为细分标签 vs 一级主线口径差异，本页按“主线内补涨”处理。</div></div>
+        <div class="rule"><span class="m">!</span><div><b>个股消息面未核</b>：赤天化、金健是否有个股公告未查交易所原文；尿素、粮油现货价格未取。</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="nm">两条假设与证伪条件</div>
+      <p class="why"><b>假设 A</b>：断板＝反抽遇阻而非洗盘。<br>证伪：11-30 有 ≥4 只收复断板日高点且不缩量 → 改判洗盘。<br><br><b>假设 B</b>：福达的机器人主线 11-30 延续。<br>证伪：机器人涨停 &lt;5 家，或板块龙头断板 → 福达二波前提消失，当日不买。</p>
+    </div>
+
+    <footer>
+      数据来源：本地日线（前复权）／龙虎榜／板块资金流，时点 2026-11-27 收盘。二波分、低吸分为系统启发式评分，非概率；同类基准为近 90 日同板数×同断板幅度样本，按 F 收盘买、3 日后收盘卖，仅作参照。<br>
+      本页为研究判断，不构成投资建议。个股风险自担。
+    </footer>
+  </section>
+
+</div>
+
+<div class="bottom"><div class="wrap">
+  <a class="btn" href="#rank">看排序</a>
+  <a class="btn primary" href="#ops">怎么操作</a>
+</div></div>
+
+</body>
+</html>
