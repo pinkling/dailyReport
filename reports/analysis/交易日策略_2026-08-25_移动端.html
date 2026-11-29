@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>周二作战 · 2026-08-25 · 持仓优先版</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --card:#131a2b; --card2:#1a2337; --line:#243049;
+    --txt:#e8edf7; --sub:#93a1bd; --gold:#f5c451; --gold2:#e8a213;
+    --red:#ff5d5d; --green:#3ddc97; --blue:#5b8cff; --purple:#a78bfa; --orange:#ffa94d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(160deg,#2a1a12 0%,#0b0f1a 65%);padding:22px 14px 16px;border-bottom:1px solid var(--line)}
+  .badge{display:inline-block;font-size:11px;color:#0b0f1a;background:var(--orange);border-radius:20px;padding:2px 10px;font-weight:700}
+  .badge.red{background:var(--red);color:#fff}
+  h1{font-size:20px;margin-top:8px}
+  .date{color:var(--sub);font-size:12.5px;margin-top:4px}
+  section{margin-top:20px}
+  h2{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:11px}
+  h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--orange)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px}
+  .kpi .t{font-size:11px;color:var(--sub)}
+  .kpi .v{font-size:17px;font-weight:700;margin-top:2px}
+  .kpi .s{font-size:10.5px;color:var(--sub);margin-top:2px}
+  .up{color:var(--red)} .down{color:var(--green)}
+  table.plan{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+  th{color:var(--sub);text-align:left;font-weight:600;padding:4px 5px;border-bottom:1px solid var(--line)}
+  td{padding:6px 5px;border-bottom:1px solid #1b2540}
+  ul.tight{list-style:none}
+  ul.tight li{font-size:12.5px;color:#cdd6ea;padding-left:16px;position:relative;margin:6px 0}
+  ul.tight li::before{content:"◆";position:absolute;left:0;top:0;font-size:9px;color:var(--orange)}
+  .news{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:9px 0}
+  .news .t{font-size:12.8px;font-weight:600}
+  .news .d{font-size:11.5px;color:#c6d0e4;margin-top:2px}
+  .news .tagx{display:inline-block;font-size:10px;border-radius:5px;padding:0 6px;margin-right:5px;vertical-align:middle}
+  .tag-red{background:#4d2222;color:#ff9d9d}
+  .tag-b{background:#3a2a12;color:var(--gold)}
+  .tag-good{background:#12351f;color:var(--green)}
+  .stock{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px}
+  .stock .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .stock .nm{font-weight:700;font-size:14.5px}
+  .stock .cd{color:var(--sub);font-size:11.5px}
+  .stock .px{margin-left:auto;text-align:right}
+  .stock .px b{font-size:14px}
+  .stock .logic{font-size:12.3px;color:#c6d0e4;margin-top:5px}
+  .stock .op{font-size:11.8px;background:var(--card2);border-radius:9px;padding:7px 9px;margin-top:7px}
+  .stock .op b{color:var(--gold)}
+  .pos-card{background:linear-gradient(180deg,#1c1626,#101727);border:1px solid #3d2a4d;border-radius:15px;padding:14px;margin-bottom:11px}
+  .pos-card h3{font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:10.5px;border-radius:20px;padding:2px 9px;font-weight:600}
+  .pill.sell{background:#4d2222;color:#ff9d9d}
+  .pill.hold{background:#12283a;color:var(--blue)}
+  .kv{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .kv span{font-size:11px;background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:#c6d0e4}
+  .plan p{font-size:12.3px;margin:6px 0;color:#cdd6ea;border-left:3px solid #3a3050;padding-left:9px}
+  .plan p b{color:var(--gold)}
+  footer{margin-top:24px;border-top:1px solid var(--line);padding:14px 0 10px;font-size:10.5px;color:#6b7893}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">下个交易日 · 08-25 周二</span> <span class="badge red">隔夜美半导体重挫 ⚠</span>
+  <h1>作战研判（持仓优先版）</h1>
+  <div class="date">编制于 08-24 22:10（含美股盘中实时）· 同花顺320行业 + 龙虎榜 + 财联社53条B级电报 + 美股11板块ETF实测 · 归档 MR-20260824B</div>
+  <div class="date" style="color:#ffa94d">一句话：早盘先处理持仓，通胀线逢低接，科技看戏等周四财报</div>
+</header>
+
+<div class="wrap">
+
+<!-- ══════════ 一、持仓诊断（最前） ══════════ -->
+<section>
+  <h2>🚨 我的持仓 · 明早执行清单</h2>
+
+  <div class="pos-card">
+    <h3>三只科技ETF <span class="pill sell">无条件离场日</span></h3>
+    <div class="kv">
+      <span>159205 创业板东财 成本1.667</span><span>589850 科创50东财 成本1.521</span><span>588000 科创50华夏 成本1.671</span>
+    </div>
+    <table class="plan">
+      <tr><th>情景</th><th>触发</th><th>动作</th></tr>
+      <tr><td>低开（概率最大）</td><td>受美半导体-4%/美光-7%拖累低开</td><td><b style="color:var(--orange)">开盘先卖一半</b>，跌破昨日低点(1.66/1.514/1.662)全部清仓</td></tr>
+      <tr><td>平开</td><td>5000亿MLF对冲住</td><td>冲高分批卖：1.70~1.72 / 1.55~1.57 / 1.70~1.72</td></tr>
+      <tr><td>高开&gt;1%</td><td>小概率</td><td>直接竞价兑现：≥1.709 / ≥1.558 / ≥1.708</td></tr>
+    </table>
+    <div class="plan">
+      <p><b>铁律：</b>无论哪种情景，<b>收盘前必须清零</b>。这是隔日博弈仓，不是信仰仓。卖出的钱周四英伟达财报前不许碰任何科技品种。</p>
+      <p><b>背景：</b>创业板已破位3469（专家判B浪）+ 美股盘中XLK-2.2%/台积电-2.81%（资金正从科技撤向金融消费黄金）+ 你自己定的"看空科技"立场——三者同向，没有理由犹豫。</p>
+    </div>
+  </div>
+
+  <div class="pos-card">
+    <h3>桐昆股份 601233 <span class="pill hold">持有 ✓ 逻辑加强</span></h3>
+    <div class="kv"><span>成本24.53 · 收24.50</span><span>多头排列 MA5>10>20>60</span><span>涤纶板块创60日新高</span></div>
+    <div class="plan">
+      <p><b>今日新增证据：</b>财联社晚间 万华化学 H1净利+64.35%——化工景气度被龙头财报二次验证，你的反指数方向站在业绩这一边。</p>
+      <p><b>纪律不变：</b>破23.66(MA10)减半 / 破23.17(MA20)清仓 / WTI跌破80美元证伪离场。</p>
+    </div>
+  </div>
+
+  <div class="pos-card">
+    <h3>卖出资金去向（优先级排序）</h3>
+    <ul class="tight">
+      <li><b>① 贵金属回调低吸</b>（首选）：山东黄金 35~36 区、盛达资源 37~38 区，大盘低开给机会就接；</li>
+      <li><b>② 农业种业回踩</b>：登海种业首板次日若低开-2%以内可试错（半成内）；</li>
+      <li><b>③ 空仓等财报</b>也是完全正确的选择——周四凌晨英伟达落地前现金不是罪。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 二、操作纪律（第二位） ══════════ -->
+<section>
+  <h2>🛡️ 操作纪律（背下来再开盘）</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>总仓位 ≤ 5 成，周四英伟达财报前现金 ≥ 4 成过夜。</li>
+      <li>ETF 卖出单今晚就挂好条件单，明早只执行不思考。</li>
+      <li>涨停股绝不追开盘价；个股 -8% 无条件止损，低开击穿按开盘价成交。</li>
+      <li>单一题材 ≤ 2 成；存储链事件驱动若参与 ≤ 半成且必须带止损。</li>
+      <li>下单前先把一句话逻辑写进复盘日志，写不出就不买。</li>
+      <li>尾盘问一句：这笔钱今天才进场我还买吗？答案否就减。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 三、隔夜与宏观 ══════════ -->
+<section>
+  <h2>🌍 隔夜宏观雷达（周一夜间实时抓取）</h2>
+  <div class="grid2">
+    <div class="kpi"><div class="t">COMEX 黄金</div><div class="v up">4725 ~ 4733</div><div class="s">历史新高区，贬值交易主引擎</div></div>
+    <div class="kpi"><div class="t">COMEX 白银</div><div class="v up">69.8 ~ 70.5</div><div class="s">高位强势，白银链主线不动摇</div></div>
+    <div class="kpi"><div class="t">比特币 BTC</div><div class="v up">78,374</div><div class="s">80,000关口前小幅蓄势(+1.1%)</div></div>
+    <div class="kpi"><div class="t">WTI / Brent</div><div class="v" style="color:var(--orange)">85.3 / 91.4</div><div class="s">高位微跌，80美元是化工逻辑生命线</div></div>
+    <div class="kpi"><div class="t">费城半导体</div><div class="v down">-4%</div><div class="s">美光-7%，光通信存储齐挫 → 周二科技承压</div></div>
+    <div class="kpi"><div class="t">美债10Y（周五收）</div><div class="v up">4.736%</div><div class="s">30Y曾破5.31%；美财政部拟用近1万亿回购债券</div></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <ul class="tight">
+      <li><b>央行：明日(8/25)开展 5000 亿元 MLF 操作</b> —— 大额流动性投放对冲外部冲击，早盘资金面预期偏暖；</li>
+      <li><b>加拿大 9/8 起对美国报复性关税</b>(近48h唯一加红) —— 全球贸易摩擦升温，强化黄金避险+压制出口链；</li>
+      <li><b>杰克逊霍尔年会 8/27-29</b>（沃什主席首秀）、<b>英伟达财报 北京时间周四凌晨</b>、PCE 本周落地。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 三点五、美股板块趋势 ══════════ -->
+<section>
+  <h2>🇺🇸 美股板块趋势（周一盘中实时 22:07 实测）</h2>
+  <div class="card">
+    <div style="font-size:12.3px;color:#c6d0e4;margin-bottom:9px">三大指数<b class="up">集体收红</b>（道指+0.65% / 标普+0.59% / 纳指+0.44%）的同时科技重挫——<b style="color:var(--gold)">教科书级的「弃科技·转价值」大轮动</b>，与今天A股「科技崩、贵金属/通胀线涨」完全同步共振。</div>
+    <table class="plan">
+      <tr><th>方向</th><th>美股板块（实时）</th><th>A股映射</th></tr>
+      <tr><td><b class="up">领涨</b></td><td>金融XLF <b class="up">+1.44%</b> · 必需消费XLP <b class="up">+1.42%</b> · 黄金GLD <b class="up">+1.07%</b> · 材料XLB +0.79%</td><td>贵金属链 / 煤炭高股息 / 化工资源</td></tr>
+      <tr><td><b class="down">领跌</b></td><td>科技XLK <b class="down">-2.20%</b> · 英伟达 -2.42% · 台积电 -2.81% · 美光 <b class="down">-7.79%</b></td><td>你的三只ETF离场依据再确认；集成电路制造全市场倒数第2</td></tr>
+      <tr><td>中性</td><td>能源XLE -0.44%（油价高但油股不确认）· 工业XLI -0.57% · GDX金矿仅+0.34%（<b>金强矿弱</b>）</td><td>黄金股洗盘同构，回踩即买点</td></tr>
+    </table>
+    <div class="plan"><p><b>结论：</b>全球资金在做同一个动作——从拥挤的AI交易撤向金融/消费/黄金/材料。<b>你卖科技ETF、持桐昆（材料化工）、低吸贵金属，恰好站在轮动的正确一侧。</b></p></div>
+  </div>
+</section>
+
+<!-- ══════════ 四、财联社情报站 ══════════ -->
+<section>
+  <h2>📰 财联社情报站（近20小时 B级以上精选）</h2>
+  <div class="news"><span class="tagx tag-good">利多·存储</span><div class="t">长鑫存储系小米玄戒O3 LPDDR6核心合作伙伴（独家）</div><div class="d">国产LPDDR6首次上旗舰SoC。但注意对冲项：隔夜美光-7%，周二存储股大概率低开，<b>别追，等企稳</b>。关联：兆易创新/江波龙/佰维存储</div></div>
+  <div class="news"><span class="tagx tag-good">利多·业绩</span><div class="t">佰维存储 H1 净利71.66亿同比扭亏，AI端侧存储收入+4.34倍</div><div class="d">存储涨价周期的业绩兑现样本，与长鑫消息同向</div></div>
+  <div class="news"><span class="tagx tag-b">重要·光模块</span><div class="t">新易盛 H1 净利+91%；剑桥科技 +171% 高速光模块订单大增</div><div class="d">CPO基本面无恙，周一下跌是资金抢跑财报；周四凌晨NVDA定生死</div></div>
+  <div class="news"><span class="tagx tag-good">利多·化工</span><div class="t">万华化学 H1 净利+64.35%，拟10派8.1</div><div class="d">化工景气验证 → 你的桐昆反指数逻辑加分</div></div>
+  <div class="news"><span class="tagx tag-b">重要·军工/锂</span><div class="t">中航西飞筹划定增；赣锋锂业签署锂盐湖整合协议</div><div class="d">军工+锂各有催化，融捷股份所在的锂线第4强持续</div></div>
+  <div class="news"><span class="tagx tag-b">政策·上海</span><div class="t">上海四连发：智算芯片/存储芯片/超导带材/MLED</div><div class="d">国产半导体设备+超导+显示的政策催化清单</div></div>
+  <div class="news"><span class="tagx tag-red">利空</span><div class="t">费半-4%、美光-7%、光通信存储下挫；CPO概念周一已先行大跌（旭创盘中近-10%）</div><div class="d">周二A股科技开盘的直接压力源</div></div>
+</section>
+
+<!-- ══════════ 五、盘面结构 ══════════ -->
+<section>
+  <h2>🌡️ 08-24 盘面结构与龙虎榜</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>指数普跌：上证-0.59% / 创业板<b>-3.21%跌破3469（B浪破位）</b> / 科创50-3.10%；黄金、煤炭逆势走强（财联社收评口径一致）；</li>
+      <li>涨停46家三条线：<b style="color:var(--gold)">白银</b>湖南白银/白银有色双2板、<b style="color:var(--red)">医药真龙</b>汉森4板键凯15cm、<b style="color:var(--orange)">农业抗通胀</b>登海种业等首板潮；</li>
+      <li>龙虎榜净买前列：盈新发展+3.73亿(存储芯片拟定增)、圣阳股份+3.63亿(液冷储能算力)、天洋新材+2.12亿(光模块胶)、白银有色+1.8亿、键凯科技+1.49亿、湖南白银+0.96亿 —— 游资在"存储外围+白银+医药真龙"三个方向下注；</li>
+      <li>同花顺320行业强度：养殖第1(ret20+37%)、贵金属第2(+34.5%)、种子第3、锂第4；涤纶创新高附近；<b>集成电路制造倒数第2</b>。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 六、主攻板块 ══════════ -->
+<section>
+  <h2>🎯 周二进场板块（按优先级）</h2>
+  <div class="card" style="border-color:#4d3f15">
+    <div style="font-weight:700;color:var(--gold)">① 贵金属白银链 —— 大盘低开反而给买点</div>
+    <div class="logic" style="font-size:12.3px;color:#c6d0e4;margin-top:5px">隔夜金银再新高+贸易摩擦升级(加拿大关税)+美股GLD实时+1.07%，若科技把大盘拖低，贵金属的低吸质量更高；GDX金矿仅+0.34%「金强矿弱」与A股黄金股昨日洗盘同构。<b>回调低吸，涨停不追。</b></div>
+  </div>
+  <div class="card" style="border-color:#24503b">
+    <div style="font-weight:700;color:var(--green)">② 抗通胀扩散线：农业种业 + 化工化纤</div>
+    <div class="logic" style="font-size:12.3px;color:#c6d0e4;margin-top:5px">养殖第1+种子第3+登海首板次日；万华+64%验证化工。桐昆持有不动是这条线的底仓表达。</div>
+  </div>
+  <div class="card" style="border-color:#4d2222">
+    <div style="font-weight:700;color:var(--red)">③ 医药真龙梯队 —— 只认键凯/汉森</div>
+    <div class="logic" style="font-size:12.3px;color:#c6d0e4;margin-top:5px">键凯龙虎榜机构游资双买+15cm，汉森4板定高度。只做大幅分歧日低吸；断板=降温信号，跟风票碰都别碰。</div>
+  </div>
+  <div class="card" style="border-color:#25355f">
+    <div style="font-weight:700;color:var(--blue)">④ AI硬件/存储 —— 观望到周四凌晨</div>
+    <div class="logic" style="font-size:12.3px;color:#c6d0e4;margin-top:5px">长鑫×小米利好 vs 美光-7%，周二大概率低开消化——<b>不抄底</b>。NVDA财报超预期→旭创/星网锐捷低开企稳进；不及预期→切国产算力梯队。存储链若一定要参与≤半成带止损。</div>
+  </div>
+</section>
+
+<!-- ══════════ 七、股票池 ══════════ -->
+<section>
+  <h2>💼 重点股票池（价格=08-24收盘）</h2>
+  <div class="stock"><div class="hd"><span class="nm">湖南白银</span><span class="cd">002716</span><div class="px"><b class="up">11.46</b> <span class="up" style="font-size:11px">2连板</span></div></div>
+    <div class="op"><b>持有者：</b>沿5日线拿，断板收阴离场；未上车者放弃3板后的追入。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">盛达资源</span><span class="cd">000603</span><div class="px"><b class="up">39.86</b> <span class="up" style="font-size:11px">+8.88%</span></div></div>
+    <div class="logic">金银双主业，分歧位。</div>
+    <div class="op"><b>买入：</b>回踩37~38分批；<b>止损：</b>-8%。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">山东黄金</span><span class="cd">600547</span><div class="px"><b class="down">36.50</b> <span class="down" style="font-size:11px">-1.48%</span></div></div>
+    <div class="logic">隔夜金价再新高，昨日洗盘今日若随大盘低开＝送筹码。</div>
+    <div class="op"><b>买入：</b>35~35.9缩量企稳接回；<b>破35减半</b>。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">紫金矿业</span><span class="cd">601899</span><div class="px"><b class="down">34.54</b></div></div>
+    <div class="op"><b>买入：</b>底仓型现价可配（≤2成），中线拿。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">登海种业</span><span class="cd">002041</span><div class="px"><b class="up">10.19</b> <span class="up" style="font-size:11px">首板</span></div></div>
+    <div class="logic">农业抗通胀扩散代表，转基因+玉米。</div>
+    <div class="op"><b>买入：</b>次日低开-2%以内或回踩分时均线轻仓试错，不追二板；<b>止损：</b>-8%。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">键凯科技</span><span class="cd">688356</span><div class="px"><b class="up">124.00</b> <span class="up" style="font-size:11px">+15.52%</span></div></div>
+    <div class="op"><b>持有者：</b>拿到断板为止；未上车只做大幅分歧日修复。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">桐昆股份</span><span class="cd">601233</span><div class="px"><b class="down">24.50</b> <span class="down" style="font-size:11px">-0.85%</span></div></div>
+    <div class="op"><b>持有：</b>破23.66减半/破23.17清仓/油价破80证伪。万华财报为板块加分。</div></div>
+  <div class="stock"><div class="hd"><span class="nm">观察区</span><span class="cd">英维克54.75 · 中际旭创870 · 融捷股份76.85</span></div></div>
+    <div class="logic" style="font-size:12px;color:#c6d0e4;margin-top:-6px">液冷相对强；旭创等周四财报裁决；锂线备选。财报前均不动作。</div>
+</section>
+
+<footer>
+  <div>数据源：同花顺320行业强度(08-24 21:10)/涨停池/龙虎榜 · 财联社电报53条B级+1条加红(08-24 21:50抓取) · 新浪外盘 · Gate.io · 本地知识库43,273条 · 隔夜美股为编制时点实时数据，收盘前请以实际为准。</div>
+  <div style="margin-top:5px">归档：reports/交易日策略_2026-08-25_移动端.html + 知识库「市场研判」MR-20260824B · AI 编制仅供个人复盘研究，不构成投资建议。</div>
+</footer>
+
+</div>
+</body>
+</html>
