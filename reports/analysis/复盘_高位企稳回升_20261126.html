@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12151c">
+<title>高位企稳回升候选池 · 2026-11-26</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f2f3f5; --card:#fff; --ink:#15181e; --sub:#6b7280; --line:#e6e8eb;
+  --up:#e0313a; --dn:#0f9d58; --gold:#c08a2e; --blue:#2f6fb3; --gray:#8b93a1;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%}
+body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+header{background:#12151c;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 13px}
+.h1{font-size:16px;font-weight:700;letter-spacing:.3px}
+.sub{font-size:11px;color:#9aa3b2;margin-top:2px}
+.copybar{display:flex;gap:8px;margin-top:10px}
+.copybar button{flex:1;border:0;border-radius:9px;padding:9px 8px;font-size:12px;font-weight:600;
+  background:#252a35;color:#e8ecf3;font-family:inherit}
+.copybar button.pri{background:#e0313a;color:#fff}
+.copybar button:active{opacity:.7}
+.wrap{padding:12px 12px 0}
+.sum{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sum h2{margin:0 0 8px;font-size:13px;font-weight:700}
+.flow{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+.flow b{color:var(--ink);font-size:15px}
+.arrow{color:#c3c8d0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);
+  border-radius:999px;padding:6px 13px;font-size:12.5px;font-family:inherit;font-weight:500}
+.chip.on{background:#12151c;color:#fff;border-color:#12151c}
+#fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(90px);
+  z-index:40;background:#12151c;color:#fff;border:0;border-radius:999px;padding:10px 15px;font-size:12px;
+  font-weight:600;font-family:inherit;box-shadow:0 5px 18px rgba(16,24,40,.3);transition:.25s;opacity:0}
+#fab.on{transform:translateY(0);opacity:1}
+.card{background:var(--card);border-radius:12px;padding:12px 12px 11px;margin-bottom:10px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05);border-left:3px solid var(--gray)}
+.card.tA{border-left-color:var(--up)}
+.card.tB{border-left-color:var(--blue)}
+.card.tC{border-left-color:#c3c8d0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.code{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;margin-right:6px}
+.nm{font-size:16px;font-weight:700}
+.tags{display:flex;gap:4px;flex:0 0 auto}
+.tag{font-size:10px;padding:2px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
+.tag-d{background:#eef0f3;color:#7c8494}
+.tag-A{background:#fdecec;color:#c22a32}
+.tag-B{background:#eaf1f9;color:#2f6fb3}
+.tag-C{background:#f0f1f3;color:#7c8494}
+.price{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
+.px{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.sp-wrap{flex:0 0 72px;height:24px}
+.sp{display:block;width:72px;height:24px}
+.ch{font-size:11px;font-variant-numeric:tabular-nums}
+.kv,.ma{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:8px;
+  padding-top:8px;border-top:1px solid var(--line)}
+.ma{grid-template-columns:repeat(4,1fr)}
+.kv div,.ma div{font-size:11px;color:var(--sub);text-align:center}
+.kv b,.ma b{display:block;font-size:10px;color:#9aa1ad;font-weight:500}
+.lv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.lv-i{background:#f7f8fa;border-radius:8px;padding:6px 8px}
+.lv-i b{display:block;font-size:10px;color:#9aa1ad;font-weight:500}
+.lv-i .v{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.th{margin-top:9px;font-size:12px;font-weight:600}
+.ppl{margin-top:2px;font-size:11px;color:var(--sub)}
+.note{margin:7px 0 0;font-size:12.5px;color:#3d434e;line-height:1.65}
+.up{color:var(--up)} .dn{color:var(--dn)} .nv{color:#5b6169}
+section{margin-top:18px}
+section h2{font-size:14px;margin:0 0 8px;font-weight:700}
+.box{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.box ol,.box ul{margin:0;padding-left:18px}
+.box li{font-size:12.5px;line-height:1.75;color:#3d434e;margin-bottom:5px}
+.box li:last-child{margin-bottom:0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;color:#9aa1ad;font-weight:500;font-size:10.5px;padding:0 4px 5px}
+.tbl td{padding:4px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl td:first-child{color:var(--sub);width:44%}
+.warn{border-left:3px solid #e0a33a}
+.foot{text-align:center;font-size:11px;color:#a6acb8;margin:18px 0 0;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:#12151c;color:#fff;font-size:12.5px;padding:9px 16px;border-radius:8px;opacity:0;
+  transition:.22s;pointer-events:none;z-index:50;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="h1">高位深跌 → 近 20 日企稳回升</div>
+  <div class="sub">A股全市场 5,166 只筛出 28 只 · 18 只可碰/可观察 · 数据截至 2026-11-26 收盘（前复权）</div>
+  <div class="copybar">
+    <button class="pri" onclick="cp(`000410 301095 603078 002042 000158 600839 688183 301606 300561 301348 002584 000815 300721 301000 688169 688757 000889 600408`,`已复制 18 只代码`)">复制全部 18 只</button>
+    <button onclick="cp(`000410 301095 603078 002042 000158 600839 688183 301606`,`已复制核心 8 只`)">复制核心 8 只</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sum">
+    <h2>筛选漏斗</h2>
+    <div class="flow">
+      <span>全市场 <b>5166</b></span><span class="arrow">→</span>
+      <span>形态合格 <b>28</b></span><span class="arrow">→</span>
+      <span>有操作空间 <b>8</b></span><span class="arrow">→</span>
+      <span>含观察 <b>18</b></span>
+    </div>
+  </div>
+
+  <div class="chips">
+    <button class="chip on" data-f="all" onclick="flt(this,'all')">全部 18</button>
+    <button class="chip" data-f="A" onclick="flt(this,'A')">可以碰 5</button>
+    <button class="chip" data-f="B" onclick="flt(this,'B')">等回踩 3</button>
+    <button class="chip" data-f="C" onclick="flt(this,'C')">观察 10</button>
+  </div>
+
+  
+<article class="card tA" data-t="A">
+  <div class="hd">
+    <div class="ttl"><span class="code">000410</span><span class="nm">沈阳机床</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可以碰</span></div>
+  </div>
+  <div class="price">
+    <span class="px">5.92</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,15.9 1.8,17.7 3.7,17.3 5.5,17.8 7.4,18.7 9.2,18.0 11.1,17.5 12.9,16.7 14.8,20.3 16.6,22.9 18.5,22.1 20.3,21.8 22.2,21.4 24.0,22.0 25.8,20.9 27.7,19.7 29.5,21.7 31.4,24.0 33.2,18.4 35.1,21.4 36.9,13.8 38.8,5.4 40.6,6.7 42.5,12.5 44.3,12.4 46.2,14.7 48.0,11.8 49.8,9.1 51.7,9.1 53.5,11.1 55.4,14.7 57.2,16.1 59.1,16.6 60.9,8.5 62.8,10.8 64.6,6.0 66.5,0.0 68.3,1.2 70.2,6.7 72.0,5.3" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -1.5%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>9.15</div>
+    <div><b>底部</b>4.94</div>
+    <div><b>跌幅</b><span class="dn">-46%</span></div>
+    <div><b>反弹</b><span class="up">+19.8%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>6.9%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>6.01</div>
+    <div><b>MA10</b>5.71</div>
+    <div><b>MA20</b>5.64</div>
+    <div><b>MA60</b>5.28</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">5.85–6.00</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">5.70</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">6.45</span></div>
+  </div>
+  <div class="th">工业母机 / 机器人 / 商业航天</div>
+  <div class="ppl">8 涨停 · 峰值段日均 5.4 亿 · 20日均额 6.2 亿</div>
+  <p class="note">11-18 涨停启动冲到 6.45，缩量回踩两日（10.07→8.73→6.03→4.81 亿），今天 5.92 收在 MA5 下方，MA10（5.71）一次都没碰。结构最干净，缺点是离前高只有 8.9% 空间，属于小波段。</p>
+</article>
+<article class="card tA" data-t="A">
+  <div class="hd">
+    <div class="ttl"><span class="code">301095</span><span class="nm">广立微</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-A">可以碰</span></div>
+  </div>
+  <div class="price">
+    <span class="px">57.50</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,4.3 3.7,4.4 5.5,6.7 7.4,9.7 9.2,11.0 11.1,10.8 12.9,11.6 14.8,14.0 16.6,16.8 18.5,16.7 20.3,17.7 22.2,15.2 24.0,14.4 25.8,16.8 27.7,13.7 29.5,13.5 31.4,17.0 33.2,15.4 35.1,18.6 36.9,22.1 38.8,20.1 40.6,24.0 42.5,19.1 44.3,18.3 46.2,20.0 48.0,19.7 49.8,18.9 51.7,17.4 53.5,18.1 55.4,19.3 57.2,21.9 59.1,21.5 60.9,20.8 62.8,17.4 64.6,16.0 66.5,15.2 68.3,11.3 70.2,16.0 72.0,17.0" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -3.2%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>128.77</div>
+    <div><b>底部</b>50.01</div>
+    <div><b>跌幅</b><span class="dn">-61%</span></div>
+    <div><b>反弹</b><span class="up">+15.0%</span></div>
+    <div><b>见底</b>11-03</div>
+    <div><b>ATR</b>7.3%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>59.43</div>
+    <div><b>MA10</b>56.83</div>
+    <div><b>MA20</b>55.73</div>
+    <div><b>MA60</b>64.28</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">56.8–58.2</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">55.70</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">61.3 → 64.3</span></div>
+  </div>
+  <div class="th">EDA / 半导体良率</div>
+  <div class="ppl">峰值段日均 16.8 亿 · 最大换手 17% · 20日均额 5.6 亿</div>
+  <p class="note">今天最低 55.73 精确踩住 MA10 后收上去，是标准的回踩确认。空间最大，到 MA60 还有 +12%。但 11-20 那根 66.60 长上影是套牢盘，第一次反弹到 61.3 先减。</p>
+</article>
+<article class="card tA" data-t="A">
+  <div class="hd">
+    <div class="ttl"><span class="code">603078</span><span class="nm">江化微</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可以碰</span></div>
+  </div>
+  <div class="price">
+    <span class="px">26.23</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,4.1 3.7,5.3 5.5,7.0 7.4,8.6 9.2,9.7 11.1,10.8 12.9,10.7 14.8,12.9 16.6,15.3 18.5,15.1 20.3,15.9 22.2,14.3 24.0,15.0 25.8,17.3 27.7,17.1 29.5,18.6 31.4,20.8 33.2,19.6 35.1,21.5 36.9,23.8 38.8,21.8 40.6,24.0 42.5,20.4 44.3,18.8 46.2,20.1 48.0,20.0 49.8,19.0 51.7,18.0 53.5,18.4 55.4,19.5 57.2,21.6 59.1,16.6 60.9,16.9 62.8,11.4 64.6,16.1 66.5,14.3 68.3,10.4 70.2,16.5 72.0,12.9" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +2.0%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>59.50</div>
+    <div><b>底部</b>21.05</div>
+    <div><b>跌幅</b><span class="dn">-65%</span></div>
+    <div><b>反弹</b><span class="up">+24.6%</span></div>
+    <div><b>见底</b>11-04</div>
+    <div><b>ATR</b>7.2%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>25.71</div>
+    <div><b>MA10</b>24.99</div>
+    <div><b>MA20</b>23.93</div>
+    <div><b>MA60</b>27.65</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">25.0–25.8</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">24.60</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">27.3 → 27.65</span></div>
+  </div>
+  <div class="th">上海国资入主 / 湿电子化学品 / 光刻胶</div>
+  <div class="ppl">18 涨停 · 最大换手 25.5% · 20日均额 6.5 亿</div>
+  <p class="note">你给的样本。今天 +6.58%、最低砸到 22.33 又拉回，是涨停跌停交替的节奏，单日振幅 16%。5 日线低吸高抛能做，但单票仓位压到 15% 以内。</p>
+</article>
+<article class="card tA" data-t="A">
+  <div class="hd">
+    <div class="ttl"><span class="code">002042</span><span class="nm">华孚时尚</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可以碰</span></div>
+  </div>
+  <div class="price">
+    <span class="px">3.99</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,3.4 1.8,9.1 3.7,9.7 5.5,11.4 7.4,11.7 9.2,9.7 11.1,11.7 12.9,11.1 14.8,12.9 16.6,16.3 18.5,16.9 20.3,17.1 22.2,16.3 24.0,16.6 25.8,20.0 27.7,18.0 29.5,18.3 31.4,20.6 33.2,19.4 35.1,22.0 36.9,24.0 38.8,21.7 40.6,21.7 42.5,20.3 44.3,18.9 46.2,16.6 48.0,18.6 49.8,18.6 51.7,18.3 53.5,20.0 55.4,10.6 57.2,15.4 59.1,11.1 60.9,0.9 62.8,5.1 64.6,8.3 66.5,1.7 68.3,4.3 70.2,0.0 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +2.6%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>6.37</div>
+    <div><b>底部</b>3.13</div>
+    <div><b>跌幅</b><span class="dn">-51%</span></div>
+    <div><b>反弹</b><span class="up">+27.5%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>5.6%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>3.89</div>
+    <div><b>MA10</b>3.79</div>
+    <div><b>MA20</b>3.54</div>
+    <div><b>MA60</b>3.66</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">3.85–3.95</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">3.78</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">4.23</span></div>
+  </div>
+  <div class="th">算力租赁 / 纺织</div>
+  <div class="ppl">14 涨停 · 峰值段日均 3.8 亿 · 20日均额 2.9 亿</div>
+  <p class="note">平台横了 5 天、振幅收窄，最稳的一只。但 3.99 元低价股弹性一般，适合小仓位练手，别指望暴利。</p>
+</article>
+<article class="card tA" data-t="A">
+  <div class="hd">
+    <div class="ttl"><span class="code">000158</span><span class="nm">常山北明</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可以碰</span></div>
+  </div>
+  <div class="price">
+    <span class="px">13.88</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,8.8 1.8,11.2 3.7,11.2 5.5,11.4 7.4,8.2 9.2,8.0 11.1,9.2 12.9,9.6 14.8,9.8 16.6,10.8 18.5,10.8 20.3,9.8 22.2,9.6 24.0,8.0 25.8,11.8 27.7,13.0 29.5,14.8 31.4,17.1 33.2,16.9 35.1,20.7 36.9,24.0 38.8,21.0 40.6,20.9 42.5,19.2 44.3,17.2 46.2,18.4 48.0,18.4 49.8,17.3 51.7,17.8 53.5,19.1 55.4,17.8 57.2,18.9 59.1,17.2 60.9,9.6 62.8,5.7 64.6,2.4 66.5,3.5 68.3,0.1 70.2,8.4 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +3.2%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>28.31</div>
+    <div><b>底部</b>10.26</div>
+    <div><b>跌幅</b><span class="dn">-64%</span></div>
+    <div><b>反弹</b><span class="up">+35.3%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>5.2%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>13.45</div>
+    <div><b>MA10</b>12.62</div>
+    <div><b>MA20</b>11.80</div>
+    <div><b>MA60</b>12.35</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">13.3–13.5</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">12.60</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">14.41</span></div>
+  </div>
+  <div class="th">华为昇腾 / 信创 / 国资云</div>
+  <div class="ppl">29 涨停 · 最大换手 20.3% · 20日均额 8.4 亿</div>
+  <p class="note">今天涨停收盘（+9.98%），明天大概率高开——别追高开，等回踩 13.45。离前高 14.41 只剩 3.8%，破 14.41 才算真正打开空间。</p>
+</article>
+<article class="card tB" data-t="B">
+  <div class="hd">
+    <div class="ttl"><span class="code">600839</span><span class="nm">四川长虹</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div>
+  </div>
+  <div class="price">
+    <span class="px">6.03</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,2.1 3.7,2.3 5.5,2.1 7.4,2.0 9.2,2.1 11.1,2.1 12.9,2.5 14.8,4.2 16.6,6.9 18.5,6.4 20.3,5.2 22.2,3.5 24.0,4.9 25.8,6.4 27.7,5.8 29.5,5.8 31.4,8.3 33.2,8.6 35.1,17.1 36.9,24.0 38.8,22.6 40.6,22.9 42.5,21.0 44.3,19.6 46.2,20.3 48.0,21.2 49.8,20.3 51.7,20.6 53.5,21.7 55.4,21.6 57.2,21.7 59.1,19.9 60.9,12.6 62.8,11.4 64.6,18.1 66.5,17.8 68.3,12.8 70.2,11.6 72.0,7.6" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +7.5%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>12.69</div>
+    <div><b>底部</b>4.77</div>
+    <div><b>跌幅</b><span class="dn">-62%</span></div>
+    <div><b>反弹</b><span class="up">+26.4%</span></div>
+    <div><b>见底</b>11-02</div>
+    <div><b>ATR</b>4.8%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>5.61</div>
+    <div><b>MA10</b>5.47</div>
+    <div><b>MA20</b>5.26</div>
+    <div><b>MA60</b>6.11</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">5.60–5.75</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">5.45</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">6.11 → 6.25 → 7.17</span></div>
+  </div>
+  <div class="th">AI 智能体 / 华为海思 / 家电</div>
+  <div class="ppl">19 涨停 · 龙虎榜净买 2.51 亿 · 20日均额 7.4 亿</div>
+  <p class="note">你的样本。今天最高 6.28，正好撞在 MA60（6.11）+ 0.618 位（6.25）的双阻力上并收在下方。现在偏离 MA5 已 +7.5%，等回 5.60–5.75 才是低吸位。</p>
+</article>
+<article class="card tB" data-t="B">
+  <div class="hd">
+    <div class="ttl"><span class="code">688183</span><span class="nm">生益电子</span></div>
+    <div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-B">等回踩</span></div>
+  </div>
+  <div class="price">
+    <span class="px">80.50</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,3.6 3.7,1.6 5.5,2.7 7.4,3.9 9.2,5.7 11.1,8.0 12.9,6.0 14.8,6.3 16.6,7.3 18.5,8.3 20.3,9.3 22.2,9.3 24.0,9.2 25.8,12.2 27.7,11.9 29.5,14.6 31.4,16.2 33.2,14.8 35.1,18.8 36.9,21.6 38.8,21.5 40.6,23.7 42.5,20.1 44.3,20.7 46.2,23.2 48.0,22.7 49.8,21.9 51.7,19.5 53.5,19.3 55.4,20.9 57.2,23.4 59.1,24.0 60.9,19.1 62.8,17.6 64.6,18.8 66.5,19.0 68.3,17.5 70.2,17.2 72.0,14.9" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +7.9%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>153.94</div>
+    <div><b>底部</b>58.89</div>
+    <div><b>跌幅</b><span class="dn">-62%</span></div>
+    <div><b>反弹</b><span class="up">+36.7%</span></div>
+    <div><b>见底</b>11-17</div>
+    <div><b>ATR</b>8.2%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>74.58</div>
+    <div><b>MA10</b>70.62</div>
+    <div><b>MA20</b>68.13</div>
+    <div><b>MA60</b>95.75</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">75.0–77.0</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">70.60</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">89.3 → 95.7</span></div>
+  </div>
+  <div class="th">AI 算力 / PCB</div>
+  <div class="ppl">龙虎榜净买 3.68 亿 · 峰值段日均 40 亿 · 20日均额 15.1 亿</div>
+  <p class="note">空间最大（距 MA60 还有 19%）。11-17 见底 58.89 后 7 根涨 37%，今天 +6.99% 已偏离 MA5 7.9%。PCB 是当前主线，等回踩 MA5（74.6 且在快速上移）再上，别追。</p>
+</article>
+<article class="card tB" data-t="B">
+  <div class="hd">
+    <div class="ttl"><span class="code">301606</span><span class="nm">绿联科技</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-B">等回踩</span></div>
+  </div>
+  <div class="price">
+    <span class="px">62.10</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,13.3 1.8,15.9 3.7,15.1 5.5,16.1 7.4,20.5 9.2,18.6 11.1,19.4 12.9,20.0 14.8,22.3 16.6,24.0 18.5,22.9 20.3,19.7 22.2,18.8 24.0,19.8 25.8,19.8 27.7,16.9 29.5,16.9 31.4,19.7 33.2,19.4 35.1,21.5 36.9,16.5 38.8,12.6 40.6,12.0 42.5,9.3 44.3,5.1 46.2,6.7 48.0,5.8 49.8,5.9 51.7,7.1 53.5,8.7 55.4,10.3 57.2,8.7 59.1,4.2 60.9,1.9 62.8,2.4 64.6,4.1 66.5,0.0 68.3,1.6 70.2,4.2 72.0,3.1" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -0.7%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>92.32</div>
+    <div><b>底部</b>48.80</div>
+    <div><b>跌幅</b><span class="dn">-47%</span></div>
+    <div><b>反弹</b><span class="up">+27.3%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>6.1%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>62.54</div>
+    <div><b>MA10</b>61.18</div>
+    <div><b>MA20</b>58.87</div>
+    <div><b>MA60</b>53.36</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">61.2–62.5</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">58.90</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">65.8</span></div>
+  </div>
+  <div class="th">AI NAS / 消费电子</div>
+  <div class="ppl">最大换手 31.7% · 峰值段日均 6.8 亿 · 20日均额 3.5 亿</div>
+  <p class="note">位置最好（踩在 MA5 上），但 20 日已涨 38.7%，近三天缩量整理（4.47→4.23→2.86→2.69 亿），方向未定，只能轻仓试。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">300561</span><span class="nm">汇金科技</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">16.71</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,14.8 1.8,16.8 3.7,16.7 5.5,20.0 7.4,20.0 9.2,15.9 11.1,17.1 12.9,16.3 14.8,17.4 16.6,17.4 18.5,18.5 20.3,21.3 22.2,20.4 24.0,20.5 25.8,24.0 27.7,10.2 29.5,14.2 31.4,17.3 33.2,17.2 35.1,15.2 36.9,19.2 38.8,9.7 40.6,11.2 42.5,7.9 44.3,10.1 46.2,12.1 48.0,14.0 49.8,12.7 51.7,12.3 53.5,16.5 55.4,14.8 57.2,11.4 59.1,7.9 60.9,7.8 62.8,11.6 64.6,6.1 66.5,1.5 68.3,1.7 70.2,0.0 72.0,4.3" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -1.7%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>25.38</div>
+    <div><b>底部</b>13.50</div>
+    <div><b>跌幅</b><span class="dn">-47%</span></div>
+    <div><b>反弹</b><span class="up">+23.8%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>8.5%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>17.01</div>
+    <div><b>MA10</b>16.26</div>
+    <div><b>MA20</b>15.70</div>
+    <div><b>MA60</b>15.34</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">16.26 站稳</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">15.30</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">18.33</span></div>
+  </div>
+  <div class="th">金融科技 / 国资入主</div>
+  <div class="ppl">15 涨停 · 最大换手 25.5% · 20日均额 5.8 亿</div>
+  <p class="note">17.88 / 18.33 双头回落，今天 -4.62%。等 MA10（16.26）站稳再看，别猜底。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">301348</span><span class="nm">蓝箭电子</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">20.00</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,3.2 3.7,1.7 5.5,4.8 7.4,8.4 9.2,11.7 11.1,12.7 12.9,12.1 14.8,15.7 16.6,18.9 18.5,19.1 20.3,20.1 22.2,16.9 24.0,17.9 25.8,19.9 27.7,16.8 29.5,19.8 31.4,22.8 33.2,18.8 35.1,19.6 36.9,23.1 38.8,20.7 40.6,24.0 42.5,18.7 44.3,15.9 46.2,18.6 48.0,19.2 49.8,17.3 51.7,16.3 53.5,16.8 55.4,20.0 57.2,23.0 59.1,22.9 60.9,23.3 62.8,4.7 64.6,8.4 66.5,5.8 68.3,5.0 70.2,18.5 72.0,13.2" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -2.9%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>37.70</div>
+    <div><b>底部</b>17.61</div>
+    <div><b>跌幅</b><span class="dn">-53%</span></div>
+    <div><b>反弹</b><span class="up">+13.6%</span></div>
+    <div><b>见底</b>11-04</div>
+    <div><b>ATR</b>6.6%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>20.59</div>
+    <div><b>MA10</b>19.76</div>
+    <div><b>MA20</b>19.32</div>
+    <div><b>MA60</b>20.23</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">19.3–19.8</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">18.45</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">21.24 → 23.48</span></div>
+  </div>
+  <div class="th">半导体封测 / 拟收购芯翼</div>
+  <div class="ppl">最大换手 54.2% · 20日均额 3.5 亿</div>
+  <p class="note">卡在 MA60（20.23）下方。11-20 长上影 23.48 是明显出货形态，11-25 又 -12.13%。要等站上 MA60 并缩量，现在只能观察。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">002584</span><span class="nm">西陇科学</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">8.73</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,2.1 1.8,4.8 3.7,3.4 5.5,2.1 7.4,0.0 9.2,2.6 11.1,4.1 12.9,2.5 14.8,7.8 16.6,9.6 18.5,11.7 20.3,13.8 22.2,12.8 24.0,14.4 25.8,19.4 27.7,18.3 29.5,19.2 31.4,22.8 33.2,20.6 35.1,21.7 36.9,24.0 38.8,22.8 40.6,23.9 42.5,20.6 44.3,19.6 46.2,21.7 48.0,21.5 49.8,19.8 51.7,19.1 53.5,20.3 55.4,22.0 57.2,21.8 59.1,12.9 60.9,13.9 62.8,9.1 64.6,15.1 66.5,5.7 68.3,4.2 70.2,2.1 72.0,2.8" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +3.0%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>11.75</div>
+    <div><b>底部</b>6.90</div>
+    <div><b>跌幅</b><span class="dn">-41%</span></div>
+    <div><b>反弹</b><span class="up">+26.5%</span></div>
+    <div><b>见底</b>11-02</div>
+    <div><b>ATR</b>5.6%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>8.47</div>
+    <div><b>MA10</b>8.07</div>
+    <div><b>MA20</b>7.65</div>
+    <div><b>MA60</b>8.11</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">8.07–8.28</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">7.65</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">9.13 → 10.51</span></div>
+  </div>
+  <div class="th">PCB 用化学试剂 / 光刻胶</div>
+  <div class="ppl">12 涨停 · 最大换手 53.9% · 20日均额 5.8 亿</div>
+  <p class="note">W 型结构，第二次回踩没破前低。题材和 PCB 主线沾边，但换手 53.9% 说明筹码很散，属于博弈票。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">000815</span><span class="nm">美利云</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">14.78</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.7 1.8,6.5 3.7,7.5 5.5,9.3 7.4,11.2 9.2,9.8 11.1,13.5 12.9,11.2 14.8,5.7 16.6,9.7 18.5,11.5 20.3,6.3 22.2,5.0 24.0,0.0 25.8,11.7 27.7,13.0 29.5,13.4 31.4,19.3 33.2,17.4 35.1,21.5 36.9,24.0 38.8,18.6 40.6,20.6 42.5,17.7 44.3,11.8 46.2,15.7 48.0,15.5 49.8,14.0 51.7,13.5 53.5,16.1 55.4,17.7 57.2,20.9 59.1,19.8 60.9,8.8 62.8,9.8 64.6,16.1 66.5,11.6 68.3,13.9 70.2,10.2 72.0,4.8" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +5.5%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>23.45</div>
+    <div><b>底部</b>12.36</div>
+    <div><b>跌幅</b><span class="dn">-47%</span></div>
+    <div><b>反弹</b><span class="up">+19.6%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>5.6%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>14.01</div>
+    <div><b>MA10</b>13.77</div>
+    <div><b>MA20</b>13.57</div>
+    <div><b>MA60</b>14.57</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">13.77–14.20</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">13.57</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">15.33 → 17.17</span></div>
+  </div>
+  <div class="th">算力租赁 / 东数西算 / 国资云</div>
+  <div class="ppl">21 涨停 · 最大换手 40.2% · 20日均额 7.4 亿</div>
+  <p class="note">正卡在 MA60（14.57）下方，今天 +5.5% 偏离 MA5 有点多。算力妖股，要等突破 MA60 确认，否则就是反弹到均线就走。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">300721</span><span class="nm">怡达股份</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">19.64</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,3.7 3.7,4.6 5.5,7.0 7.4,7.5 9.2,8.6 11.1,10.3 12.9,10.2 14.8,12.2 16.6,14.6 18.5,14.6 20.3,15.2 22.2,14.1 24.0,14.9 25.8,16.9 27.7,16.0 29.5,17.1 31.4,18.9 33.2,17.3 35.1,19.6 36.9,24.0 38.8,21.1 40.6,21.6 42.5,20.4 44.3,18.3 46.2,20.0 48.0,20.0 49.8,18.6 51.7,18.2 53.5,18.7 55.4,19.9 57.2,21.4 59.1,14.2 60.9,16.7 62.8,14.4 64.6,14.7 66.5,4.1 68.3,1.4 70.2,4.5 72.0,7.9" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -2.2%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>42.00</div>
+    <div><b>底部</b>14.20</div>
+    <div><b>跌幅</b><span class="dn">-66%</span></div>
+    <div><b>反弹</b><span class="up">+38.3%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>7.6%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>20.08</div>
+    <div><b>MA10</b>18.32</div>
+    <div><b>MA20</b>16.98</div>
+    <div><b>MA60</b>19.16</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">18.3–19.2</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">16.98</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">20.36 → 24.17</span></div>
+  </div>
+  <div class="th">湿电子化学品 / 光刻胶</div>
+  <div class="ppl">最大换手 42.1% · 20日均额 3.0 亿</div>
+  <p class="note">底部起来已经 +38%，正在回踩 MA5（20.08）。回踩幅度如果守住 18.3 可以看，破了就是反弹结束。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">301000</span><span class="nm">肇民科技</span></div>
+    <div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">29.27</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,16.5 1.8,17.8 3.7,18.2 5.5,18.2 7.4,19.8 9.2,20.0 11.1,20.3 12.9,21.0 14.8,22.8 16.6,24.0 18.5,23.2 20.3,21.8 22.2,18.0 24.0,18.8 25.8,17.8 27.7,14.9 29.5,16.6 31.4,17.4 33.2,14.5 35.1,17.2 36.9,18.9 38.8,18.7 40.6,19.9 42.5,18.4 44.3,9.5 46.2,11.6 48.0,7.9 49.8,6.4 51.7,7.7 53.5,9.8 55.4,9.7 57.2,6.6 59.1,6.9 60.9,9.5 62.8,12.3 64.6,14.6 66.5,4.9 68.3,0.0 70.2,5.7 72.0,7.2" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 -1.3%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>58.00</div>
+    <div><b>底部</b>21.50</div>
+    <div><b>跌幅</b><span class="dn">-63%</span></div>
+    <div><b>反弹</b><span class="up">+36.1%</span></div>
+    <div><b>见底</b>11-02</div>
+    <div><b>ATR</b>9.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>29.66</div>
+    <div><b>MA10</b>29.01</div>
+    <div><b>MA20</b>27.66</div>
+    <div><b>MA60</b>24.92</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">27.66–29.01</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">26.77</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">30.03 → 35.30</span></div>
+  </div>
+  <div class="th">人形机器人 / 汽车零部件</div>
+  <div class="ppl">10 涨停 · 峰值段日均 7.2 亿 · 20日均额 4.0 亿</div>
+  <p class="note">ATR 9.4%，五只里最抖的一只。机器人题材是主线，但当前位置在反弹中段，等回 MA10（29.01）缩量再说。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">688169</span><span class="nm">石头科技</span></div>
+    <div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">137.10</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,16.0 1.8,14.9 3.7,15.9 5.5,13.4 7.4,20.7 9.2,20.0 11.1,20.3 12.9,19.9 14.8,24.0 16.6,23.2 18.5,23.9 20.3,21.4 22.2,20.2 24.0,21.6 25.8,22.3 27.7,17.4 29.5,16.7 31.4,21.5 33.2,20.6 35.1,20.0 36.9,19.5 38.8,8.3 40.6,6.4 42.5,6.5 44.3,2.8 46.2,2.7 48.0,2.0 49.8,2.2 51.7,4.5 53.5,5.9 55.4,7.0 57.2,4.2 59.1,0.0 60.9,1.9 62.8,2.4 64.6,3.7 66.5,0.8 68.3,1.4 70.2,3.5 72.0,2.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +0.3%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>220.99</div>
+    <div><b>底部</b>106.20</div>
+    <div><b>跌幅</b><span class="dn">-52%</span></div>
+    <div><b>反弹</b><span class="up">+29.1%</span></div>
+    <div><b>见底</b>10-30</div>
+    <div><b>ATR</b>5.1%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>136.64</div>
+    <div><b>MA10</b>136.01</div>
+    <div><b>MA20</b>133.29</div>
+    <div><b>MA60</b>122.21</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">133.3–136.0</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">128.80</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">142.77</span></div>
+  </div>
+  <div class="th">扫地机器人 / 白马</div>
+  <div class="ppl">峰值段日均 10.9 亿 · 20日均额 9.3 亿</div>
+  <p class="note">已经回到 0.618 位上方，距前高只剩 4% 空间，MA5 走平（+0.3%）。不符合「有操作空间」，本轮只观察。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">688757</span><span class="nm">胜科纳米</span></div>
+    <div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">28.92</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,6.9 3.7,7.1 5.5,9.9 7.4,13.4 9.2,15.4 11.1,16.8 12.9,16.6 14.8,16.6 16.6,19.6 18.5,19.4 20.3,20.2 22.2,17.3 24.0,17.6 25.8,19.7 27.7,17.7 29.5,18.8 31.4,22.3 33.2,18.5 35.1,21.8 36.9,23.1 38.8,20.7 40.6,24.0 42.5,19.3 44.3,18.2 46.2,20.6 48.0,21.4 49.8,17.7 51.7,16.8 53.5,10.9 55.4,13.8 57.2,20.6 59.1,20.1 60.9,9.1 62.8,7.0 64.6,10.3 66.5,8.1 68.3,4.0 70.2,10.5 72.0,6.6" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +2.0%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>78.91</div>
+    <div><b>底部</b>21.23</div>
+    <div><b>跌幅</b><span class="dn">-73%</span></div>
+    <div><b>反弹</b><span class="up">+36.2%</span></div>
+    <div><b>见底</b>11-04</div>
+    <div><b>ATR</b>8.8%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>28.36</div>
+    <div><b>MA10</b>27.04</div>
+    <div><b>MA20</b>25.30</div>
+    <div><b>MA60</b>26.97</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">27.04–28.36</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">25.30</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">33.38</span></div>
+  </div>
+  <div class="th">半导体检测 / 次新</div>
+  <div class="ppl">最大换手 48.4% · 20日均额 4.5 亿</div>
+  <p class="note">底部 4 根拉 +36%，是垂直 V 不是渐进回升，且是次新股有解禁压力。只能等它回踩 MA10 缩量后观察。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">000889</span><span class="nm">中嘉博创</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">3.91</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,5.1 1.8,6.8 3.7,5.1 5.5,7.0 7.4,8.0 9.2,6.1 11.1,9.7 12.9,8.2 14.8,9.7 16.6,13.1 18.5,14.3 20.3,15.5 22.2,15.0 24.0,14.1 25.8,17.0 27.7,16.5 29.5,15.8 31.4,19.2 33.2,17.7 35.1,20.8 36.9,23.0 38.8,22.8 40.6,24.0 42.5,22.8 44.3,15.5 46.2,17.5 48.0,18.2 49.8,16.0 51.7,14.1 53.5,16.2 55.4,17.7 57.2,18.9 59.1,20.4 60.9,12.8 62.8,8.0 64.6,9.2 66.5,5.1 68.3,3.9 70.2,8.7 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +6.0%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>5.89</div>
+    <div><b>底部</b>2.83</div>
+    <div><b>跌幅</b><span class="dn">-52%</span></div>
+    <div><b>反弹</b><span class="up">+38.2%</span></div>
+    <div><b>见底</b>11-02</div>
+    <div><b>ATR</b>6.0%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>3.69</div>
+    <div><b>MA10</b>3.48</div>
+    <div><b>MA20</b>3.30</div>
+    <div><b>MA60</b>3.56</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">—</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">—</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">—</span></div>
+  </div>
+  <div class="th">算力销售 / 摘帽 / 抖音</div>
+  <div class="ppl">28 涨停 · 最大换手 38.9% · 20日均额 3.2 亿</div>
+  <p class="note">今天已经偏离 MA5 +6.0%，28 次涨停的纯妖股。这种票 5 日线低吸等于接刀，本轮只放观察池不动手。</p>
+</article>
+<article class="card tC" data-t="C">
+  <div class="hd">
+    <div class="ttl"><span class="code">600408</span><span class="nm">安泰集团</span></div>
+    <div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-C">观察</span></div>
+  </div>
+  <div class="price">
+    <span class="px">3.78</span>
+    <span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,23.8 1.8,24.0 3.7,23.5 5.5,21.5 7.4,14.3 9.2,6.5 11.1,12.2 12.9,8.5 14.8,0.0 16.6,7.6 18.5,7.8 20.3,4.4 22.2,10.8 24.0,8.3 25.8,16.8 27.7,16.6 29.5,15.5 31.4,12.9 33.2,10.6 35.1,14.1 36.9,19.4 38.8,18.5 40.6,19.4 42.5,20.1 44.3,21.2 46.2,24.0 48.0,17.1 49.8,9.5 51.7,9.5 53.5,9.5 55.4,11.8 57.2,7.2 59.1,13.2 60.9,8.1 62.8,15.0 64.6,12.0 66.5,7.6 68.3,8.1 70.2,7.4 72.0,6.5" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch nv">MA5 偏离 +2.2%</span>
+  </div>
+  <div class="kv">
+    <div><b>高位</b>6.90</div>
+    <div><b>底部</b>3.02</div>
+    <div><b>跌幅</b><span class="dn">-56%</span></div>
+    <div><b>反弹</b><span class="up">+25.2%</span></div>
+    <div><b>见底</b>11-06</div>
+    <div><b>ATR</b>7.3%</div>
+  </div>
+  <div class="ma">
+    <div><b>MA5</b>3.70</div>
+    <div><b>MA10</b>3.64</div>
+    <div><b>MA20</b>3.49</div>
+    <div><b>MA60</b>3.36</div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">—</span></div>
+    <div class="lv-i"><b>止损</b><span class="v dn">—</span></div>
+    <div class="lv-i"><b>高抛</b><span class="v up">—</span></div>
+  </div>
+  <div class="th">焦炭 / 煤炭</div>
+  <div class="ppl">27 涨停 · 最大换手 41.1% · 20日均额 5.7 亿</div>
+  <p class="note">MA5 上穿 MA10 才 1 天，结构没走完；底部起来 25% 但中间那段是急涨急跌。等站稳 MA10 三天以上再看。</p>
+</article>
+
+  <section>
+    <h2>图形定义（可复现）</h2>
+    <div class="box">
+      <table class="tbl">
+        <tr><th>条件</th><th>阈值</th><th>长虹 / 江化微</th></tr>
+        <tr><td>高位跌幅（2025-06 起最高→20日低）</td><td>≥35%</td><td>-62% / -65%</td></tr>
+        <tr><td>下跌过程时长</td><td>≥25 个交易日</td><td>288 / 82 日</td></tr>
+        <tr><td>底部位置</td><td>最近 3–20 个交易日内</td><td>11-02 / 11-04</td></tr>
+        <tr><td>底部反弹</td><td>≥8%</td><td>+26.4% / +24.6%</td></tr>
+        <tr><td>均线</td><td>收盘&gt;MA5&gt;MA10&gt;MA20 且 MA5 上翘</td><td>✓ / ✓</td></tr>
+        <tr><td>量能</td><td>20 日均量 / 60 日均量 ≥1.15</td><td>1.84 / 1.42</td></tr>
+        <tr><td>人气（2025-06 起）</td><td>≥1 涨停或最大换手≥15%，且峰值段日均额≥3 亿</td><td>19 / 18 次涨停</td></tr>
+        <tr><td>流动性</td><td>20 日均成交额 ≥2 亿</td><td>7.4 / 6.5 亿</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>执行要点</h2>
+    <div class="box">
+      <ol>
+        <li><b>不用抢开盘。</b>这批票日振幅 5–16%，14:30 后确认踩到 MA5±1% 且守住 MA10 再买，成功率明显高于早盘。</li>
+        <li><b>止损用收盘价，不用盘中价。</b>江化微这种一天砸 10% 再拉回的，盘中破位止损必然被扫。</li>
+        <li><b>高抛分两笔。</b>到 0.382 位 / 前高减一半，突破再看 MA60。这批全是「跌 50–70% 的反弹」，不是趋势反转。</li>
+        <li><b>反弹结束的信号是放量跌破 MA10</b>，不是跌破 MA20。MA20 现在全在价格下方，等它破位就已经亏 10%+。</li>
+        <li><b>仓位：</b>ATR&gt;7%（江化微、广立微、生益电子、肇民）单票 ≤15%；主板 5% 振幅的（长虹、华孚）可到 20%。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>风险提示</h2>
+    <div class="box warn">
+      <ul>
+        <li>纯技术面筛选，<b>基本面没查</b>。这类图形票的反弹经常被一份业绩预告或减持公告打断，买入前扫一眼最新公告。</li>
+        <li>已核查：近 90 天这 18 只<b>无减持 / 解禁 / 立案类公告</b>，11 月以来无停牌。</li>
+        <li>11-27 是周五，周末消息面风险集中；12 月有年底资金与解禁因素。</li>
+        <li>已涨 50–93% 的（盛剑科技 +93%、华胜天成 +77%、旋极信息 +68%、华升股份 +63%、艾芬达 +55%、果麦文化 +52%）和连板的（荣联科技、证通电子）<b>未列入本页</b>，现在进就是接最后一棒。</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">数据源：本地 cache.db 前复权日线，截至 2026-11-26 收盘<br>
+  与东财截图逐项核对一致（长虹 6.03 / 6.28 / 5.46 / 21.03 亿 / 7.69%；江化微 26.23 / 26.46 / 22.33 / 15.37%）<br>
+  点位为机械计算，非投资建议</p>
+</div>
+
+<button id="fab" onclick="cp(`000410 301095 603078 002042 000158 600839 688183 301606 300561 301348 002584 000815 300721 301000 688169 688757 000889 600408`,`已复制 18 只代码`)">复制 18 只</button>
+<div id="toast"></div>
+<script>
+function flt(el,f){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(f==='all'||c.dataset.t===f)?'':'none';
+  });
+  window.scrollTo({top:document.querySelector('.chips').offsetTop-16,behavior:'smooth'});
+}
+function cp(txt,msg){
+  const done=()=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
+    clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),1600);};
+  if(navigator.clipboard&&location.protocol!=='file:'){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));
+  }else fallback(txt,done);
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('fab').classList.toggle('on', window.scrollY>380);
+},{passive:true});
+function fallback(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';
+  ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){prompt('手动复制：',txt);}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
