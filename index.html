@@ -38,7 +38,6 @@
   .pill.scan{background:#10b981;color:#04291a}
   .pill.analysis{background:#f97316;color:#2a1200}
   .pill.kb{background:#818cf8;color:#10132a}
-  .pill.risk{background:#c084fc;color:#1b0b33}
   .pill.ai{background:#38bdf8;color:#04121f}
   .ai-desc{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.6}
   .ai-btns{display:flex;gap:10px;margin-top:12px}
@@ -47,9 +46,12 @@
   .ai-btn:active{transform:scale(.98)}
   .ai-note{font-size:11px;color:var(--sub);margin-top:10px;line-height:1.5}
   .ai-note.ok{color:var(--neon)}
-  .snap-item{padding:10px;overflow:hidden}
-  .snap-thumb{width:100%;border-radius:8px;border:1px solid var(--line);display:block;background:#0f1626}
-  .snap-meta{font-size:11.5px;color:var(--sub);margin-top:6px;text-align:center}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:12.5px;cursor:pointer;user-select:none}
+  .chip.on{background:var(--neon-dim);border-color:var(--neon-line);color:var(--neon)}
+  .ssearch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:13.5px;margin-bottom:6px;outline:none}
+  .ssearch:focus{border-color:var(--neon-line)}
+  .count{color:var(--sub);font-size:11.5px;margin:2px 0 12px}
   .item .title{font-size:14.5px;font-weight:600;flex:1;line-height:1.4}
   .item .meta{display:flex;gap:10px;color:var(--sub);font-size:11.5px;margin-top:6px}
   .item.latest-item{border-color:var(--neon-line);background:linear-gradient(160deg,rgba(61,220,151,.07),var(--card) 55%)}
@@ -71,10 +73,10 @@
     <div class="tab" data-type="review">🖥️ 复盘日报<span class="dev">PC 端</span></div>
     <div class="tab" data-type="sector">🧭 板块分析<span class="dev">随时</span></div>
     <div class="tab" data-type="scan">🔬 景气<span class="dev">收盘后</span></div>
+    <div class="tab" data-type="picks">🎯 板块选股<span class="dev">盘前</span></div>
     <div class="tab" data-type="analysis">📑 分析页<span class="dev">归档</span></div>
     <div class="tab" data-type="kb">📚 知识库<span class="dev">随时</span></div>
-    <div class="tab" data-type="picks">🎯 板块选股<span class="dev">盘前</span></div>
-    <div class="tab" data-type="risk">📸 风险截图<span class="dev">最新</span></div>
+    <div class="tab" data-type="all">🗂 汇总<span class="dev">全部内容</span></div>
     <div class="tab" data-type="ai">🤖 AI包<span class="dev">投研参谋</span></div>
   </div>
   <div class="list" id="list"></div>
@@ -304,7 +306,7 @@ const tabs = document.querySelectorAll(".tab");
 const MAX_HISTORY = 10;
 
 function render(){
-  if(cur === "risk"){ renderRisk(); return; }
+  if(cur === "all"){ renderAll(); return; }
   if(cur === "ai"){ renderAI(); return; }
   const items = REPORTS.filter(r=>r.type===cur)
     .sort((a,b)=>b.date.localeCompare(a.date));
@@ -313,7 +315,7 @@ function render(){
   const card = r => `
     <a class="item" href="${r.path}">
       <div class="top">
-        <span class="pill ${r.type}">${{strategy:"策略",review:"复盘",sector:"板块",scan:"景气",analysis:"分析",kb:"知识库",picks:"选股",risk:"截图"}[r.type]||r.type}</span>
+        <span class="pill ${r.type}">${{strategy:"策略",review:"复盘",sector:"板块",scan:"景气",analysis:"分析",kb:"知识库",picks:"选股"}[r.type]||r.type}</span>
         <span class="title">${r.title}</span>
       </div>
       <div class="meta">
@@ -334,26 +336,31 @@ function render(){
   if(btn) btn.addEventListener("click",()=>{ expanded = !expanded; render(); });
 }
 
-// 风险节点截图：读 reports/risk_snaps/list.json —— 默认只展示最新一张，展开看历史
-function renderRisk(){
-  fetch("reports/risk_snaps/list.json").then(r=>r.json()).then(arr=>{
-    if(!arr || !arr.length){ listEl.innerHTML = `<div class="empty">暂无风险节点截图（在平台 /risk 页点「📸 截图发布」生成）</div>`; return; }
-    arr.sort((a,b)=> (b.date+(b.file||"")).localeCompare(a.date+(a.file||"")));
-    const card = s => `
-      <a class="item snap-item" href="${s.path}" target="_blank">
-        <img class="snap-thumb" loading="lazy" src="${s.path}" alt="${s.name}">
-        <div class="snap-meta">${s.name} · ${s.date}</div>
-      </a>`;
-    let html = card(arr[0]).replace('class="item snap-item"', 'class="item snap-item latest-item"');
-    const history = arr.slice(1, 1+MAX_HISTORY);
-    if(arr.length > 1){
-      html += `<div class="toggle" id="toggleBtn">${expanded?"▲ 收起过往记录":"▼ 展开过往记录（"+history.length+"）"}</div>`;
-      if(expanded) html += history.map(card).join("");
-    }
-    listEl.innerHTML = html;
-    const btn = document.getElementById("toggleBtn");
-    if(btn) btn.addEventListener("click",()=>{ expanded = !expanded; render(); });
-  }).catch(()=>{ listEl.innerHTML = `<div class="empty">暂无风险节点截图</div>`; });
+// 🗂 汇总：REPORTS 全量平铺（分类 chips + 标题搜索，纯前端过滤不重排 DOM）
+function renderAll(){
+  const labels={strategy:"策略",review:"复盘",sector:"板块",scan:"景气",picks:"选股",analysis:"分析",kb:"知识库"};
+  const items=REPORTS.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||""));
+  let html=`<div class="chips"><span class="chip on" data-k="all">全部</span>`
+    +Object.keys(labels).map(k=>`<span class="chip" data-k="${k}">${labels[k]}</span>`).join("")+`</div>`;
+  html+=`<input class="ssearch" id="allKw" placeholder="🔎 搜标题，或点分类过滤…">`;
+  html+=`<div class="count" id="allCount">共 ${items.length} 条</div>`;
+  html+=items.map(card).join("");
+  listEl.innerHTML=html;
+  const cards=listEl.querySelectorAll("a.item");
+  cards.forEach((el,i)=>{el.dataset.t=items[i].type; el.dataset.q=(items[i].title||"").toLowerCase();});
+  let f="all";
+  const apply=()=>{
+    const kw=(document.getElementById("allKw").value||"").trim().toLowerCase();
+    let n=0;
+    cards.forEach(el=>{
+      const ok=(f==="all"||el.dataset.t===f)&&(!kw||el.dataset.q.includes(kw));
+      el.style.display=ok?"":"none"; if(ok)n++;
+    });
+    document.getElementById("allCount").textContent="显示 "+n+" / "+items.length+" 条";
+    document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k===f));
+  };
+  document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{f=c.dataset.k;apply();}));
+  document.getElementById("allKw").addEventListener("input",apply);
 }
 
 // AI 数据包：读 mobile/mobile_pack_latest.md —— 展示生成信息 + 一键复制/下载
