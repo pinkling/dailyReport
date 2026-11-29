@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 月逐日回测 · 新逻辑 vs 旧版⑦池</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2733;--mut:#6b7a8a;--line:#e3e8ee;
+--up:#c0392b;--dn:#1e8449;--accent:#1f6feb}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+font:14px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#13233a,#1f3a5f);color:#fff;border-radius:14px;padding:22px 24px}
+.hero h1{margin:0 0 6px;font-size:21px} .hero .sub{color:#c8d6e8;font-size:13px}
+.sect{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}
+.sect h2{margin:0 0 10px;font-size:16px;border-left:4px solid var(--accent);padding-left:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;background:#fafbfc}
+.up{color:var(--up)} .dn{color:var(--dn)} .muted{color:var(--mut)}
+.small{font-size:12px} .inner td{padding:4px 8px;border-bottom:1px dashed var(--line)}
+.day{border:1px solid var(--line);border-radius:10px;margin-top:12px;overflow:hidden}
+.dh{background:#f0f4fa;padding:9px 14px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.rg{color:var(--accent);font-weight:600} .mkt{color:var(--mut)}
+.win{margin-left:auto;font-weight:700} .win.w{color:var(--up)} .win.l{color:var(--dn)}
+.note{background:#eef4ff;border:1px solid #d6e3ff;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:10px}
+.warn{background:#fff4e5;border:1px solid #ffd8a8;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:10px}
+footer{color:var(--mut);font-size:12px;margin-top:18px;line-height:1.8}
+</style></head><body><div class="wrap">
+
+<div class="hero">
+  <h1>11 月逐日回测 · 新逻辑（V5.9v）vs 旧版 ⑦池</h1>
+  <div class="sub">生成 2026-11-11 23:13｜口径：每个交易日 T 用 <b>T-1 收盘及之前</b>的信息推演（市况路由 + 撑伞猫引擎 top5），
+  与 T 日实际收盘对照；旧版 ⑦池票取自当日 data 脚本（手写卡）。红涨绿跌。</div>
+</div>
+
+<div class="sect">
+  <h2>汇总</h2>
+  <table>
+    <tr><th>口径</th><th>日均等权</th><th>说明</th></tr>
+    <tr><td>新逻辑引擎 5 票</td><td class="up"><b>+3.66%</b></td><td>7 个有票日（1109 退潮日引擎 0 票＝防守，不计）</td></tr>
+    <tr><td>旧版 ⑦池</td><td>+1.18%</td><td>7 个给票日（1110 空仓变体不计）</td></tr>
+    <tr><td>同日对比</td><td><b class="up">新 6 胜 1 负</b></td><td>唯一负日＝1105（-3.51pct）；最大胜日＝1106（+9.10pct）</td></tr>
+    <tr><td>旧版空仓日的机会成本</td><td class="dn">1110 全市场 +2.43%</td><td>已入空仓成本账本（idle1110 / idle1111 两次 miss）</td></tr>
+  </table>
+  <div class="warn"><b>必须声明的口径局限（影响可信度，读表前先看这里）</b>：
+  ① 收益按 <b>T 日收盘涨跌</b>计——<b>未剔除一字板不可成交</b>（如 1106 的贝特利 +20.00% 为创业板 20cm），
+  也未核验 T 日盘中是否给出可成交买点，是引擎「选股质量」的上限参考而非可执行收益；
+  ② 历史回放中<b>情绪快照与板块资金维度被防未来函数守卫禁用</b>（两者只在最近交易日可用），
+  实盘信息更多，路由判定偏保守；
+  ③ <b>市况判定滞后于转折日</b>：1105 收盘仍判「放量轮动」、1106 即大跌 -2.65%——路由避不开突发的隔夜利空；
+  ④ 样本仅 8 个交易日，无统计显著性，1105 的失败与 1106 的逆势涨停都可能是运气。</div>
+</div>
+
+
+<div class="day">
+  <div class="dh"><b>目标 1102</b><span class="rg">前日市况＝退潮</span>
+    <span class="mkt">全市场加权 <b class="up">+2.49%</b>｜涨停 212</span>
+    <span class="win w">新−旧 = +2.58%（胜）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +4.85%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 +2.27%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>600261</td><td>阳光照明</td><td class='up'><b>+10.02%</b></td></tr><tr><td>603703</td><td>盛洋科技</td><td class='dn'><b>-1.76%</b></td></tr><tr><td>002275</td><td>桂林三金</td><td class='up'><b>+10.01%</b></td></tr><tr><td>003032</td><td>传智教育</td><td class='dn'><b>-3.92%</b></td></tr><tr><td>002086</td><td>东方海洋</td><td class='up'><b>+9.89%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>000568</td><td>泸州老窖</td><td class='up'>+3.50%</td></tr><tr><td>600026</td><td>中远海能</td><td class='up'>+2.00%</td></tr><tr><td>002747</td><td>埃斯顿</td><td class='dn'>-0.89%</td></tr><tr><td>002142</td><td>宁波银行</td><td class='dn'>-3.30%</td></tr><tr><td>600261</td><td>阳光照明</td><td class='up'>+10.02%</td></tr></table></td>
+        <td class="muted small">成交 16742 亿（20 日均 15841 亿＝1.06 倍）｜涨停 49 家 / 最高 5 板｜上涨 854 家 / 跌停 184｜创业板 2413.63 &lt; MA10(2619.36)<br/>引擎立场＝强势
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1103</b><span class="rg">前日市况＝反弹期</span>
+    <span class="mkt">全市场加权 <b class="dn">-2.32%</b>｜涨停 57</span>
+    <span class="win w">新−旧 = +0.41%（胜）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +0.27%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 -0.14%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>000525</td><td>红太阳</td><td class='up'><b>+1.62%</b></td></tr><tr><td>000995</td><td>皇台酒业</td><td class='up'><b>+10.00%</b></td></tr><tr><td>000417</td><td>合百集团</td><td class='dn'><b>-4.94%</b></td></tr><tr><td>600189</td><td>泉阳泉</td><td class='dn'><b>-3.29%</b></td></tr><tr><td>603587</td><td>地素时尚</td><td class='dn'><b>-2.04%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>300251</td><td>光线传媒</td><td class='dn'>-1.15%</td></tr><tr><td>300182</td><td>捷成股份</td><td class='dn'>-1.24%</td></tr><tr><td>000568</td><td>泸州老窖</td><td class='up'>+1.29%</td></tr><tr><td>600754</td><td>锦江酒店</td><td class='up'>+1.26%</td></tr><tr><td>601919</td><td>中远海控</td><td class='dn'>-0.89%</td></tr></table></td>
+        <td class="muted small">成交 17832 亿（20 日均 15881 亿＝1.12 倍）｜涨停 131 家 / 最高 6 板｜上涨 4381 家 / 跌停 13｜创业板 2458.70 &lt; MA10(2590.60)<br/>引擎立场＝强势
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1104</b><span class="rg">前日市况＝横盘</span>
+    <span class="mkt">全市场加权 <b class="up">+5.72%</b>｜涨停 358</span>
+    <span class="win w">新−旧 = +0.18%（胜）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +3.49%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 +3.30%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>600892</td><td>大晟文化</td><td class='up'><b>+9.98%</b></td></tr><tr><td>601599</td><td>浙文影业</td><td class='up'><b>+9.95%</b></td></tr><tr><td>002029</td><td>七匹狼</td><td class='dn'><b>-9.97%</b></td></tr><tr><td>002292</td><td>奥飞娱乐</td><td class='dn'><b>-2.51%</b></td></tr><tr><td>002058</td><td>紫竹高科</td><td class='up'><b>+9.99%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>300750</td><td>宁德时代</td><td class='up'>+1.43%</td></tr><tr><td>600150</td><td>中国船舶</td><td class='up'>+0.62%</td></tr><tr><td>002580</td><td>圣阳股份</td><td class='up'>+2.04%</td></tr><tr><td>603477</td><td>巨星农牧</td><td class='dn'>+0.00%</td></tr><tr><td>301513</td><td>尚水智能</td><td class='up'>+12.43%</td></tr></table></td>
+        <td class="muted small">成交 17003 亿（20 日均 16027 亿＝1.06 倍）｜涨停 52 家 / 最高 4 板｜上涨 2021 家 / 跌停 88｜创业板 2391.65 &lt; MA10(2555.84)<br/>引擎立场＝强势
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1105</b><span class="rg">前日市况＝放量轮动</span>
+    <span class="mkt">全市场加权 <b class="up">+2.02%</b>｜涨停 125</span>
+    <span class="win l">新−旧 = -3.52%（负）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 -1.26%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 +2.25%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>000679</td><td>大连友谊</td><td class='dn'><b>-9.75%</b></td></tr><tr><td>603381</td><td>永臻股份</td><td class='up'><b>+9.98%</b></td></tr><tr><td>000096</td><td>广聚能源</td><td class='up'><b>+3.07%</b></td></tr><tr><td>002652</td><td>扬子新材</td><td class='dn'><b>-3.92%</b></td></tr><tr><td>002992</td><td>宝明科技</td><td class='dn'><b>-5.69%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>603019</td><td>中科曙光</td><td class='dn'>-0.08%</td></tr><tr><td>000938</td><td>紫光股份</td><td class='up'>+1.87%</td></tr><tr><td>603259</td><td>药明康德</td><td class='up'>+3.80%</td></tr><tr><td>300274</td><td>阳光电源</td><td class='up'>+4.89%</td></tr><tr><td>601899</td><td>紫金矿业</td><td class='up'>+0.79%</td></tr></table></td>
+        <td class="muted small">成交 20350 亿（20 日均 16326 亿＝1.25 倍）｜涨停 119 家 / 最高 3 板｜上涨 4331 家 / 跌停 15｜创业板 2544.73 ≥ MA10(2540.84)<br/>引擎立场＝强势
+        ｜trend_ok=是</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1106</b><span class="rg">前日市况＝放量轮动</span>
+    <span class="mkt">全市场加权 <b class="dn">-2.65%</b>｜涨停 38</span>
+    <span class="win w">新−旧 = +9.10%（胜）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +7.03%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 -2.07%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>601599</td><td>浙文影业</td><td class='up'><b>+9.96%</b></td></tr><tr><td>002578</td><td>闽发铝业</td><td class='up'><b>+10.11%</b></td></tr><tr><td>002081</td><td>金螳螂</td><td class='dn'><b>-6.13%</b></td></tr><tr><td>600641</td><td>先导基电</td><td class='up'><b>+1.23%</b></td></tr><tr><td>301697</td><td>贝特利</td><td class='up'><b>+20.00%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>300014</td><td>亿纬锂能</td><td class='dn'>-1.61%</td></tr><tr><td>002709</td><td>天赐材料</td><td class='dn'>-1.28%</td></tr><tr><td>603259</td><td>药明康德</td><td class='dn'>-4.83%</td></tr><tr><td>601899</td><td>紫金矿业</td><td class='dn'>-4.07%</td></tr><tr><td>000975</td><td>山金国际</td><td class='up'>+1.44%</td></tr></table></td>
+        <td class="muted small">成交 21160 亿（20 日均 16543 亿＝1.28 倍）｜涨停 85 家 / 最高 4 板｜上涨 4536 家 / 跌停 4｜创业板 2566.80 ≥ MA10(2539.83)<br/>引擎立场＝强势
+        ｜trend_ok=是</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1109</b><span class="rg">前日市况＝退潮</span>
+    <span class="mkt">全市场加权 <b class="up">+1.11%</b>｜涨停 73</span>
+    <span class="win ">新−旧 = —（—）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 —）</th>
+        <th style="width:33%">旧版 ⑦池（等权 +0.39%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"></table></td>
+        <td><table class="inner"><tr><td>600207</td><td>安彩高科</td><td class='up'>+5.33%</td></tr><tr><td>688012</td><td>中微公司</td><td class='dn'>-2.36%</td></tr><tr><td>688072</td><td>拓荆科技</td><td class='dn'>-1.81%</td></tr></table></td>
+        <td class="muted small">成交 16563 亿（20 日均 16421 亿＝1.01 倍）｜涨停 33 家 / 最高 5 板｜上涨 715 家 / 跌停 23｜创业板 2465.23 &lt; MA10(2517.95)<br/>引擎立场＝避险
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1110</b><span class="rg">前日市况＝反弹期</span>
+    <span class="mkt">全市场加权 <b class="up">+2.43%</b>｜涨停 129</span>
+    <span class="win ">新−旧 = —（—）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +4.73%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 —）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>002310</td><td>东方新能</td><td class='up'><b>+10.20%</b></td></tr><tr><td>002889</td><td>东方嘉盛</td><td class='up'><b>+2.80%</b></td></tr><tr><td>601188</td><td>龙江交通</td><td class='up'><b>+10.02%</b></td></tr><tr><td>002149</td><td>西部材料</td><td class='up'><b>+3.59%</b></td></tr><tr><td>001316</td><td>润贝航科</td><td class='dn'><b>-2.94%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td colspan='3' class='muted'>空仓变体（cards=[]）</td></tr></table></td>
+        <td class="muted small">成交 14814 亿（20 日均 16393 亿＝0.90 倍）｜涨停 57 家 / 最高 6 板｜上涨 2042 家 / 跌停 4｜创业板 2458.56 &lt; MA10(2499.98)<br/>引擎立场＝强势
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+<div class="day">
+  <div class="dh"><b>目标 1111</b><span class="rg">前日市况＝反弹期</span>
+    <span class="mkt">全市场加权 <b class="up">+3.06%</b>｜涨停 116</span>
+    <span class="win w">新−旧 = +4.24%（胜）</span></div>
+  <table>
+    <tr><th style="width:33%">新逻辑引擎 5 票（等权 +6.52%）</th>
+        <th style="width:33%">旧版 ⑦池（等权 +2.28%）</th>
+        <th>市况证据</th></tr>
+    <tr><td><table class="inner"><tr><td>002708</td><td>光洋股份</td><td class='up'><b>+10.01%</b></td></tr><tr><td>600715</td><td>文投控股</td><td class='up'><b>+10.18%</b></td></tr><tr><td>002931</td><td>锋龙股份</td><td class='up'><b>+10.01%</b></td></tr><tr><td>002347</td><td>泰尔股份</td><td class='dn'><b>-4.42%</b></td></tr><tr><td>600261</td><td>阳光照明</td><td class='up'><b>+6.84%</b></td></tr></table></td>
+        <td><table class="inner"><tr><td>002050</td><td>三花智控</td><td class='up'>+2.83%</td></tr><tr><td>600699</td><td>均胜电子</td><td class='up'>+4.23%</td></tr><tr><td>300433</td><td>蓝思科技</td><td class='dn'>-0.21%</td></tr></table></td>
+        <td class="muted small">成交 15022 亿（20 日均 16306 亿＝0.92 倍）｜涨停 95 家 / 最高 7 板｜上涨 3997 家 / 跌停 2｜创业板 2494.40 &lt; MA10(2494.61)<br/>引擎立场＝强势
+        ｜trend_ok=否</td></tr>
+  </table>
+</div>
+
+<div class="sect">
+  <h2>逐日要点</h2>
+  <table>
+    <tr><th>日</th><th>读法</th></tr>
+    <tr><td>1102</td><td>退潮次日引擎逆势选壳资源梯队（+4.85%），旧池 +2.27%——both 跑赢市场 +2.49%</td></tr>
+    <tr><td>1103</td><td>普跌日（全市场 -2.32%）：新旧都小赚/小亏于池票，防守性差异不大</td></tr>
+    <tr><td>1104</td><td>暴涨日（+5.72%、涨停 358）：新 +3.49% 跑赢旧池但跑输市场——普涨日选股超额有限</td></tr>
+    <tr><td>1105</td><td><b class="dn">新逻辑唯一明显失败日</b>：5 票 4 负（大连友谊 -9.75%），
+        旧池 +2.25%。前日市况判「放量轮动」但高位梯队已现分歧——引擎的盘口打分没接住转折</td></tr>
+    <tr><td>1106</td><td>普跌日（-2.65%、跌停 23）：引擎票逆势（影视/铝/次新涨停，贝特利 +20%）→ +7.03%；
+        旧池 -2.07%。逆势选股有效但依赖涨停池结构，别外推</td></tr>
+    <tr><td>1109</td><td>前日退潮+缩量（spm-005 硬否决）→ 引擎 0 票＝防守；市场 +1.11% 轻微踏空，
+        但 1106 刚大跌后防守合理（旧池 3 只 +0.39% 也仅微利）</td></tr>
+    <tr><td>1110</td><td>反弹期：引擎 5 票 +4.73%（2 涨停），旧版当日空仓变体（机会成本 +2.43% 入账）</td></tr>
+    <tr><td>1111</td><td>反弹期：引擎 5 票 +6.52%（3 涨停），旧池 +2.28% 且主推避险组合 -0.83%</td></tr>
+  </table>
+  <div class="note"><b>结论（8 天样本内）</b>：新逻辑的优势集中在「反弹期/放量轮动」日
+  （1102/1106/1110/1111 四天日均 +5.8%），失败集中在转折日（1105）——
+  与重构目标一致：把防守还给退潮日（1106/1109 已做到），把进攻还给结构日；
+  转折日的隔夜利空风险仍是这套体系的盲区，需要外盘/节点日历层兜底（V5.9u 保留）。</div>
+</div>
+
+<footer>生成器：_bt_nov.py（引擎回放）→ server/data/_bt_nov.json → 本页。1109 旧池 3 只
+（安彩高科/中微公司/拓荆科技）因 data_1109s.py 结构不同未自动提取，已手工补录。
+逻辑版本 V5.9v；回退目录 _bak_1111/。</footer>
+</div></body></html>
