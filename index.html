@@ -390,7 +390,13 @@ function rowItem(r){
 function renderHome(){
   const of = t => REPORTS.filter(r=>r.type===t).sort(byNewest);
   const st = of("strategy"), rv = of("review");
-  const sec = of("sector"), pk = of("picks"), sc = of("scan"), an = of("analysis"), kb = of("kb");
+  const sec = of("sector"), pk = of("picks"), sc = of("scan"), an = of("analysis");
+  // 「最近」= 非固定产物：排除 日报/复盘/板块/景气/知识库，以及 周报/模拟交易/推荐跟踪
+  const SKIP_TYPE = new Set(["strategy","review","sector","scan","kb"]);
+  const SKIP_TITLE = /周报|模拟交易|推荐跟踪/;
+  const recent = REPORTS
+    .filter(r=>!SKIP_TYPE.has(r.type) && !SKIP_TITLE.test(r.title))
+    .sort(byNewest);
   let h = "";
 
   h += `<div class="hsec">
@@ -409,16 +415,16 @@ function renderHome(){
   </div>`;
 
   h += `<div class="hsec">
-    <div class="hsec-h"><b>📑 分析页 · 复盘衍生</b><span class="go" data-go="analysis">分析 ${an.length} 条 ›</span></div>
+    <div class="hsec-h"><b>🕐 最近</b><span class="go" data-go="analysis">分析页 ${an.length} 条 ›</span></div>
     <div class="rlist">
-      ${an.slice(0,3).map(rowItem).join("")}
-      ${kb[0]?rowItem(kb[0]):''}
+      ${recent.length?recent.slice(0,4).map(rowItem).join(""):'<div class="empty" style="padding:18px 0">暂无</div>'}
     </div>
   </div>`;
 
   h += `<div class="qlinks">
-    <div class="ql" data-go="all">🗂 全部 ${REPORTS.length} 条</div>
-    <div class="ql" data-go="ai">🤖 AI 数据包</div>
+    <div class="ql" data-go="all">🗂 全部 ${REPORTS.length}</div>
+    <div class="ql" data-go="kb">📚 知识库</div>
+    <div class="ql" data-go="ai">🤖 AI 包</div>
   </div>`;
 
   listEl.innerHTML = h;
