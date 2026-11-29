@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12151c"><title>1127 普涨后企稳回升池</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f2f3f5;--card:#fff;--ink:#15181e;--sub:#6b7280;--line:#e6e8eb;--up:#e0313a;--dn:#0f9d58;
+--gold:#b8860b;--blue:#2f6fb3;--gray:#8b93a1}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+header{background:#12151c;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+.h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+.sub{font-size:11px;color:#9aa3b2;margin-top:3px;line-height:1.6}
+.mkt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.mkt div{background:#1d222c;border-radius:8px;padding:7px 8px}
+.mkt b{display:block;font-size:10px;color:#8b94a3;font-weight:500}
+.mkt span{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.mkt i{display:block;font-size:10.5px;font-style:normal;margin-top:1px}
+.mkt2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.mkt2 div{background:#1d222c;border-radius:8px;padding:6px 8px;text-align:center}
+.mkt2 b{display:block;font-size:9.5px;color:#8b94a3;font-weight:500}
+.mkt2 span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.wrap{padding:12px 12px 0}
+.lead{background:var(--card);border-radius:12px;padding:12px;margin-bottom:6px;box-shadow:0 1px 2px rgba(16,24,40,.05);
+font-size:12.5px;line-height:1.72;color:#3d434e}
+.lead b{color:var(--ink)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
+padding:6px 12px;font-size:12.5px;font-family:inherit;font-weight:500}
+.chip.on{background:#12151c;color:#fff;border-color:#12151c}
+.sec{font-size:14px;margin:18px 0 8px;font-weight:700}
+.sec-sub{font-size:11px;color:#9aa1ad;font-weight:500;margin-left:6px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;
+box-shadow:0 1px 2px rgba(16,24,40,.05);border-left:3px solid var(--gray)}
+.tA{border-left-color:var(--up)} .tB{border-left-color:var(--blue)}
+.tC{border-left-color:#c3c8d0} .tG{border-left-color:var(--gold)} .tS{border-left-color:#8e7cc3}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.code{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;margin-right:6px}
+.nm{font-size:16px;font-weight:700}
+.tags{display:flex;gap:4px;flex:0 0 auto}
+.tag{font-size:10px;padding:2px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
+.tag-d{background:#eef0f3;color:#7c8494}
+.tag-A{background:#fdecec;color:#c22a32} .tag-B{background:#eaf1f9;color:#2f6fb3}
+.tag-C{background:#f0f1f3;color:#7c8494} .tag-G{background:#fbf3e0;color:#9a7209}
+.tag-S{background:#f1edf9;color:#6b52a3}
+.price{display:flex;align-items:center;gap:7px;margin:8px 0 2px;flex-wrap:wrap}
+.px{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.sp-wrap{flex:0 0 64px;height:22px} .sp{display:block;width:64px;height:22px}
+.ch,.ex{font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:600}
+.kv,.ma{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ma{grid-template-columns:repeat(4,1fr)}
+.kv div,.ma div{font-size:11px;color:var(--sub);text-align:center}
+.kv b,.ma b{display:block;font-size:9.5px;color:#9aa1ad;font-weight:500}
+.ma .key{color:#c22a32;font-weight:700}
+.sub2{font-size:9.5px;color:#9aa1ad}
+.lv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.lv-i{background:#f7f8fa;border-radius:8px;padding:6px 8px}
+.lv-i b{display:block;font-size:9.5px;color:#9aa1ad;font-weight:500}
+.lv-i .v{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.th{margin-top:9px;font-size:11.5px;font-weight:600}
+.zt{color:var(--up);font-weight:700}
+.ppl{margin-top:2px;font-size:10.5px;color:var(--sub)}
+.note{margin:6px 0 0;font-size:12.5px;color:#3d434e;line-height:1.68}
+.mini{padding:10px 12px}
+.mini-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0 2px;font-size:12px;
+font-variant-numeric:tabular-nums;color:#3d434e}
+.px2{font-size:17px;font-weight:700;color:var(--ink)}
+.mi{white-space:nowrap;display:inline-block}
+.mi b{font-weight:700;color:#c22a32}
+.mi i{font-style:normal;font-size:9.5px;color:#9aa1ad;margin-left:2px}
+.sep{color:#d5d9df}
+.up{color:var(--up)} .dn{color:var(--dn)}
+section{margin-top:16px}
+section h2{font-size:14px;margin:0 0 8px;font-weight:700}
+.box{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.box ol,.box ul{margin:0;padding-left:18px}
+.box li{font-size:12.5px;line-height:1.75;color:#3d434e;margin-bottom:6px}
+.box li:last-child{margin-bottom:0}
+.warn{border-left:3px solid #e0a33a}
+.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.tbl th{text-align:left;color:#9aa1ad;font-weight:500;font-size:10.5px;padding:0 3px 5px}
+.tbl td{padding:4px 3px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl td:first-child{color:var(--sub);width:38%}
+.foot{text-align:center;font-size:11px;color:#a6acb8;margin:18px 0 0;line-height:1.7}
+#fab{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateY(90px);
+z-index:40;background:#12151c;color:#fff;border:0;border-radius:999px;padding:10px 15px;font-size:12px;
+font-weight:600;font-family:inherit;box-shadow:0 5px 18px rgba(16,24,40,.3);transition:.25s;opacity:0}
+#fab.on{transform:translateY(0);opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+background:#12151c;color:#fff;font-size:12.5px;padding:9px 16px;border-radius:8px;opacity:0;transition:.22s;
+pointer-events:none;z-index:50;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header>
+  <div class="h1">普涨之后：谁还能低吸</div>
+  <div class="sub">11-27 收盘 · 488 只涨停 · 中位 +6.76% · 形态池 41 只全部响应指数</div>
+  <div class="mkt">
+    <div><b>上证</b><span>3606.49</span><i class="up">+3.73%</i></div>
+    <div><b>创业板</b><span>2443.96</span><i class="up">+11.61%</i></div>
+    <div><b>科创50</b><span>1346.25</span><i class="up">+15.07%</i></div>
+  </div>
+  <div class="mkt2">
+    <div><b>涨停</b><span class="up">488</span></div>
+    <div><b>跌停</b><span>1</span></div>
+    <div><b>涨/跌</b><span>5024/182</span></div>
+    <div><b>成交</b><span>2.0万亿</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="lead">
+    <b>一句话：今天是半导体和华为算力的总攻日，不是普通普涨。</b>
+    半导体设备 +17.6%、中芯概念 +14.3%（净流入 87 亿）、华为概念 +9.8%（417 亿）、PCB +11.3%（203 亿），
+    而银行 -1.1%、水产 -3.9%。形态池从昨天的 28 只扩到 41 只，<b>但几乎全部脱离 5 日线</b>——
+    明天真正能低吸的只有 10 只，其余都要等回踩。
+  </div>
+  <div class="chips">
+    <button class="chip on" data-f="all" onclick="flt(this,'all')">全部 41</button>
+    <button class="chip" data-f="A" onclick="flt(this,'A')">可低吸 10</button>
+    <button class="chip" data-f="B" onclick="flt(this,'B')">等回踩 10</button>
+    <button class="chip" data-f="C" onclick="flt(this,'C')">不追 10</button>
+    <button class="chip" data-f="G" onclick="flt(this,'G')">黄金 5</button>
+    <button class="chip" data-f="S" onclick="flt(this,'S')">小票科技 6</button>
+  </div>
+
+  <h2 class="sec">A 档 · 明日可低吸<span class="sec-sub">偏离明日 MA5 ≤5%，10 只</span></h2><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">000410</span><span class="nm">沈阳机床</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">6.20</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,17.7 1.8,17.3 3.7,17.8 5.5,18.7 7.4,18.0 9.2,17.5 11.1,16.7 12.9,20.3 14.8,22.9 16.6,22.1 18.5,21.8 20.3,21.4 22.2,22.0 24.0,20.9 25.8,19.7 27.7,21.7 29.5,24.0 31.4,18.4 33.2,21.4 35.1,13.8 36.9,5.4 38.8,6.7 40.6,12.5 42.5,12.4 44.3,14.7 46.2,11.8 48.0,9.1 49.8,9.1 51.7,11.1 53.5,14.7 55.4,16.1 57.2,16.6 59.1,8.5 60.9,10.8 62.8,6.0 64.6,0.0 66.5,1.2 68.3,6.7 70.2,5.3 72.0,0.9" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+4.73%</span>
+    <span class="ex up">超额+1.0pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>9.15</div><div><b>跌幅</b><span class="dn">-44%</span></div>
+    <div><b>反弹</b><span class="up">+22%</span></div><div><b>20日低</b>11-17</div>
+    <div><b>成交</b>6.4亿</div><div><b>ATR</b>6.5%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>6.08</div><div><b>明日MA5</b><span class="key">6.03</span></div>
+    <div><b>明日MA10</b>5.86</div><div><b>前高</b>6.45<span class="sub2">(-4%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">6.03–6.15</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">5.86</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">6.45 → 7.17</span></div>
+  </div>
+  <div class="th">工业母机 / 华为 / 商业航天</div>
+  <div class="ppl">6 次涨停 · 20日均额 6.4 亿</div>
+  <p class="note">11-18 涨停后缩量回踩 5 日（10.07→8.95→6.03→4.81 亿），今天温和放量收 6.20 逼近前高 6.45。今日只涨 4.73%，是 A 档里唯一没被爆炒的，位置和风险收益最均衡。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">002584</span><span class="nm">西陇科学</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">9.17</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,6.7 1.8,5.4 3.7,4.2 5.5,2.3 7.4,4.7 9.2,6.0 11.1,4.6 12.9,9.3 14.8,11.0 16.6,12.9 18.5,14.8 20.3,13.9 22.2,15.3 24.0,19.9 25.8,18.9 27.7,19.7 29.5,22.9 31.4,20.9 33.2,21.9 35.1,24.0 36.9,22.9 38.8,23.9 40.6,20.9 42.5,20.0 44.3,21.9 46.2,21.8 48.0,20.2 49.8,19.6 51.7,20.7 53.5,22.2 55.4,22.0 57.2,14.0 59.1,14.9 60.9,10.6 62.8,16.0 64.6,7.4 66.5,6.1 68.3,4.2 70.2,4.9 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+5.04%</span>
+    <span class="ex up">超额+1.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>11.75</div><div><b>跌幅</b><span class="dn">-41%</span></div>
+    <div><b>反弹</b><span class="up">+33%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>6.4亿</div><div><b>ATR</b>5.7%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>8.76</div><div><b>明日MA5</b><span class="key">8.83</span></div>
+    <div><b>明日MA10</b>8.39</div><div><b>前高</b>10.51<span class="sub2">(-13%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">8.83–9.05</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">8.39</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">9.55 → 10.51</span></div>
+  </div>
+  <div class="th">PCB 用化学试剂 / 光刻胶配套</div>
+  <div class="ppl">12 次涨停 · 最大换手 53.9%</div>
+  <p class="note">11-17、11-23 两个涨停后横盘 4 天，今天放量 15.2 亿突破平台。PCB 试剂正好踩在今天电子化学品 +14.5% 的主线上。今天上影线到 9.55、收 9.17，明天回踩 8.83 可接。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">603931</span><span class="nm">格林达</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">30.46</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,1.4 3.7,3.9 5.5,6.9 7.4,9.1 9.2,8.0 11.1,8.5 12.9,10.5 14.8,13.3 16.6,14.2 18.5,15.8 20.3,12.8 22.2,13.4 24.0,15.9 25.8,15.2 27.7,17.0 29.5,19.3 31.4,17.3 33.2,20.4 35.1,23.9 36.9,21.7 38.8,24.0 40.6,19.4 42.5,15.9 44.3,18.7 46.2,18.7 48.0,18.0 49.8,16.4 51.7,17.0 53.5,18.6 55.4,21.8 57.2,15.3 59.1,19.1 60.9,12.3 62.8,13.2 64.6,12.6 66.5,8.2 68.3,16.0 70.2,16.0 72.0,8.9" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+10.00%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>66.99</div><div><b>跌幅</b><span class="dn">-64%</span></div>
+    <div><b>反弹</b><span class="up">+26%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>2.8亿</div><div><b>ATR</b>7.3%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>29.12</div><div><b>明日MA5</b><span class="key">29.15</span></div>
+    <div><b>明日MA10</b>28.67</div><div><b>前高</b>37.78<span class="sub2">(-19%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">29.15–29.80</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">28.67</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">32.00 → 37.78</span></div>
+  </div>
+  <div class="th">湿电子化学品 / 超净高纯 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">14 次涨停 · 峰值段日均 2.8 亿</div>
+  <p class="note">11-20 冲高 32.00 后横盘 4 天，今天涨停突破，属今日最强分支（半导体材料 +16.4%）。11-20 的 32.00 是第一压力，60 日前高 37.78 才是第二目标，明日 MA5 29.15。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">600619</span><span class="nm">海立股份</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">14.47</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,11.3 1.8,11.3 3.7,12.7 5.5,10.0 7.4,8.7 9.2,12.1 11.1,13.9 12.9,16.7 14.8,18.9 16.6,18.6 18.5,18.6 20.3,18.3 22.2,19.4 24.0,20.5 25.8,18.5 27.7,19.1 29.5,20.3 31.4,18.7 33.2,21.0 35.1,24.0 36.9,20.0 38.8,18.8 40.6,18.1 42.5,17.7 44.3,18.7 46.2,18.6 48.0,18.2 49.8,17.9 51.7,18.9 53.5,18.9 55.4,18.8 57.2,11.7 59.1,8.2 60.9,0.0 62.8,7.5 64.6,4.3 66.5,0.0 68.3,9.0 70.2,11.4 72.0,3.6" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+10.04%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>28.44</div><div><b>跌幅</b><span class="dn">-61%</span></div>
+    <div><b>反弹</b><span class="up">+29%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>5.6亿</div><div><b>ATR</b>6.0%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>14.12</div><div><b>明日MA5</b><span class="key">14.06</span></div>
+    <div><b>明日MA10</b>14.03</div><div><b>前高</b>15.35<span class="sub2">(-6%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">14.06–14.30</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">13.70</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">15.07 → 15.35</span></div>
+  </div>
+  <div class="th">光刻机冷却 / 空调压缩机 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">17 次涨停 · 峰值段日均 5.6 亿</div>
+  <p class="note">11-25 跌停、11-26 缩量、今天涨停反包，双顶 15.07/15.35 是压力。今天光刻胶/光刻机板块反而 -0.3%，它属于补涨位。明日 MA5 14.06 是生死线。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">603928</span><span class="nm">兴业股份</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">12.24</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,14.0 1.8,14.3 3.7,7.5 5.5,0.0 7.4,3.9 9.2,5.3 11.1,8.7 12.9,12.7 14.8,17.0 16.6,16.1 18.5,17.0 20.3,16.9 22.2,16.5 24.0,20.4 25.8,19.3 27.7,20.6 29.5,22.5 31.4,20.4 33.2,20.4 35.1,22.9 36.9,22.2 38.8,24.0 40.6,22.1 42.5,20.6 44.3,21.7 46.2,21.3 48.0,19.8 49.8,19.0 51.7,20.0 53.5,13.8 55.4,15.5 57.2,15.7 59.1,17.8 60.9,11.4 62.8,10.3 64.6,6.4 66.5,6.2 68.3,13.8 70.2,17.8 72.0,12.2" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+8.80%</span>
+    <span class="ex up">超额+5.1pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>19.80</div><div><b>跌幅</b><span class="dn">-50%</span></div>
+    <div><b>反弹</b><span class="up">+24%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>3.1亿</div><div><b>ATR</b>7.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>12.40</div><div><b>明日MA5</b><span class="key">12.19</span></div>
+    <div><b>明日MA10</b>12.20</div><div><b>前高</b>15.38<span class="sub2">(-20%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">12.19–12.45</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">12.20</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">13.80 → 15.38</span></div>
+  </div>
+  <div class="th">光刻胶树脂 / 铸造树脂</div>
+  <div class="ppl">22 次涨停 · 换手 25.8%</div>
+  <p class="note">11-25 跌停、11-26 -5.94% 挖坑、今天 +8.80% 反包，偏离明日 MA5 只有 0.4%，是全部候选里位置最低的。但刚经历跌停，属 V 型反抽，需明天二次确认不破 11.96。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">002348</span><span class="nm">高乐股份</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">8.09</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,1.1 1.8,0.0 3.7,0.2 5.5,2.6 7.4,5.0 9.2,6.4 11.1,5.7 12.9,7.1 14.8,10.4 16.6,10.6 18.5,13.0 20.3,11.8 22.2,12.4 24.0,14.4 25.8,13.7 27.7,15.0 29.5,14.6 31.4,13.5 33.2,16.3 35.1,20.3 36.9,21.6 38.8,24.0 40.6,21.9 42.5,21.5 44.3,23.0 46.2,23.0 48.0,21.5 49.8,20.7 51.7,21.5 53.5,23.6 55.4,24.0 57.2,23.1 59.1,21.9 60.9,21.0 62.8,17.6 64.6,16.9 66.5,12.1 68.3,16.8 70.2,20.1 72.0,15.6" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+10.07%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>16.09</div><div><b>跌幅</b><span class="dn">-60%</span></div>
+    <div><b>反弹</b><span class="up">+26%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>2.8亿</div><div><b>ATR</b>7.0%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>7.98</div><div><b>明日MA5</b><span class="key">8.00</span></div>
+    <div><b>明日MA10</b>7.64</div><div><b>前高</b>11.35<span class="sub2">(-29%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">8.00–8.20</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">7.64</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">8.67 → 11.35</span></div>
+  </div>
+  <div class="th">算力大单 / AI 玩具 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">16 次涨停 · 换手 28.4%</div>
+  <p class="note">11-24 涨停后两天跌 15%，今天缩量涨停反包。明日 MA5 8.00 就是分水岭，破了就是二次探底。股性极妖，只适合小仓位。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">601689</span><span class="nm">拓普集团</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">50.10</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,11.4 1.8,10.2 3.7,11.4 5.5,16.7 7.4,16.5 9.2,18.6 11.1,20.2 12.9,21.6 14.8,24.0 16.6,21.3 18.5,20.2 20.3,17.8 22.2,17.5 24.0,17.5 25.8,14.0 27.7,15.1 29.5,14.7 31.4,11.6 33.2,14.4 35.1,16.5 36.9,14.8 38.8,16.0 40.6,12.9 42.5,12.5 44.3,14.1 46.2,11.2 48.0,8.6 49.8,4.5 51.7,5.5 53.5,5.9 55.4,6.8 57.2,8.4 59.1,9.1 60.9,7.1 62.8,9.1 64.6,2.0 66.5,0.0 68.3,7.6 70.2,12.8 72.0,6.2" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+9.89%</span>
+    <span class="ex up">超额+6.2pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>86.29</div><div><b>跌幅</b><span class="dn">-52%</span></div>
+    <div><b>反弹</b><span class="up">+21%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>18.9亿</div><div><b>ATR</b>6.3%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>50.41</div><div><b>明日MA5</b><span class="key">49.79</span></div>
+    <div><b>明日MA10</b>49.59</div><div><b>前高</b>56.30<span class="sub2">(-11%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">49.79–51.00</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">47.50</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">56.30</span></div>
+  </div>
+  <div class="th">人形机器人 / 特斯拉链 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">5 次涨停 · 20日均额 18.9 亿</div>
+  <p class="note">今天 21.4 亿成交，是 A 档流动性最好的。11-25/26 两天跌 16% 后今天涨停反包，前高 56.30 还有 12% 空间。不属于半导体主线，是机器人独立行情。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">000711</span><span class="nm">京蓝科技</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">4.34</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,0.3 3.7,1.1 5.5,2.8 7.4,3.0 9.2,7.2 11.1,5.5 12.9,7.6 14.8,11.7 16.6,12.5 18.5,13.7 20.3,13.1 22.2,13.9 24.0,15.4 25.8,15.1 27.7,17.9 29.5,19.5 31.4,17.9 33.2,19.2 35.1,22.3 36.9,20.9 38.8,23.1 40.6,19.6 42.5,19.0 44.3,19.0 46.2,19.0 48.0,18.1 49.8,16.5 51.7,18.5 53.5,21.8 55.4,23.8 57.2,24.0 59.1,19.0 60.9,13.6 62.8,13.1 64.6,7.0 66.5,7.2 68.3,2.8 70.2,9.0 72.0,5.6" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+5.34%</span>
+    <span class="ex up">超额+1.6pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>6.89</div><div><b>跌幅</b><span class="dn">-56%</span></div>
+    <div><b>反弹</b><span class="up">+42%</span></div><div><b>20日低</b>11-17</div>
+    <div><b>成交</b>7.0亿</div><div><b>ATR</b>7.0%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>4.29</div><div><b>明日MA5</b><span class="key">4.30</span></div>
+    <div><b>明日MA10</b>3.98</div><div><b>前高</b>6.54<span class="sub2">(-34%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">4.30–4.40</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">3.98</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">4.68 → 6.54</span></div>
+  </div>
+  <div class="th">7N 高纯铟 / 摘帽</div>
+  <div class="ppl">4 次涨停 · 20日均额 7.0 亿</div>
+  <p class="note">三连板（11-18/19/23）后高位震荡 4 天，今天反抽 5.34%。4 元票里 14 亿成交算活跃。高纯铟跟半导体材料沾边但不是主线，跟风属性强。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">300537</span><span class="nm">广信材料</span></div><div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">19.26</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,0.4 3.7,3.9 5.5,6.8 7.4,10.4 9.2,11.0 11.1,10.1 12.9,14.7 14.8,18.7 16.6,19.2 18.5,20.5 20.3,18.0 22.2,17.7 24.0,20.7 25.8,18.2 27.7,21.0 29.5,24.0 31.4,19.0 33.2,22.1 35.1,23.0 36.9,20.2 38.8,23.8 40.6,18.4 42.5,15.9 44.3,19.7 46.2,19.3 48.0,16.6 49.8,15.3 51.7,17.0 53.5,18.9 55.4,21.2 57.2,17.4 59.1,18.0 60.9,14.2 62.8,15.7 64.6,8.2 66.5,2.4 68.3,15.4 70.2,20.7 72.0,6.9" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+13.03%</span>
+    <span class="ex up">超额+1.4pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>36.45</div><div><b>跌幅</b><span class="dn">-56%</span></div>
+    <div><b>反弹</b><span class="up">+19%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>2.4亿</div><div><b>ATR</b>6.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>18.65</div><div><b>明日MA5</b><span class="key">18.55</span></div>
+    <div><b>明日MA10</b>18.25</div><div><b>前高</b>22.76<span class="sub2">(-15%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">18.55–18.90</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">18.25</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">20.25 → 22.76</span></div>
+  </div>
+  <div class="th">华为手机 / 光刻胶油墨</div>
+  <div class="ppl">无涨停史 · 20日均额 2.4 亿</div>
+  <p class="note">今天 +13.03% 但没封板（创业板 20cm），超额只有 +1.4pp，在普涨日里算弱响应。2.4 亿成交偏小，题材也不够硬，只能算可低吸但不优先。</p>
+</article><article class="card tA" data-t="A">
+  <div class="hd"><div class="ttl"><span class="code">605318</span><span class="nm">法狮龙</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-A">可低吸</span></div></div>
+  <div class="price"><span class="px">81.84</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,15.8 1.8,15.6 3.7,17.0 5.5,15.1 7.4,18.0 9.2,19.4 11.1,16.5 12.9,9.5 14.8,18.0 16.6,15.8 18.5,17.1 20.3,15.3 22.2,13.0 24.0,17.6 25.8,16.4 27.7,15.6 29.5,19.6 31.4,17.0 33.2,18.9 35.1,24.0 36.9,22.8 38.8,18.0 40.6,13.3 42.5,12.9 44.3,14.6 46.2,12.8 48.0,10.0 49.8,8.0 51.7,9.3 53.5,0.0 55.4,6.4 57.2,5.6 59.1,7.5 60.9,8.3 62.8,9.0 64.6,3.0 66.5,3.0 68.3,10.3 70.2,12.0 72.0,3.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+10.00%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>143.90</div><div><b>跌幅</b><span class="dn">-57%</span></div>
+    <div><b>反弹</b><span class="up">+32%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>2.1亿</div><div><b>ATR</b>6.2%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>79.13</div><div><b>明日MA5</b><span class="key">78.46</span></div>
+    <div><b>明日MA10</b>78.64</div><div><b>前高</b>85.50<span class="sub2">(-4%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">78.46–80.00</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">78.64</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">85.50</span></div>
+  </div>
+  <div class="th">装修建材转 AI 算力 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">20 次涨停 · 换手 11.1%</div>
+  <p class="note">吊顶企业转型 AI 算力，股性妖。今天涨停但成交只有 2.1 亿，承接力一般。前高 85.50 只剩 4.3% 空间，性价比不高。</p>
+</article>
+  <h2 class="sec">B 档 · 主线核心等回踩<span class="sec-sub">偏离 5–12%，8 只</span></h2><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">603078</span><span class="nm">江化微</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">28.85</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,1.5 3.7,3.5 5.5,5.4 7.4,6.8 9.2,8.1 11.1,8.0 12.9,10.7 14.8,13.5 16.6,13.2 18.5,14.3 20.3,12.3 22.2,13.1 24.0,15.9 25.8,15.7 27.7,17.5 29.5,20.2 31.4,18.6 33.2,20.9 35.1,23.8 36.9,21.4 38.8,24.0 40.6,19.6 42.5,17.7 44.3,19.3 46.2,19.1 48.0,17.9 49.8,16.7 51.7,17.2 53.5,18.5 55.4,21.2 57.2,15.1 59.1,15.5 60.9,8.9 62.8,14.5 64.6,12.4 66.5,7.6 68.3,14.9 70.2,10.6 72.0,3.5" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+9.99%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>59.50</div><div><b>跌幅</b><span class="dn">-65%</span></div>
+    <div><b>反弹</b><span class="up">+37%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>7.3亿</div><div><b>ATR</b>6.9%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>26.52</div><div><b>明日MA5</b><span class="key">26.76</span></div>
+    <div><b>明日MA10</b>25.91</div><div><b>前高</b>37.38<span class="sub2">(-23%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">26.76–27.60</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">25.91</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">31.14 → 37.38</span></div>
+  </div>
+  <div class="th">上海国资入主 / 湿电子化学品 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">14 次涨停 · 20日均额 7.3 亿</div>
+  <p class="note">你的老样本。今天涨停但离明日 MA5 还有 7.8%，现在追就是 -8% 起手。前高 37.38 还有 23% 空间，回踩 27 附近才是它该有的位置。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">688981</span><span class="nm">中芯国际</span></div><div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">134.42</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,11.4 1.8,10.8 3.7,14.3 5.5,17.4 7.4,16.6 9.2,17.7 11.1,18.1 12.9,20.3 14.8,19.1 16.6,20.3 18.5,22.1 20.3,20.7 22.2,21.8 24.0,21.9 25.8,19.3 27.7,20.2 29.5,22.0 31.4,20.7 33.2,21.3 35.1,24.0 36.9,22.0 38.8,20.6 40.6,14.7 42.5,15.1 44.3,15.0 46.2,16.2 48.0,17.0 49.8,16.0 51.7,14.5 53.5,15.3 55.4,17.8 57.2,13.4 59.1,12.3 60.9,7.8 62.8,5.7 64.6,8.2 66.5,5.0 68.3,7.9 70.2,11.4 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+15.38%</span>
+    <span class="ex up">超额+0.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>176.34</div><div><b>跌幅</b><span class="dn">-45%</span></div>
+    <div><b>反弹</b><span class="up">+39%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>62.1亿</div><div><b>ATR</b>5.2%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>124.21</div><div><b>明日MA5</b><span class="key">124.86</span></div>
+    <div><b>明日MA10</b>121.92</div><div><b>前高</b>135.00<span class="sub2">(-0%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">124.86–128</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">121.92</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">135.00 突破</span></div>
+  </div>
+  <div class="th">晶圆代工 / 中芯概念</div>
+  <div class="ppl">20日均额 62.1 亿</div>
+  <p class="note">今天 +15.38% 直接突破 60 日新高（135.00），62 亿成交。这是指数级品种，不是低吸票——它的作用是判断半导体主线还在不在，回踩 125 是加仓位。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">688012</span><span class="nm">中微公司</span></div><div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">269.10</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.1 1.8,0.0 3.7,1.3 5.5,2.3 7.4,2.8 9.2,2.7 11.1,3.4 12.9,6.0 14.8,5.5 16.6,6.0 18.5,9.6 20.3,9.3 22.2,10.2 24.0,12.2 25.8,11.7 27.7,14.8 29.5,17.5 31.4,17.1 33.2,19.7 35.1,22.4 36.9,21.8 38.8,24.0 40.6,17.1 42.5,14.3 44.3,14.3 46.2,15.5 48.0,16.0 49.8,15.1 51.7,14.6 53.5,15.9 55.4,18.5 57.2,17.4 59.1,16.3 60.9,13.8 62.8,12.8 64.6,13.4 66.5,13.2 68.3,17.1 70.2,20.3 72.0,11.2" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+20.00%</span>
+    <span class="ex up">超额+4.9pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>500.00</div><div><b>跌幅</b><span class="dn">-60%</span></div>
+    <div><b>反弹</b><span class="up">+34%</span></div><div><b>20日低</b>11-03</div>
+    <div><b>成交</b>62.3亿</div><div><b>ATR</b>7.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>250.16</div><div><b>明日MA5</b><span class="key">248.12</span></div>
+    <div><b>明日MA10</b>250.17</div><div><b>前高</b>378.00<span class="sub2">(-29%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">248.12–255</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">250.17</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">310.13 → 378.00</span></div>
+  </div>
+  <div class="th">半导体设备 / 刻蚀 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">20日均额 62.3 亿</div>
+  <p class="note">半导体设备龙头，今天板块 +17.6% 是最强分支，它 20cm 涨停。偏离明日 MA5 8.5%，前高 378 还有 29% 空间，是 B 档里空间最大的。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">301095</span><span class="nm">广立微</span></div><div class="tags"><span class="tag tag-d">创业板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">68.36</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,0.0 1.8,0.2 3.7,2.9 5.5,6.6 7.4,8.2 9.2,8.0 11.1,8.9 12.9,11.8 14.8,15.2 16.6,15.1 18.5,16.3 20.3,13.3 22.2,12.3 24.0,15.2 25.8,11.5 27.7,11.2 29.5,15.5 31.4,13.5 33.2,17.5 35.1,21.7 36.9,19.3 38.8,24.0 40.6,18.1 42.5,17.1 44.3,19.1 46.2,18.7 48.0,17.8 49.8,16.0 51.7,16.8 53.5,18.3 55.4,21.4 57.2,21.0 59.1,20.1 60.9,16.0 62.8,14.3 64.6,13.3 66.5,8.6 68.3,14.3 70.2,15.5 72.0,2.6" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+18.89%</span>
+    <span class="ex up">超额+7.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>128.77</div><div><b>跌幅</b><span class="dn">-61%</span></div>
+    <div><b>反弹</b><span class="up">+37%</span></div><div><b>20日低</b>11-03</div>
+    <div><b>成交</b>6.2亿</div><div><b>ATR</b>6.8%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>61.40</div><div><b>明日MA5</b><span class="key">61.92</span></div>
+    <div><b>明日MA10</b>58.78</div><div><b>前高</b>79.66<span class="sub2">(-14%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">61.92–64.00</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">58.78</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">68.33 → 79.66</span></div>
+  </div>
+  <div class="th">EDA / 半导体良率</div>
+  <div class="ppl">20日均额 6.2 亿</div>
+  <p class="note">今天 +18.89% 未封板，正好涨到 0.618 位（68.33）。明日 MA5 61.92，回踩 62-64 是这一轮最标准的位置。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">000158</span><span class="nm">常山北明</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">15.27</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,14.7 1.8,14.8 3.7,14.9 5.5,12.6 7.4,12.5 9.2,13.3 11.1,13.6 12.9,13.7 14.8,14.4 16.6,14.4 18.5,13.8 20.3,13.6 22.2,12.4 24.0,15.2 25.8,16.1 27.7,17.4 29.5,19.0 31.4,18.9 33.2,21.6 35.1,24.0 36.9,21.8 38.8,21.7 40.6,20.5 42.5,19.1 44.3,20.0 46.2,20.0 48.0,19.2 49.8,19.5 51.7,20.5 53.5,19.5 55.4,20.3 57.2,19.1 59.1,13.6 60.9,10.8 62.8,8.4 64.6,9.2 66.5,6.8 68.3,12.7 70.2,6.7 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+10.01%</span>
+    <span class="ex up">超额+6.3pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>28.31</div><div><b>跌幅</b><span class="dn">-64%</span></div>
+    <div><b>反弹</b><span class="up">+48%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>8.5亿</div><div><b>ATR</b>5.0%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>13.80</div><div><b>明日MA5</b><span class="key">13.91</span></div>
+    <div><b>明日MA10</b>13.25</div><div><b>前高</b>15.27<span class="sub2">(+0%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">13.91–14.30</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">13.25</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">15.27 突破</span></div>
+  </div>
+  <div class="th">华为昇腾 / 信创 / 国资云 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">8 次涨停 · 20日均额 8.5 亿</div>
+  <p class="note">涨停收在 60 日新高 15.27，是突破形态而不是反弹。今天封板，明天要么继续一字、要么大幅回踩，13.91 的 MA5 是唯一可参考位置。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">600839</span><span class="nm">四川长虹</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">6.63</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,2.9 1.8,3.0 3.7,2.9 5.5,2.7 7.4,2.9 9.2,2.9 11.1,3.3 12.9,4.9 14.8,7.5 16.6,7.0 18.5,5.9 20.3,4.2 22.2,5.6 24.0,7.0 25.8,6.4 27.7,6.4 29.5,8.9 31.4,9.1 33.2,17.3 35.1,24.0 36.9,22.6 38.8,22.9 40.6,21.1 42.5,19.8 44.3,20.5 46.2,21.3 48.0,20.5 49.8,20.7 51.7,21.8 53.5,21.7 55.4,21.8 57.2,20.0 59.1,13.0 60.9,11.9 62.8,18.3 64.6,18.0 66.5,13.2 68.3,12.0 70.2,8.2 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+9.95%</span>
+    <span class="ex up">超额+6.2pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>12.69</div><div><b>跌幅</b><span class="dn">-62%</span></div>
+    <div><b>反弹</b><span class="up">+39%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>8.5亿</div><div><b>ATR</b>4.5%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>5.88</div><div><b>明日MA5</b><span class="key">6.02</span></div>
+    <div><b>明日MA10</b>5.70</div><div><b>前高</b>7.17<span class="sub2">(-8%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">6.02–6.20</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">5.70</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">6.11 → 6.25 → 7.17</span></div>
+  </div>
+  <div class="th">AI 智能体 / 华为海思 / 家电 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">19 次涨停 · 20日均额 8.5 亿</div>
+  <p class="note">昨天说的 MA60（6.10）+ 0.618 位（6.25）双阻力，今天一天就涨停越过，收 6.63。现在偏离明日 MA5 10.2%，只能等回踩 6.02。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">000815</span><span class="nm">美利云</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">15.80</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,8.9 1.8,9.8 3.7,11.3 5.5,12.9 7.4,11.7 9.2,15.0 11.1,13.0 12.9,8.2 14.8,11.7 16.6,13.2 18.5,8.8 20.3,7.6 22.2,3.3 24.0,13.4 25.8,14.5 27.7,14.8 29.5,19.9 31.4,18.3 33.2,21.9 35.1,24.0 36.9,19.3 38.8,21.1 40.6,18.6 42.5,13.5 44.3,16.9 46.2,16.7 48.0,15.4 49.8,15.0 51.7,17.1 53.5,18.6 55.4,21.3 57.2,20.4 59.1,10.9 60.9,11.7 62.8,17.2 64.6,13.3 66.5,15.2 68.3,12.1 70.2,7.4 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+6.90%</span>
+    <span class="ex up">超额+3.2pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>23.45</div><div><b>跌幅</b><span class="dn">-46%</span></div>
+    <div><b>反弹</b><span class="up">+26%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>8.3亿</div><div><b>ATR</b>5.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>14.48</div><div><b>明日MA5</b><span class="key">14.61</span></div>
+    <div><b>明日MA10</b>14.15</div><div><b>前高</b>17.17<span class="sub2">(-8%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">14.61–15.00</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">14.15</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">17.17</span></div>
+  </div>
+  <div class="th">算力租赁 / 东数西算</div>
+  <div class="ppl">21 次涨停 · 20日均额 8.3 亿</div>
+  <p class="note">今天只涨 6.9%，超额 +3.2pp，在涨停潮里属中等响应，反而说明抛压不重。前高 17.17 还有 8.7% 空间，明日 MA5 14.61。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">688691</span><span class="nm">灿芯股份</span></div><div class="tags"><span class="tag tag-d">科创板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">59.64</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,3.2 1.8,1.8 3.7,6.4 5.5,11.7 7.4,13.0 9.2,15.5 11.1,16.5 12.9,18.7 14.8,21.7 16.6,22.4 18.5,22.0 20.3,20.1 22.2,17.1 24.0,18.9 25.8,16.2 27.7,18.7 29.5,20.6 31.4,8.0 33.2,11.0 35.1,21.1 36.9,17.1 38.8,24.0 40.6,15.0 42.5,12.5 44.3,17.4 46.2,17.1 48.0,13.4 49.8,11.6 51.7,10.7 53.5,13.3 55.4,20.3 57.2,15.1 59.1,14.1 60.9,2.1 62.8,6.2 64.6,6.7 66.5,0.0 68.3,13.6 70.2,19.2 72.0,4.5" fill="none" stroke="#0f9d58" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+20.00%</span>
+    <span class="ex up">超额+4.9pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>168.58</div><div><b>跌幅</b><span class="dn">-73%</span></div>
+    <div><b>反弹</b><span class="up">+31%</span></div><div><b>20日低</b>11-04</div>
+    <div><b>成交</b>6.2亿</div><div><b>ATR</b>10.4%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>56.73</div><div><b>明日MA5</b><span class="key">56.37</span></div>
+    <div><b>明日MA10</b>56.55</div><div><b>前高</b>68.30<span class="sub2">(-13%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">56.37–57.80</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">56.55</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">68.30</span></div>
+  </div>
+  <div class="th">芯片定制 / 存储芯片 · <span class="zt">今日涨停</span></div>
+  <div class="ppl">3 次涨停 · 20日均额 6.2 亿</div>
+  <p class="note">芯片定制服务（国产替代里偏设计端），今天 20cm 涨停但偏离明日 MA5 只有 5.8%，是两个板里位置最好的。前高 68.30 还有 12.7% 空间。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">002042</span><span class="nm">华孚时尚</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">4.25</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,12.7 1.8,13.1 3.7,14.4 5.5,14.6 7.4,13.1 9.2,14.6 11.1,14.2 12.9,15.5 14.8,18.1 16.6,18.5 18.5,18.8 20.3,18.1 22.2,18.3 24.0,20.9 25.8,19.4 27.7,19.6 29.5,21.4 31.4,20.5 33.2,22.5 35.1,24.0 36.9,22.3 38.8,22.3 40.6,21.2 42.5,20.1 44.3,18.3 46.2,19.9 48.0,19.9 49.8,19.6 51.7,20.9 53.5,13.7 55.4,17.5 57.2,14.2 59.1,6.3 60.9,9.6 62.8,12.0 64.6,7.0 66.5,8.9 68.3,5.7 70.2,5.7 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+6.52%</span>
+    <span class="ex up">超额+2.8pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>6.37</div><div><b>跌幅</b><span class="dn">-51%</span></div>
+    <div><b>反弹</b><span class="up">+35%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>3.3亿</div><div><b>ATR</b>5.7%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>4.00</div><div><b>明日MA5</b><span class="key">4.02</span></div>
+    <div><b>明日MA10</b>3.90</div><div><b>前高</b>4.39<span class="sub2">(-3%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">4.02–4.12</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">3.90</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">4.39</span></div>
+  </div>
+  <div class="th">算力租赁 / 纺织</div>
+  <div class="ppl">8 次涨停 · 20日均额 3.3 亿</div>
+  <p class="note">今天只涨 6.52%、没涨停，前高 4.39 就在头上 3.2%。低价算力票，只有突破 4.39 才算成立，否则就是一个箱体。</p>
+</article><article class="card tB" data-t="B">
+  <div class="hd"><div class="ttl"><span class="code">603887</span><span class="nm">城地香江</span></div><div class="tags"><span class="tag tag-d">主板</span><span class="tag tag-B">等回踩</span></div></div>
+  <div class="price"><span class="px">9.50</span><span class="sp-wrap"><svg class="sp" viewBox="0 0 72 24" preserveAspectRatio="none"><polyline points="0.0,10.5 1.8,9.3 3.7,11.8 5.5,11.5 7.4,10.7 9.2,11.7 11.1,11.6 12.9,13.6 14.8,15.7 16.6,15.3 18.5,15.6 20.3,15.0 22.2,14.4 24.0,17.6 25.8,16.1 27.7,16.4 29.5,19.6 31.4,19.1 33.2,20.7 35.1,24.0 36.9,17.7 38.8,19.1 40.6,17.4 42.5,14.9 44.3,15.5 46.2,17.3 48.0,15.4 49.8,14.3 51.7,16.0 53.5,16.3 55.4,18.5 57.2,18.9 59.1,12.1 60.9,14.3 62.8,17.0 64.6,16.7 66.5,16.4 68.3,9.3 70.2,5.4 72.0,0.0" fill="none" stroke="#e0313a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <span class="ch up">+6.62%</span>
+    <span class="ex up">超额+2.9pp</span></div>
+  <div class="kv">
+    <div><b>高位</b>19.61</div><div><b>跌幅</b><span class="dn">-64%</span></div>
+    <div><b>反弹</b><span class="up">+34%</span></div><div><b>20日低</b>11-02</div>
+    <div><b>成交</b>3.8亿</div><div><b>ATR</b>5.7%</div>
+  </div>
+  <div class="ma">
+    <div><b>今日MA5</b>8.46</div><div><b>明日MA5</b><span class="key">8.65</span></div>
+    <div><b>明日MA10</b>8.16</div><div><b>前高</b>10.06<span class="sub2">(-6%)</span></div>
+  </div>
+  <div class="lv">
+    <div class="lv-i"><b>低吸</b><span class="v">8.65–8.90</span></div>
+    <div class="lv-i"><b>破位</b><span class="v dn">8.16</span></div>
+    <div class="lv-i"><b>目标</b><span class="v up">10.06</span></div>
+  </div>
+  <div class="th">IDC / 模块化数据中心</div>
+  <div class="ppl">8 次涨停 · 20日均额 3.8 亿</div>
+  <p class="note">今天 +6.62%，逼近前高 10.06。3.8 亿成交偏小，属于算力里的小票。明日 MA5 8.65，回踩到 8.7 站稳可看突破。</p>
+</article>
+  <h2 class="sec">C 档 · 已加速，不追<span class="sec-sub">只标记，等横盘</span></h2><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">300324</span><span class="nm">旋极信息</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">6.05</span>
+    <span class="up">+20.04%</span>
+    <span class="mi">明日MA5 <b>5.01</b></span>
+    <span class="mi up">偏离+20.6%</span>
+    <span class="mi">前高 6.05<i>(+0%)</i></span>
+  </div>
+  <div class="th">AI 芯片 / 大模型推理</div>
+  <p class="note">底部起来已 +102%，今天 20cm 涨停但偏离 MA5 20.6%。不是企稳回升，是加速末端，明天只观察。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">301391</span><span class="nm">卡莱特</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">68.80</span>
+    <span class="up">+20.01%</span>
+    <span class="mi">明日MA5 <b>59.26</b></span>
+    <span class="mi up">偏离+16.1%</span>
+    <span class="mi">前高 68.80<i>(+0%)</i></span>
+  </div>
+  <div class="th">华为昇腾</div>
+  <p class="note">底部 8 根涨 119%，今天 20cm 涨停偏离 16.1%。垂直拉升，接了就是最后一棒。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688183</span><span class="nm">生益电子</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">95.65</span>
+    <span class="up">+18.82%</span>
+    <span class="mi">明日MA5 <b>81.48</b></span>
+    <span class="mi up">偏离+17.4%</span>
+    <span class="mi">前高 138.47<i>(-31%)</i></span>
+  </div>
+  <div class="th">AI 算力 / PCB</div>
+  <p class="note">昨天页面里 B 档的票，今天 +18.82% 直接脱离。距前高 138.47 还有 31%，但偏离 MA5 17.4%，只能等它横盘。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688629</span><span class="nm">华丰科技</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">111.00</span>
+    <span class="up">+20.00%</span>
+    <span class="mi">明日MA5 <b>95.68</b></span>
+    <span class="mi up">偏离+16.0%</span>
+    <span class="mi">前高 141.35<i>(-21%)</i></span>
+  </div>
+  <div class="th">224G 高速连接器 / 铜缆</div>
+  <p class="note">底部起来 +82%，今天 20cm 涨停。铜缆高速连接今天只 +1.2%，它走的是个股逻辑。偏离 16%，不追。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688757</span><span class="nm">胜科纳米</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">34.70</span>
+    <span class="up">+19.99%</span>
+    <span class="mi">明日MA5 <b>30.22</b></span>
+    <span class="mi up">偏离+14.8%</span>
+    <span class="mi">前高 34.70<i>(+0%)</i></span>
+  </div>
+  <div class="th">半导体检测 / 次新</div>
+  <p class="note">今天 +19.99% 创 60 日新高，反弹 63%。次新股有解禁压力，偏离 14.8%，不追。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">002197</span><span class="nm">证通电子</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">7.76</span>
+    <span class="up">+10.07%</span>
+    <span class="mi">明日MA5 <b>6.76</b></span>
+    <span class="mi up">偏离+14.8%</span>
+    <span class="mi">前高 7.76<i>(+0%)</i></span>
+  </div>
+  <div class="th">算力租赁 / 摘帽</div>
+  <p class="note">连续两天涨停，偏离 MA5 14.8%，前高 7.76 就是今天。妖股，观察。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688037</span><span class="nm">芯源微</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">275.40</span>
+    <span class="up">+20.00%</span>
+    <span class="mi">明日MA5 <b>244.60</b></span>
+    <span class="mi up">偏离+12.6%</span>
+    <span class="mi">前高 375.00<i>(-27%)</i></span>
+  </div>
+  <div class="th">涂胶显影 / 半导体设备</div>
+  <p class="note">半导体设备主线，今天 20cm 涨停，前高 375 还有 27% 空间，但偏离 12.6%。等回踩 244 再看。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688347</span><span class="nm">华虹宏力</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">212.40</span>
+    <span class="up">+20.00%</span>
+    <span class="mi">明日MA5 <b>194.77</b></span>
+    <span class="mi up">偏离+9.0%</span>
+    <span class="mi">前高 259.77<i>(-18%)</i></span>
+  </div>
+  <div class="th">晶圆代工 / 收购华力微</div>
+  <p class="note">今天 20cm 涨停，反弹 64%，偏离 9%。是 C 档里偏离最小的，回踩 195 可重新评估。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">000889</span><span class="nm">中嘉博创</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">4.30</span>
+    <span class="up">+9.97%</span>
+    <span class="mi">明日MA5 <b>3.88</b></span>
+    <span class="mi up">偏离+10.9%</span>
+    <span class="mi">前高 4.38<i>(-2%)</i></span>
+  </div>
+  <div class="th">算力销售 / 摘帽</div>
+  <p class="note">29 次涨停的算力纯妖股，今天 +9.97% 但偏离明日 MA5 10.9%，前高 4.38 只剩 1.9%。这种票 5 日线低吸等于接刀，只放观察不动手。</p>
+</article><article class="card mini tC" data-t="C">
+  <div class="hd"><div class="ttl"><span class="code">688256</span><span class="nm">寒武纪</span></div>
+    <div class="tags"><span class="tag tag-C">不追</span></div></div>
+  <div class="mini-row">
+    <span class="px2">1118.99</span>
+    <span class="up">+18.68%</span>
+    <span class="mi">明日MA5 <b>984.93</b></span>
+    <span class="mi up">偏离+13.6%</span>
+    <span class="mi">前高 1154.79<i>(-3%)</i></span>
+  </div>
+  <div class="th">AI 芯片 / 国产算力</div>
+  <p class="note">1119 元的票，今天 +18.68%，121 亿成交。距前高 1154 只有 3%，偏离 13.6%。这是算力的风向标，不是低吸标的。</p>
+</article>
+  <h2 class="sec">观察 · 黄金 V 型<span class="sec-sub">底部仅 2 日，未成平台</span></h2><article class="card mini tG" data-t="G">
+  <div class="hd"><div class="ttl"><span class="code">000603</span><span class="nm">盛达资源</span></div>
+    <div class="tags"><span class="tag tag-G">黄金观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">26.25</span>
+    <span class="up">+10.02%</span>
+    <span class="mi">明日MA5 <b>23.62</b></span>
+    <span class="mi up">偏离+11.1%</span>
+    <span class="mi">前高 39.44<i>(-33%)</i></span>
+  </div>
+  <div class="th">白银 / 黄金</div>
+  <p class="note">今天涨停，但底部只在 2 天前，MA5 还没跟上来（偏离 11.1%）。属于 V 型首日，不是企稳平台。要等 3-5 天横盘不破今日低点。</p>
+</article><article class="card mini tG" data-t="G">
+  <div class="hd"><div class="ttl"><span class="code">000426</span><span class="nm">兴业银锡</span></div>
+    <div class="tags"><span class="tag tag-G">黄金观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">20.47</span>
+    <span class="up">+9.99%</span>
+    <span class="mi">明日MA5 <b>18.87</b></span>
+    <span class="mi up">偏离+8.5%</span>
+    <span class="mi">前高 42.11<i>(-51%)</i></span>
+  </div>
+  <div class="th">银 / 锡 / 黄金</div>
+  <p class="note">今天涨停，偏离 8.5%，前高 42.11 跌了 51%。位置够低但结构是 V 型，需等平台。</p>
+</article><article class="card mini tG" data-t="G">
+  <div class="hd"><div class="ttl"><span class="code">001337</span><span class="nm">四川黄金</span></div>
+    <div class="tags"><span class="tag tag-G">黄金观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">34.36</span>
+    <span class="up">+7.71%</span>
+    <span class="mi">明日MA5 <b>32.24</b></span>
+    <span class="mi up">偏离+6.6%</span>
+    <span class="mi">前高 56.00<i>(-39%)</i></span>
+  </div>
+  <div class="th">黄金采选</div>
+  <p class="note">今天 +7.71%，是黄金里唯一没涨停的，偏离 6.6% 相对小。若明天黄金板块走强，它的补涨位最舒服。</p>
+</article><article class="card mini tG" data-t="G">
+  <div class="hd"><div class="ttl"><span class="code">002716</span><span class="nm">湖南白银</span></div>
+    <div class="tags"><span class="tag tag-G">黄金观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">7.13</span>
+    <span class="up">+8.69%</span>
+    <span class="mi">明日MA5 <b>6.60</b></span>
+    <span class="mi up">偏离+8.0%</span>
+    <span class="mi">前高 12.00<i>(-41%)</i></span>
+  </div>
+  <div class="th">白银 / 有色</div>
+  <p class="note">今天 +8.69%，偏离 8.0%。低价银票，跟盛达资源联动。</p>
+</article><article class="card mini tG" data-t="G">
+  <div class="hd"><div class="ttl"><span class="code">002552</span><span class="nm">宝鼎科技</span></div>
+    <div class="tags"><span class="tag tag-G">黄金观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">30.03</span>
+    <span class="up">+10.00%</span>
+    <span class="mi">明日MA5 <b>27.97</b></span>
+    <span class="mi up">偏离+7.4%</span>
+    <span class="mi">前高 56.66<i>(-47%)</i></span>
+  </div>
+  <div class="th">黄金 / 铸锻件</div>
+  <p class="note">今天涨停，偏离 7.4%。股性活但成交 5.7 亿一般，前高 56.66 跌了 47%。</p>
+</article>
+  <h2 class="sec">观察 · 小票科技 V 型<span class="sec-sub">含你提的中京电子</span></h2><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">002579</span><span class="nm">中京电子</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">21.10</span>
+    <span class="up">+9.72%</span>
+    <span class="mi">明日MA5 <b>18.59</b></span>
+    <span class="mi up">偏离+13.5%</span>
+    <span class="mi">前高 21.60<i>(-2%)</i></span>
+  </div>
+  <div class="th">PCB / 高阶 HDI / AI 眼镜</div>
+  <p class="note">你的样例。8 个交易日从 10.6 涨到 21.10（+99%），今天 +9.72%，偏离明日 MA5 13.5%，前高只剩 2.3%。已经翻倍，只能等它横盘 5-8 天再说，现在进去是接力不是低吸。</p>
+</article><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">300843</span><span class="nm">胜蓝股份</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">91.56</span>
+    <span class="up">+20.00%</span>
+    <span class="mi">明日MA5 <b>81.98</b></span>
+    <span class="mi up">偏离+11.7%</span>
+    <span class="mi">前高 147.88<i>(-38%)</i></span>
+  </div>
+  <div class="th">连接器 / 消费电子</div>
+  <p class="note">今天 20cm 涨停，底部 17 日，反弹 32%，偏离 11.7%。前高 147.88 还有 38% 空间，是观察区里空间最大的。</p>
+</article><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">301183</span><span class="nm">东田微</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">140.65</span>
+    <span class="up">+18.69%</span>
+    <span class="mi">明日MA5 <b>125.22</b></span>
+    <span class="mi up">偏离+12.3%</span>
+    <span class="mi">前高 319.99<i>(-56%)</i></span>
+  </div>
+  <div class="th">光学元件 / 摄像头</div>
+  <p class="note">今天 +18.69%，偏离 12.3%，前高跌了 56%。空间大但结构是 V 型第 4 天，等平台。</p>
+</article><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">301282</span><span class="nm">金禄电子</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">41.30</span>
+    <span class="up">+18.07%</span>
+    <span class="mi">明日MA5 <b>34.07</b></span>
+    <span class="mi up">偏离+21.2%</span>
+    <span class="mi">前高 52.19<i>(-21%)</i></span>
+  </div>
+  <div class="th">PCB / 小票</div>
+  <p class="note">今天 +18.07%，偏离 21.2% 是观察区最高，已经涨过头，只留观察不碰。</p>
+</article><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">301536</span><span class="nm">星宸科技</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">89.22</span>
+    <span class="up">+16.84%</span>
+    <span class="mi">明日MA5 <b>81.78</b></span>
+    <span class="mi up">偏离+9.1%</span>
+    <span class="mi">前高 137.93<i>(-35%)</i></span>
+  </div>
+  <div class="th">安防芯片 / AI SOC</div>
+  <p class="note">今天 +16.84%，偏离 9.1%，13.8 亿成交。芯片设计里的小票，等回踩 82 附近。</p>
+</article><article class="card mini tS" data-t="S">
+  <div class="hd"><div class="ttl"><span class="code">300042</span><span class="nm">朗科科技</span></div>
+    <div class="tags"><span class="tag tag-S">小票观察</span></div></div>
+  <div class="mini-row">
+    <span class="px2">27.72</span>
+    <span class="up">+17.06%</span>
+    <span class="mi">明日MA5 <b>25.27</b></span>
+    <span class="mi up">偏离+9.7%</span>
+    <span class="mi">前高 41.45<i>(-33%)</i></span>
+  </div>
+  <div class="th">存储 / 消费电子</div>
+  <p class="note">今天 +17.06%，偏离 9.7%，成交 3.1 亿偏小。存储线，跟今天存储芯片 +13.6% 同步。</p>
+</article>
+
+  <section>
+    <h2>为什么这么筛</h2>
+    <div class="box">
+      <table class="tbl">
+        <tr><th>条件</th><th>阈值</th><th>今日结果</th></tr>
+        <tr><td>高位跌幅（2025-06 起峰值→20日低）</td><td>≥35%</td><td>通过 4200+</td></tr>
+        <tr><td>底部位置</td><td>最近 3–20 个交易日</td><td>关键约束</td></tr>
+        <tr><td>均线</td><td>MA5&gt;MA10&gt;MA20 且 MA5 上翘</td><td>核心约束</td></tr>
+        <tr><td>今日响应指数</td><td>主板≥+3.73% / 创业≥+11.61% / 科创≥+15.07%</td><td>按板块分别要求</td></tr>
+        <tr><td>量能 / 流动性</td><td>20日均量放大≥1.15 / 日均额≥2亿</td><td>—</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px">“响应指数”不是统一按上证算：主板票对标 +3.73%，创业板票对标 +11.61%，科创板票对标 +15.07%。
+      今天创业板指涨 11.61%，一只创业板票只涨 5% 就是明确跑输，已全部剔除。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>明日执行</h2>
+    <div class="box">
+      <ol>
+        <li><b>先看竞价，不追高开。</b>488 只涨停的次日必然分化，高开 3% 以上的一律不接，等 10:00 后回踩确认。</li>
+        <li><b>低吸锚是“明日 MA5 平衡位”</b>，不是今天的 MA5。今天大涨会把 MA5 拉高，卡片里的红字才是明天真正的支撑位（算法：最近 4 日收盘均值）。</li>
+        <li><b>破位线用“明日 MA10 平衡位”</b>（最近 9 日收盘均值）。收盘跌破就走，盘中假破不算。</li>
+        <li><b>满仓只能置换。</b>仓位 100%，A 档要买就得先卖——优先卖今日跑输本板指数、且已经连续 2 日走弱的持仓。</li>
+        <li><b>顺序：</b>A 档优先做“今日没涨停”的（沈阳机床、西陇科学、兴业股份），涨停票等回踩次日再看。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>风险提示</h2>
+    <div class="box warn">
+      <ul>
+        <li>488 只涨停、中位 +6.76%，是情绪极值区。这类日子之后 1–3 日通常出现“高开低走 + 分化”，今天涨最猛的反而最容易先回落。</li>
+        <li>A 档里 4 只是“急跌 2 天 + 今日反包”（兴业股份、高乐股份、拓普集团、海立股份），不是平台突破，必须等明日不破今日低点再动手。</li>
+        <li>黄金和观察区的小票全部是底部仅 2–4 日的 V 型首段，MA5 还没跟上来，结构没走完，只观察不买。</li>
+        <li>中京电子 8 天已涨 99%，前高只剩 2.3%，属于接力不是低吸，别按昨天的图形理解它。</li>
+        <li>纯技术面筛选，未核查基本面与公告；仓位建议仅针对图形，不构成投资建议。</li>
+      </ul>
+    </div>
+  </section>
+  <p class="foot">数据：本地 cache.db 前复权日线，截至 2026-11-27 收盘<br>
+  指数与涨停家数按板块涨跌幅口径统计（主板 10% / 双创 20%）<br>
+  点位为机械计算，非投资建议</p>
+</div>
+<button id="fab" onclick="cp(`000410 002584 603931 600619 603928 002348 601689 000711 300537 605318 603078 688981 688012 301095 000158 600839 000815 688691 002042 603887 300324 301391 688183 688629 688757 002197 688037 688347 000889 688256 000603 000426 001337 002716 002552 002579 300843 301183 301282 301536 300042`,`已复制 41 只代码`)">复制 41 只</button>
+<div id="toast"></div>
+<script>
+function flt(el,f){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=(f==='all'||c.dataset.t===f)?'':'none';});
+  document.querySelectorAll('.sec').forEach(h=>{h.style.display=(f==='all')?'':'none';});
+  window.scrollTo({top:document.querySelector('.chips').offsetTop-10,behavior:'smooth'});
+}
+function cp(txt,msg){
+  const done=()=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
+    clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),1600);};
+  if(navigator.clipboard&&location.protocol!=='file:') navigator.clipboard.writeText(txt).then(done).catch(()=>fb(txt,done));
+  else fb(txt,done);
+}
+function fb(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){prompt('手动复制：',txt);}
+  document.body.removeChild(ta);
+}
+window.addEventListener('scroll',function(){
+  document.getElementById('fab').classList.toggle('on', window.scrollY>400);
+},{passive:true});
+</script></body></html>
