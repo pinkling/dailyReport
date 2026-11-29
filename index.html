@@ -35,6 +35,9 @@
   .pill.review{background:var(--blue);color:#fff}
   .pill.sector{background:var(--gold);color:#1a1400}
   .pill.picks{background:#f472b6;color:#2a0616}
+  .pill.scan{background:#10b981;color:#04291a}
+  .pill.analysis{background:#f97316;color:#2a1200}
+  .pill.kb{background:#818cf8;color:#10132a}
   .pill.risk{background:#c084fc;color:#1b0b33}
   .pill.ai{background:#38bdf8;color:#04121f}
   .ai-desc{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.6}
@@ -67,6 +70,9 @@
     <div class="tab active" data-type="strategy">📈 策略日报<span class="dev">移动端</span></div>
     <div class="tab" data-type="review">🖥️ 复盘日报<span class="dev">PC 端</span></div>
     <div class="tab" data-type="sector">🧭 板块分析<span class="dev">随时</span></div>
+    <div class="tab" data-type="scan">🔬 景气<span class="dev">收盘后</span></div>
+    <div class="tab" data-type="analysis">📑 分析页<span class="dev">归档</span></div>
+    <div class="tab" data-type="kb">📚 知识库<span class="dev">随时</span></div>
     <div class="tab" data-type="picks">🎯 板块选股<span class="dev">盘前</span></div>
     <div class="tab" data-type="risk">📸 风险截图<span class="dev">最新</span></div>
     <div class="tab" data-type="ai">🤖 AI包<span class="dev">投研参谋</span></div>
@@ -77,37 +83,38 @@
 
 <script>
 const REPORTS = [
+  {type:"scan", date:"20261127", time:"17:19", title:"景气排查 · 1127 · 政策暴涨日（up 0 / strong 9 / down 36）", path:"reports/scan/20261127_pm.html"},
   {type:"review", date:"20261127", time:"22:01", title:"A股每日复盘报告 · 20261127", path:"reports/review/20261127_pm.html"},
   {type:"strategy", date:"20261127", time:"08:08", target:"1127", title:"策略日报 20261127_目标1127", path:"reports/strategy/20261127.html"},
   {type:"strategy", date:"20261127", time:"22:52", target:"1127", title:"策略日报 20261127_目标1127", path:"reports/strategy/20261127_pm.html"},
-  {type:"sector", date:"20261126", time:"21:32", title:"景气排查 · 20261126 · 增强板块与四桶结论", path:"reports/sector/20261126_pm.html"},
+  {type:"scan", date:"20261126", time:"21:32", title:"景气排查 · 20261126 · 增强板块与四桶结论", path:"reports/scan/20261126_pm.html"},
   {type:"review", date:"20261126", time:"21:25", title:"A股每日复盘报告 · 20261126", path:"reports/review/20261126_pm.html"},
   {type:"strategy", date:"20261126", time:"07:35", target:"1126", title:"策略日报 20261126_目标1126", path:"reports/strategy/20261126.html"},
   {type:"strategy", date:"20261126", time:"23:57", target:"1126", title:"策略日报 20261126_目标1126", path:"reports/strategy/20261126_pm.html"},
   {type:"review", date:"20261125", time:"23:14", title:"A股每日复盘报告 · 20261125", path:"reports/review/20261125_pm.html"},
   {type:"strategy", date:"20261125", time:"07:29", target:"1125", title:"策略日报 20261125_目标1125", path:"reports/strategy/20261125.html"},
   {type:"strategy", date:"20261125", time:"00:17", target:"1125", title:"策略日报 20261125_目标1125", path:"reports/strategy/20261125_pm.html"},
-  {type:"sector", date:"20261124", time:"19:57", title:"景气排查 · 20261124 · 增强板块与四桶结论", path:"reports/sector/20261124_pm.html"},
+  {type:"scan", date:"20261124", time:"19:57", title:"景气排查 · 20261124 · 增强板块与四桶结论", path:"reports/scan/20261124_pm.html"},
   {type:"review", date:"20261124", time:"19:46", title:"A股每日复盘报告 · 20261124", path:"reports/review/20261124_pm.html"},
   {type:"strategy", date:"20261124", time:"07:53", target:"1124", title:"策略日报 20261124_目标1124", path:"reports/strategy/20261124.html"},
   {type:"strategy", date:"20261124", time:"23:15", target:"1124", title:"策略日报 20261124_目标1124", path:"reports/strategy/20261124_pm.html"},
   {type:"review", date:"20261123", time:"22:20", title:"A股每日复盘报告 · 20261123", path:"reports/review/20261123_pm.html"},
   {type:"strategy", date:"20261123", time:"23:37", target:"1123", title:"策略日报 20261123_目标1123", path:"reports/strategy/20261123.html"},
-  {type:"sector", date:"20261120", time:"22:54", title:"景气排查 · 20261120 · 增强板块与四桶结论", path:"reports/sector/20261120_pm.html"},
+  {type:"scan", date:"20261120", time:"22:54", title:"景气排查 · 20261120 · 增强板块与四桶结论", path:"reports/scan/20261120_pm.html"},
   {type:"review", date:"20261120", time:"18:41", title:"A股每日复盘报告 · 20261120", path:"reports/review/20261120_pm.html"},
   {type:"strategy", date:"20261120", time:"08:16", target:"1120", title:"策略日报 20261120_目标1120", path:"reports/strategy/20261120.html"},
   {type:"strategy", date:"20261120", time:"23:27", target:"1120", title:"策略日报 20261120_目标1120", path:"reports/strategy/20261120_pm.html"},
   {type:"review", date:"20261119", time:"20:14", title:"A股每日复盘报告 · 20261119", path:"reports/review/20261119_pm.html"},
   {type:"strategy", date:"20261119", time:"08:12", target:"1119", title:"策略日报 20261119_目标1119", path:"reports/strategy/20261119.html"},
   {type:"strategy", date:"20261118", time:"23:59", target:"1119", title:"策略日报 20261119_目标1119", path:"reports/strategy/20261119_pm.html"},
-  {type:"sector", date:"20261118", time:"21:21", title:"景气排查 · 20261118 · 增强板块与四桶结论", path:"reports/sector/20261118_pm.html"},
+  {type:"scan", date:"20261118", time:"21:21", title:"景气排查 · 20261118 · 增强板块与四桶结论", path:"reports/scan/20261118_pm.html"},
   {type:"review", date:"20261118", time:"21:09", title:"A股每日复盘报告 · 20261118", path:"reports/review/20261118_pm.html"},
   {type:"strategy", date:"20261118", time:"07:54", target:"1118", title:"策略日报 20261118_目标1118", path:"reports/strategy/20261118.html"},
   {type:"strategy", date:"20261118", time:"23:39", target:"1118", title:"策略日报 20261118_目标1118", path:"reports/strategy/20261118_pm.html"},
   {type:"review", date:"20261117", time:"19:42", title:"A股每日复盘报告 · 20261117", path:"reports/review/20261117_pm.html"},
   {type:"strategy", date:"20261117", time:"07:54", target:"1117", title:"策略日报 20261117_目标1117", path:"reports/strategy/20261117.html"},
   {type:"strategy", date:"20261116", time:"23:28", target:"1117", title:"策略日报 20261117_目标1117", path:"reports/strategy/20261116_pm.html"},
-  {type:"sector", date:"20261116", time:"22:07", title:"景气排查 · 20261116 · 增强板块与四桶结论", path:"reports/sector/20261116_pm.html"},
+  {type:"scan", date:"20261116", time:"22:07", title:"景气排查 · 20261116 · 增强板块与四桶结论", path:"reports/scan/20261116_pm.html"},
   {type:"review", date:"20261116", time:"20:08", title:"A股每日复盘报告 · 20261116", path:"reports/review/20261116_pm.html"},
   {type:"strategy", date:"20261116", time:"00:08", target:"1116", title:"策略日报 20261116_目标1116", path:"reports/strategy/20261116.html"},
   {type:"strategy", date:"20261115", time:"12:13", target:"1116", title:"策略日报 20261116_目标1116", path:"reports/strategy/20261115.html"},
@@ -126,13 +133,13 @@ const REPORTS = [
   {type:"review", date:"20261109", time:"21:14", title:"A股每日复盘报告 · 20261109", path:"reports/review/20261109_pm.html"},
   {type:"strategy", date:"20261109", time:"22:47", target:"1109", title:"策略日报 20261109_目标1109", path:"reports/strategy/20261109_pm.html"},
   {type:"review", date:"20261106", time:"10:56", title:"A股每日复盘报告 · 20261106", path:"reports/review/20261106.html"},
-  {type:"sector", date:"20261106", time:"23:09", title:"景气排查 · 20261106 · 增强板块与四桶结论", path:"reports/sector/20261106_pm.html"},
+  {type:"scan", date:"20261106", time:"23:09", title:"景气排查 · 20261106 · 增强板块与四桶结论", path:"reports/scan/20261106_pm.html"},
   {type:"strategy", date:"20261106", time:"07:53", target:"1106", title:"策略日报 20261106_目标1106", path:"reports/strategy/20261106.html"},
   {type:"strategy", date:"20261106", time:"23:11", target:"1106", title:"策略日报 20261106_目标1106", path:"reports/strategy/20261106_pm.html"},
   {type:"review", date:"20261105", time:"21:07", title:"A股每日复盘报告 · 20261105", path:"reports/review/20261105_pm.html"},
-  {type:"sector", date:"20261105", time:"07:44", title:"景气排查 · 20261105 · 增强板块与四桶结论", path:"reports/sector/20261105.html"},
+  {type:"scan", date:"20261105", time:"07:44", title:"景气排查 · 20261105 · 增强板块与四桶结论", path:"reports/scan/20261105.html"},
   {type:"strategy", date:"20261105", time:"07:47", target:"1105", title:"策略日报 20261105_目标1105", path:"reports/strategy/20261105.html"},
-  {type:"sector", date:"20261105", time:"23:57", title:"景气排查 · 20261105 · 增强板块与四桶结论", path:"reports/sector/20261105_pm.html"},
+  {type:"scan", date:"20261105", time:"23:57", title:"景气排查 · 20261105 · 增强板块与四桶结论", path:"reports/scan/20261105_pm.html"},
   {type:"strategy", date:"20261105", time:"23:50", target:"1105", title:"策略日报 20261105_目标1105", path:"reports/strategy/20261105_pm.html"},
   {type:"review", date:"20261104", time:"20:18", title:"A股每日复盘报告 · 20261104", path:"reports/review/20261104_pm.html"},
   {type:"strategy", date:"20261104", time:"07:58", target:"1104", title:"策略日报 20261104_目标1104", path:"reports/strategy/20261104.html"},
@@ -157,21 +164,21 @@ const REPORTS = [
   {type:"review", date:"20261027", time:"19:46", title:"A股每日复盘报告 · 20261027", path:"reports/review/20261027_pm.html"},
   {type:"strategy", date:"20261027", time:"07:03", target:"1027", title:"策略日报 20261027_目标1027", path:"reports/strategy/20261027.html"},
   {type:"strategy", date:"20261027", time:"23:01", target:"1027", title:"策略日报 20261027_目标1027", path:"reports/strategy/20261027_pm.html"},
-  {type:"sector", date:"20261026", time:"23:03", title:"景气排查 · 1026（分化退潮日）", path:"reports/sector/20261026_pm.html"},
+  {type:"scan", date:"20261026", time:"23:03", title:"景气排查 · 1026（分化退潮日）", path:"reports/scan/20261026_pm.html"},
   {type:"review", date:"20261026", time:"20:11", title:"A股每日复盘报告 · 20261026", path:"reports/review/20261026_pm.html"},
-  {type:"sector", date:"20261023", time:"23:13", title:"景气排查 · 1023（深 V 修复日）", path:"reports/sector/20261023_pm.html"},
+  {type:"scan", date:"20261023", time:"23:13", title:"景气排查 · 1023（深 V 修复日）", path:"reports/scan/20261023_pm.html"},
   {type:"strategy", date:"20261026", time:"23:34", target:"1026", title:"策略日报 20261026_目标1026", path:"reports/strategy/20261026_pm.html"},
   {type:"review", date:"20261023", time:"23:25", title:"A股每日复盘报告 · 20261023", path:"reports/review/20261023_pm.html"},
   {type:"strategy", date:"20261023", time:"12:22", target:"1023", title:"策略日报 20261023_目标1023", path:"reports/strategy/20261023.html"},
   {type:"strategy", date:"20261023", time:"12:19", target:"1023", title:"策略日报 20261023_目标1023", path:"reports/strategy/20261023_pm.html"},
   {type:"review", date:"20261022", time:"21:46", title:"A股每日复盘报告 · 20261022", path:"reports/review/20261022_pm.html"},
   {type:"strategy", date:"20261022", time:"11:45", target:"1022", title:"策略日报 20261022_目标1022", path:"reports/strategy/20261022.html"},
-  {type:"sector", date:"20261021", time:"23:09", title:"景气排行 · 1021", path:"reports/sector/20261021_pm.html"},
+  {type:"scan", date:"20261021", time:"23:09", title:"景气排行 · 1021", path:"reports/scan/20261021_pm.html"},
   {type:"strategy", date:"20261022", time:"23:06", target:"1022", title:"策略日报 20261022_目标1022", path:"reports/strategy/20261022_pm.html"},
   {type:"review", date:"20261021", time:"22:34", title:"A股每日复盘报告 · 20261021", path:"reports/review/20261021_pm.html"},
   {type:"strategy", date:"20261021", time:"07:19", target:"1021", title:"策略日报 20261021_目标1021", path:"reports/strategy/20261021.html"},
   {type:"strategy", date:"20261021", time:"21:29", target:"1021", title:"策略日报 20261021_目标1021", path:"reports/strategy/20261021_pm.html"},
-  {type:"sector", date:"20261020", time:"21:24", title:"景气排行 · 1020", path:"reports/sector/20261020_pm.html"},
+  {type:"scan", date:"20261020", time:"21:24", title:"景气排行 · 1020", path:"reports/scan/20261020_pm.html"},
   {type:"review", date:"20261020", time:"21:26", title:"A股每日复盘报告 · 20261020", path:"reports/review/20261020_pm.html"},
   {type:"strategy", date:"20261020", time:"07:16", target:"1020", title:"策略日报 20261020_目标1020", path:"reports/strategy/20261020.html"},
   {type:"strategy", date:"20261020", time:"22:53", target:"1020", title:"策略日报 20261020_目标1020", path:"reports/strategy/20261020_pm.html"},
@@ -181,13 +188,13 @@ const REPORTS = [
   {type:"review", date:"20261016", time:"23:07", title:"A股每日复盘报告 · 20261016", path:"reports/review/20261016_pm.html"},
   {type:"strategy", date:"20261016", time:"07:48", target:"1016", title:"策略日报 20261016_目标1016", path:"reports/strategy/20261016.html"},
   {type:"strategy", date:"20261016", time:"23:09", target:"1016", title:"策略日报 20261016_目标1016", path:"reports/strategy/20261016_pm.html"},
-  {type:"sector", date:"20261015", time:"21:51", title:"景气排查 · 20261015 · 增强板块与四桶结论", path:"reports/sector/20261015_pm.html"},
+  {type:"scan", date:"20261015", time:"21:51", title:"景气排查 · 20261015 · 增强板块与四桶结论", path:"reports/scan/20261015_pm.html"},
   {type:"review", date:"20261015", time:"21:01", title:"A股每日复盘报告 · 20261015", path:"reports/review/20261015_pm.html"},
   {type:"strategy", date:"20261015", time:"22:42", target:"1015", title:"策略日报 20261015_目标1015", path:"reports/strategy/20261015_pm.html"},
   {type:"review", date:"20261014", time:"21:23", title:"A股每日复盘报告 · 20261014", path:"reports/review/20261014_pm.html"},
   {type:"strategy", date:"20261014", time:"07:49", target:"1014", title:"策略日报 20261014_目标1014", path:"reports/strategy/20261014.html"},
   {type:"strategy", date:"20261014", time:"23:47", target:"1014", title:"策略日报 20261014_目标1014", path:"reports/strategy/20261014_pm.html"},
-  {type:"sector", date:"20261013", time:"22:28", title:"景气排查 · 20261013 · 增强板块与四桶结论", path:"reports/sector/20261013_pm.html"},
+  {type:"scan", date:"20261013", time:"22:28", title:"景气排查 · 20261013 · 增强板块与四桶结论", path:"reports/scan/20261013_pm.html"},
   {type:"review", date:"20261013", time:"21:00", title:"A股每日复盘报告 · 20261013", path:"reports/review/20261013_pm.html"},
   {type:"strategy", date:"20261013", time:"07:59", target:"1013", title:"策略日报 20261013_目标1013", path:"reports/strategy/20261013.html"},
   {type:"strategy", date:"20261013", time:"22:45", target:"1013", title:"策略日报 20261013_目标1013", path:"reports/strategy/20261013_pm.html"},
@@ -289,7 +296,7 @@ function render(){
   const card = r => `
     <a class="item" href="${r.path}">
       <div class="top">
-        <span class="pill ${r.type}">${{strategy:"策略",review:"复盘",sector:"板块",picks:"选股",risk:"截图"}[r.type]||r.type}</span>
+        <span class="pill ${r.type}">${{strategy:"策略",review:"复盘",sector:"板块",scan:"景气",analysis:"分析",kb:"知识库",picks:"选股",risk:"截图"}[r.type]||r.type}</span>
         <span class="title">${r.title}</span>
       </div>
       <div class="meta">
