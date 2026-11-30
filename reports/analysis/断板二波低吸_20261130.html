@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>断板二波低吸 · 1130 收盘 → 1201：0 只值得低吸，只等 3 个回踩价</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#ff5a5f,#a78bfa);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  .hero{padding:22px 0 8px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.hot{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.08)}
+  .chip.blue{color:var(--blue);border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+  .chip.up{color:var(--up);border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08)}
+  h1{font-size:26px;line-height:1.28;margin:0 0 10px;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .lead b{color:var(--text)}
+  .callout{border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,rgba(245,165,36,.09),rgba(245,165,36,.02));
+    border-radius:var(--radius);padding:14px 14px 12px;margin:12px 0 4px}
+  .callout .tag{font-size:11px;color:var(--amber);letter-spacing:.6px;font-weight:700}
+  .callout p{margin:5px 0 0;font-size:14px;color:#f3e7cf}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center}
+  .stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;color:var(--dim);margin-top:1px}
+  section{margin-top:28px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+  .sec-h .no{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:-.2px;min-width:0}
+  .sec-h .sub{font-size:11px;color:var(--dim);margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
+  .card.amber{border-color:rgba(245,165,36,.32)}
+  .card.blue{border-color:rgba(79,140,255,.3)}
+  .card.gray{opacity:.92}
+  .card-h{display:flex;align-items:flex-start;gap:10px}
+  .card-h .name{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .card-h .code{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:5px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-left:auto}
+  .badge.wait{color:var(--amber);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.1)}
+  .badge.deep{color:var(--blue);border-color:rgba(79,140,255,.45);background:rgba(79,140,255,.1)}
+  .badge.watch{color:var(--muted);border-color:var(--line);background:var(--bg2)}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kv div{background:var(--card2);border-radius:10px;padding:8px 9px}
+  .kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span{display:block;font-size:10px;color:var(--dim)}
+  .why{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .why b{color:var(--text)}
+  .band{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+  .stop{color:var(--down);font-variant-numeric:tabular-nums}
+  .t1{color:var(--up);font-variant-numeric:tabular-nums}
+  .rank{display:grid;gap:8px}
+  .rank-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .rank-top{display:flex;align-items:center;gap:8px}
+  .rank-top .badge{margin-left:0}
+  .rk-name{font-size:13px;font-weight:700;letter-spacing:-.1px}
+  .rk-score{margin-left:auto;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rank-why{font-size:12px;color:var(--muted);margin-top:4px}
+  .trig{display:grid;gap:8px}
+  .trig-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .trig-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .trig-top .tname{font-size:13px;font-weight:700}
+  .trig-top .tprice{margin-left:auto;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .trig-top .tsize{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+  .trig-note{font-size:11px;color:var(--dim);margin-top:4px}
+  .none{color:var(--dim)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+  details summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-size:14px}
+  details summary::-webkit-details-marker{display:none}
+  details summary .arrow{margin-left:auto;color:var(--dim);font-size:11px;transition:transform .2s}
+  details[open] summary .arrow{transform:rotate(90deg)}
+  .detail{padding:0 13px 13px;border-top:1px solid rgba(36,44,61,.6)}
+  .item{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(36,44,61,.65)}
+  .item:last-child{border-bottom:0;padding-bottom:0}
+  .item .n{flex:none;width:18px;height:18px;border-radius:6px;background:var(--bg2);color:var(--dim);
+    font-size:10px;display:grid;place-items:center;margin-top:2px}
+  .item p{margin:0;font-size:13px;color:var(--muted)}
+  .item p b{color:var(--text)}
+  .note{font-size:12px;color:var(--dim);margin-top:8px}
+  .check{display:grid;gap:8px}
+  .check .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+  .check .row b{color:var(--text)}
+  .check .ok{color:var(--down)}
+  .check .no{color:var(--up)}
+  .gap{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .gap b{color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--dim);line-height:1.7;margin:22px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,14,20,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .btn{flex:1;border:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;
+    color:#0b0e14;background:linear-gradient(135deg,#f5a524,#ff8a3d);cursor:pointer;
+    box-shadow:0 6px 18px rgba(245,165,36,.22);white-space:nowrap}
+  .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none;flex:.72}
+  .btn:disabled{background:var(--card2);color:var(--dim);box-shadow:none;cursor:not-allowed}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:#1d2537;color:var(--text);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:720px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">断</div>
+      <div><b>断板二波低吸</b><span>1130 收盘 → 1201 盘中</span></div>
+    </div>
+    <div class="date">2026-11-30<br>F 日=11-30</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip hot">情绪 93 · 亢奋</span>
+      <span class="chip">涨停 228</span>
+      <span class="chip">炸板 34</span>
+      <span class="chip">跌停 0</span>
+      <span class="chip up">中位 +2.84%</span>
+      <span class="chip blue">成交 2.32 万亿</span>
+    </div>
+    <h1>262 只断板，<em>0 只值得低吸</em><br>明天只等 3 个回踩价</h1>
+    <p class="lead">11-27 涨停的 414 只非 ST 票里，11-30 有 <b>152 只再涨停</b>、<b>262 只断板</b>。断板不等于走弱——多数是“涨 3%~18% 但没封板”；但 7 只二波分≥70 全部距 MA5 +5.9%~+24.8%，<b>没有一只在可低吸位置</b>。今天不给 2% 仓，只留 1 只 1% 试仓 + 2 只深回踩备选。</p>
+
+    <div class="callout">
+      <div class="tag">核心判断</div>
+      <p>情绪 93 + 创业板 5 日 +11.5% 的位置，断板票的二波是“高位的第二次加速”，不是“洗盘后的起点”。<b>只做回踩、不追高开</b>；不回踩就空仓，不为了参与而降低标准。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b class="up">228</b><span>非 ST 涨停</span></div>
+      <div class="stat"><b>262</b><span>断板候选</span></div>
+      <div class="stat"><b class="amber" style="color:var(--amber)">7</b><span>二波分≥70</span></div>
+      <div class="stat"><b class="none">0</b><span>低吸分≥60</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>整组结构：断板≠走弱，反抽≠二波</h2></div>
+    <div class="card">
+      <p class="why" style="margin-top:0"><b>① 断板是“没封”，不是“崩了”。</b> 11-27 非 ST 涨停 414 只，11-30 再涨停 152 只（36.7%）；262 只断板的断板幅中位 <b>+7.0%</b>，<b>239/262（91%）收在日内 60% 以上</b>（中位 85%）。1 板续板率 34.3%、2 板 45.5%、3 板以上 57.1%——身位溢价仍然成立，但首板是低概率。真正弱的是断板幅 ≤0 且收位 &lt;50% 的（华软 45%、东易 24%、阿科力 33%）。</p>
+      <p class="why"><b>② 但整组仍是暴跌后反抽。</b> 7 只二波分≥70 <b>全部</b>距 60 日高 -10%~-36%（江丰 -10.0% 最接近，其余 -11%~-36%）。20 日涨幅：长川 +41.9%、江丰 +42.4%、宏景 +20.0%——涨的是“修复”，不是“新高趋势”。</p>
+      <p class="why"><b>③ 题材只剩两条真延续。</b> 华为昇腾 71.4%（10/14 再涨停）、人形机器人 60.0%（15/25）；半导体设备 24.0%（6/25，非 ST 口径）、算力租赁 34.6%（9/26）。半导体设备是“涨幅高、续板低”（20% 板 + 11-27 午后封板多），不能按退潮处理，但也不是能追的延续。</p>
+      <p class="why"><b>④ 11-27 的板本身质量不高。</b> 本组多数是政策拉升后的午后板：川大 13:27 封、封单 0.01 亿；科思 13:45、0.03 亿；天永 14:46、封单 0。这解释了为什么 11-30 断板——不是 11-30 变弱，是 11-27 的板就虚。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>推荐：1 只等回踩 + 2 只深回踩备选</h2><span class="sub">全部为条件单</span></div>
+
+    <div class="card amber">
+      <div class="card-h">
+        <div><span class="name">川大智胜</span><span class="code">002253</span></div>
+        <span class="badge wait">等回踩 · 1%</span>
+      </div>
+      <div class="meta">1 板 · 华为昇腾 · 断板 +2.99% · 收位 76% · 换手 7.11%（1.3×）</div>
+      <div class="kv">
+        <div><b class="band">6.92-6.96</b><span>低吸带（-3.7%~-4.3%）</span></div>
+        <div><b class="stop">6.78</b><span>止损（F 低 -2%）</span></div>
+        <div><b class="t1">7.33 / 8.06</b><span>T1 / T2</span></div>
+      </div>
+      <p class="why"><b>为什么是它：</b>昇腾是唯一 70%+ 延续的题材（10/14），11-30 板块 +7.74%、资金 +27.8 亿；它断板 +3.0% 但守住 MA5（+5.9%）、收位 76%、换手不过热，是“强势整理”而非“派发”。带 6.92-6.96 只比收盘低 3.7%~4.3%，回踩概率高于深带。R:R 2.43 / 7.01。</p>
+      <p class="why"><b>必须承认的缺点：</b>距 60 日高 -32.6%，20 日 -6.0%，是反抽不是趋势；1 板身位低；11-27 封板 13:27、封单仅 0.01 亿。所以只给 1%、只做 1-2 日，不做“二波持有”。</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-h">
+        <div><span class="name">科思科技</span><span class="code">688788</span></div>
+        <span class="badge deep">深回踩备选 · 1%</span>
+      </div>
+      <div class="meta">1 板 · 华为昇腾 · 断板 +13.38% · 收位 89% · 换手 3.98%</div>
+      <div class="kv">
+        <div><b class="band">22.18-22.62</b><span>低吸带（-7.3%~-9.1%）</span></div>
+        <div><b class="stop">21.74</b><span>止损</span></div>
+        <div><b class="t1">24.68 / 26.47</b><span>T1 / T2</span></div>
+      </div>
+      <p class="why"><b>只在大幅回踩时做：</b>昇腾延续 71.4%，它 +13.4% 收在 89% 位、换手仅 4.0%，是最强的一只；但距 MA5 +19.9%，带要 -7.3%~-9.1% 才到。R:R 3.42 / 6.11 只在带内成立，不追。</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-h">
+        <div><span class="name">江丰电子</span><span class="code">300666</span></div>
+        <span class="badge deep">深回踩备选 · 1%</span>
+      </div>
+      <div class="meta">1 板 · 半导体材料 · 断板 +13.07% · 收位 100% · 换手 9.53%</div>
+      <div class="kv">
+        <div><b class="band">212.02-216.26</b><span>低吸带（-8.5%~-10.3%）</span></div>
+        <div><b class="stop">207.78</b><span>止损</span></div>
+        <div><b class="t1">243.43 / 262.70</b><span>T1 / T2</span></div>
+      </div>
+      <p class="why"><b>唯一“资金实买 + 接近前高”的：</b>11-27 龙虎榜净买 5.01 亿、11-30 成交 47.6 亿，距 60 日高仅 -10.0%；但 20 日 +42.4%、距 MA5 +19.3%，带要 -8.5%~-10.3%。R:R 4.6 / 7.63，只在深回踩且分时止跌时做。</p>
+      <p class="why"><b>题材口径冲突：</b>细分“半导体材料”11-27 仅 3 家、11-30 续板 0；但电子行业 11-30 中位 +6.33%、51 只涨停、半导体资金 +127.5 亿——按行业口径算延续，不按细分题材。</p>
+    </div>
+
+    <p class="note">推荐合计 3 只，最大仓位 3%（单票 1%）；0 只“值得低吸”（2% 级别）。若 3 只都不进带，明天就空仓，不追。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>横向排序：二波强 vs 位置好</h2></div>
+    <div class="rank">
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">002253 川大智胜</span><span class="badge wait">等回踩</span><span class="rk-score">70.1 / 30</span></div><div class="rank-why">昇腾延续 71%，距 MA5 +5.9%，唯一带得近</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">688788 科思科技</span><span class="badge deep">深回踩</span><span class="rk-score">78.7 / 30</span></div><div class="rank-why">昇腾最强，但距 MA5 +19.9%，需 -8%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">300666 江丰电子</span><span class="badge deep">深回踩</span><span class="rk-score">71.0 / 30</span></div><div class="rank-why">资金实买、距 60 日高 -10%，但 20 日 +42%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">300604 长川科技</span><span class="badge watch">只观察</span><span class="rk-score">80.0 / 30</span></div><div class="rank-why">唯一二波≥80，距 MA5 +24.8%，不追</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">301396 宏景科技</span><span class="badge watch">只观察</span><span class="rk-score">78.6 / 30</span></div><div class="rank-why">换手 22.3%，算力租赁续板仅 34.6%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">603895 天永智能</span><span class="badge watch">只观察</span><span class="rk-score">70.0 / 30</span></div><div class="rank-why">收在最高但换手 1.9%、封单 0，无量</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">002815 崇达技术</span><span class="badge watch">只观察</span><span class="rk-score">71.1 / 30</span></div><div class="rank-why">2 板 + 换手 27.7% + 距 60 高 -33%，反抽</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">002077 大港股份</span><span class="badge watch">只观察</span><span class="rk-score">68.3 / 30</span></div><div class="rank-why">距 60 高 -5.5%，但题材孤立、换手 20.4%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">002199 东晶电子</span><span class="badge watch">只观察</span><span class="rk-score">67.9 / 30</span></div><div class="rank-why">2 板 + 下影 4.7%，题材孤立、带需 -8.3%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">600602 云赛智联</span><span class="badge watch">只观察</span><span class="rk-score">68.4 / 30</span></div><div class="rank-why">位置近（+7.7%）但二波弱、RR1 1.79</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">001388 信通电子</span><span class="badge watch">只观察</span><span class="rk-score">68.2 / 30</span></div><div class="rank-why">算力租赁退潮，T1 20.14 距收盘仅 +0.7%</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">605208 永茂泰</span><span class="badge watch">只观察</span><span class="rk-score">67.8 / 30</span></div><div class="rank-why">换手 2.5%、成交 0.8 亿，无量票</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">601519 大智慧</span><span class="badge watch">只观察</span><span class="rk-score">52.6 / 58</span></div><div class="rank-why">位置最好，但题材孤立、二波 52</div></div>
+      <div class="rank-item"><div class="rank-top"><span class="rk-name">600095 湘财股份</span><span class="badge watch">只观察</span><span class="rk-score">51.6 / 58</span></div><div class="rank-why">低吸分最高，但 T1 7.13（+0.7%）、换手 2.8%</div></div>
+    </div>
+    <p class="note">二波分/低吸分是系统启发式评分，不是概率。历史校准：二波≥80 的 3 日再涨停率 35.0%、均收益 +1.04%（n=20）；70-80 为 18.9%、-0.69%（n=132）；<70 没有显著 alpha。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>逐只 7 项</h2><span class="sub">点开看全文</span></div>
+
+    <details open>
+      <summary><b>002253 川大智胜</b><span class="badge wait" style="margin-left:6px">等回踩</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>高开 +3.1%、冲 7.33 后回落，收 7.23（+2.99%），收位 76%、下影 4.3%、换手 7.11%（1.3×）——<b>强势换手/主动整理</b>，不是派发。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 6.92 正好是 F 日低，收盘离低点 +4.5%，全天没破 MA5（6.83）；成交 1.07 亿偏小，承接是“没人砸”，不是“大资金抢”。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +5.92%、MA10 +5.52%，MA20 -1.1%；20 日 -6.0%、距 60 日高 -32.6%。上方 7.33 / 8.06 / 10.72 三层压力，属于“反抽中段”。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>华为昇腾续板率 71.4%（10/14），板块 +7.74%、资金 +27.8 亿；它是 1 板跟风，同组最强是科思（+13.4%）。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 与 11-30 均无龙虎榜——涨幅/振幅/换手未达上榜阈值，<b>属正常缺失，不能推断“无主力”</b>。11-27 封板 13:27、封单 0.01 亿，封板质量弱。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>回踩 6.92-6.96 不破、分时站上均价 → T1 7.33、T2 8.06。<b>证伪：</b>收在 6.92 下方，或昇腾当日涨停 <5 家。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：等回踩·1%</b>。带 6.92-6.96、止损 6.78、R:R 2.43/7.01；只做 1-2 日，高开 >7.45 不追，跌破 6.92 不收回则放弃。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>688788 科思科技</b><span class="badge deep" style="margin-left:6px">深回踩</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>高开 +4.4%、收 24.40（+13.38%）、收位 89%、上影 1.2%、换手 3.98%（2.0×）——<b>强势换手</b>，20% 板未封而已。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 22.18、收盘离低点 +10%，全天在 MA5（20.35）上方 +19%；换手仅 4%，筹码没有大换手，承接“干净但薄”。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +19.88%、MA10 +19.09%、MA20 +11.6%；20 日 +8.5%、距 60 日高 -25.1%。上方 26.47 / 32.59。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>华为昇腾，续板率 71.4%；1 板，与川大同身位，但它 +13.4% 是组内最强，属“昇腾断板组”的强度第一。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 龙虎榜净 +0.14 亿（游资 +0.06 亿）；11-30 无榜（未达阈值）。封板 13:45、封单 0.03 亿，11-27 板质量弱。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>只有回踩 22.18-22.62（-7.3%~-9.1%）且分时止跌才做 → T1 24.68、T2 26.47。<b>证伪：</b>破 22.18，或昇腾涨停 <5 家。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：深回踩备选·1%</b>。不追现价，带内才买；R:R 3.42/6.11。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>300666 江丰电子</b><span class="badge deep" style="margin-left:6px">深回踩</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>高开 +4.4%、收 236.34（+13.07%）、收位 100%、换手 9.53%（1.61×）——<b>强势换手</b>，收在最高但没封 20% 板。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 212.02、收盘=最高，全天单边上行；成交 47.6 亿，是组内流动性最好的之一，承接有量。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +19.28%、MA10 +18.09%、MA20 +19.8%；20 日 +42.4%、距 60 日高 -10.0%——是组内最接近“趋势前高”的，但短期涨幅最大。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>细分“半导体材料”11-27 仅 3 家、11-30 续板 0；但电子行业 11-30 中位 +6.33%、51 只涨停、半导体资金 +127.5 亿。按行业口径，它在主线内；按细分题材，它是孤票。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 龙虎榜净 +5.01 亿（游资 +0.16 亿）；11-30 无榜（未达阈值）。封板 13:27、封单 0.76 亿，是组内封板质量最好的之一。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>回踩 212.02-216.26（-8.5%~-10.3%）且分时止跌 → T1 243.43、T2 262.70。<b>证伪：</b>破 212.02，或半导体设备/材料涨停 <10 家。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：深回踩备选·1%</b>。R:R 4.6/7.63；不追现价，深回踩才做，且只做 1-2 日。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>300604 长川科技</b><span class="badge watch" style="margin-left:6px">只观察</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>高开 +6.8%、收 238.56（+18.91%）、收位 100%、换手 9.36%（1.94×）——<b>强势换手</b>，20% 板差 1.1pct 没封。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 210.65、收盘=最高；成交 103 亿，组内第一，流动性最好。但这是“加速日”的量，不是“洗盘”的量。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +24.81%、MA10 +27.15%、MA20 +29.4%；20 日 +41.9%、距 60 日高 -18.5%。位置是组内最极端的之一。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>半导体设备 11-27 26 家→11-30 6 家，续板率 24.0%；它是设备里最强的一只，但板块续板率不支持“再加速”。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 龙虎榜净 +4.44 亿（游资 +0.31 亿）；11-30 无榜。封板 13:04、封单 2.35 亿，封板质量组内最好。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>只有回踩 210.65-214.86（-9.9%~-11.7%）才谈得上 → T1 245.72、T2 292.78。<b>证伪：</b>破 210.65。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：只观察</b>。二波分 80 是唯一≥80，但位置太高；不设买入价，避免把“最强”当“最该买”。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>301396 宏景科技</b><span class="badge watch" style="margin-left:6px">只观察</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>高开 +3.0%、收 128.31（+11.14%）、收位 88%、换手 22.32%（1.3×）——<b>强势换手</b>，但 22% 换手说明筹码在大换。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 118.47、收盘离低点 +8.3%；成交 39 亿，承接有量，但换手过高，接盘方不稳定。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +19.27%、MA10 +18.78%、MA20 +16.9%；20 日 +20.0%、距 60 日高 -35.8%。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>算力租赁 11-27 26 家→11-30 11 家，续板率 34.6%，是退潮方向；它是 1 板。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 龙虎榜净 +3.39 亿（游资 +0.06 亿）；11-30 无榜。封板 13:58、封单 0.39 亿。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>回踩 118.47-120.84（-5.8%~-7.7%）→ T1 129.61，T2 200.00（60 日高，仅参考）。<b>证伪：</b>破 118.47，或算力租赁涨停 <5 家。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：只观察</b>。换手 22% + 题材退潮 + 位置高，三项都不支持低吸。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>603895 天永智能</b><span class="badge watch" style="margin-left:6px">只观察</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>平开、收 25.60（+3.90%）、收位 100%、上影 0、换手 1.90%——<b>强势换手</b>，但无量。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 24.49、收盘=最高；成交仅 0.51 亿，换手 1.9%——“没人卖”也“没人买”，承接无法验证。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +8.14%、MA10 +9.13%、MA20 +7.2%；20 日 +5.5%、距 60 日高 -11.3%，位置不算高。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>人形机器人续板率 60.0%（15/25），板块 +7.10%、资金 +106.8 亿；它是 1 板跟风。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27 封板 14:46、封单 0；11-27/11-30 均无龙虎榜（未达阈值）。<b>封单 0 + 换手 1.9%，是“尾盘偷板”，质量最差的一类。</b></p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>带 24.49-24.98（-2.4%~-4.3%）→ T1 26.37、T2 26.66。<b>证伪：</b>破 24.49。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：只观察</b>。无量票要再涨停需要外部催化，概率最低；不设买入。</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><b>002815 崇达技术</b><span class="badge watch" style="margin-left:6px">只观察</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>断板性质：</b>平开、收 17.59（+4.76%）、收位 84%、换手 27.71%（1.36×）——<b>强势换手</b>，但 2 板 + 27.7% 换手是“高位大换手”。</p></div>
+        <div class="item"><span class="n">2</span><p><b>承接质量：</b>低点 16.59、收盘离低点 +6.0%；成交 37.0 亿（换手 27.7%），承接有量但筹码极不稳定。</p></div>
+        <div class="item"><span class="n">3</span><p><b>位置筹码：</b>距 MA5 +12.92%、MA10 +19.64%、MA20 +18.0%；20 日 +13.3%、距 60 日高 -33.0%。</p></div>
+        <div class="item"><span class="n">4</span><p><b>题材身位：</b>AI 服务器，11-27 同题材 4 家；11-30 无对应延续数据（细分题材未入 pack 主题统计）。</p></div>
+        <div class="item"><span class="n">5</span><p><b>资金：</b>11-27/11-30 均无龙虎榜（未达阈值）；无 F 日资金数据。</p></div>
+        <div class="item"><span class="n">6</span><p><b>二波路径：</b>回踩 16.59-16.92（-3.8%~-5.7%）→ T1 17.78、T2 26.26（60 日高，仅参考）。<b>证伪：</b>破 16.59。</p></div>
+        <div class="item"><span class="n">7</span><p><b>结论：只观察</b>。2 板 + 27.7% 换手 + 距 60 高 -33%，是“反抽中的高位换手”，不是低吸。</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>明日执行：两段触发</h2></div>
+    <div class="trig">
+      <div class="trig-item"><div class="trig-top"><span class="tname">002253 川大智胜</span><span class="tprice band">6.92-6.96</span><span class="tsize">1%</span></div><div class="trig-note">止损 6.78；破 6.92 不收回 / 昇腾&lt;5 家</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">688788 科思科技</span><span class="tprice" style="color:var(--blue)">22.18-22.62</span><span class="tsize">1%</span></div><div class="trig-note">止损 21.74；仅昇腾≥5 家且分时止跌</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">300666 江丰电子</span><span class="tprice" style="color:var(--blue)">212.02-216.26</span><span class="tsize">1%</span></div><div class="trig-note">止损 207.78；仅半导体≥10 家涨停</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">300604 长川科技</span><span class="tprice none">210.65-214.86</span><span class="tsize">0</span></div><div class="trig-note">只记录，不买</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">301396 宏景科技</span><span class="tprice none">118.47-120.84</span><span class="tsize">0</span></div><div class="trig-note">只记录，不买</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">603895 天永智能</span><span class="tprice none">24.49-24.98</span><span class="tsize">0</span></div><div class="trig-note">无量，不买</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">002815 崇达技术</span><span class="tprice none">16.59-16.92</span><span class="tsize">0</span></div><div class="trig-note">只记录，不买</div></div>
+      <div class="trig-item"><div class="trig-top"><span class="tname">600602 云赛智联</span><span class="tprice none">14.31-14.60</span><span class="tsize">0</span></div><div class="trig-note">只记录，不买</div></div>
+    </div>
+
+    <div class="card">
+      <p class="why" style="margin-top:0"><b>08:30-09:15 盘前：</b>看隔夜美股/亚太、昇腾与机器人竞价、川大/科思/江丰公告。若上证高开预期 &gt;1.5%，全部触发减半或作废。</p>
+      <p class="why"><b>09:15-09:25 竞价：</b>川大 7.00-7.20 正常，等回踩；&gt;7.45 不参与；&lt;6.92 观察 15 分钟不收回则放弃。</p>
+      <p class="why"><b>09:30-10:30 盘中：</b>只做“进带 + 分时不破下沿”；川大优先，科思/江丰必须深回踩。10:30 前都没触发，当日空仓。</p>
+      <p class="why"><b>14:30-14:55 尾盘：</b>若收在带上沿附近且量能缩到前一日 70% 以下，可补 1%；放量不补。</p>
+      <p class="why"><b>T+1：</b>到 T1 减半、到 T2 清；破止损无条件走；高开 &gt;3% 不封板减半。</p>
+    </div>
+
+    <p class="note"><b>第二触发（强势不回踩）：</b>仅对川大/科思（二波≥70 且昇腾延续≥50%）——若全天不回踩，10:30 前分时站上均价并突破 F 高，允许 1% 试仓，止损上移至当日低点；不追高开 &gt;3%。</p>
+    <p class="note"><b>组合级失效（任一成立，当日全部触发作废）：</b>上证高开 &gt;1.5% 后 30 分钟翻绿；同口径涨停家数 &lt;114（228 腰斩）；华为昇腾涨停 &lt;5 家。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>上期验证：福达没进带，岳阳进了</h2></div>
+    <div class="check">
+      <div class="row"><b>603166 福达股份</b> · 带 10.43-10.58 · <span class="no">未触发</span><br>11-30 低 10.91（高于带上沿 0.33 元）、收 11.60（+3.57%）。<b>教训：</b>强势股在情绪上行日不给深回踩，带太深=0 成交；本期把“带上沿可行性”写进规则，川大的带只比收盘低 3.7%~4.3%。</div>
+      <div class="row"><b>600963 岳阳林纸</b> · 带 3.41-3.48 · <span class="ok">触发</span><br>11-30 低 3.48（正好触带上沿）、收 3.63（+2.83%）→ 按 3.48 成交计 <b>+4.31%</b>。备选有效，但只给 1-2 日窗口。</div>
+      <div class="row"><b>600229 城市传媒</b> · 上期结论“放弃” · <span class="ok">正确</span><br>11-30 -0.99%，且跌破 11-27 低点；一字炸板后的派发判断成立。</div>
+      <div class="row"><b>002639 雪人 / 600629 华建</b> · 上期“只观察” · <span class="ok">未触发</span><br>11-30 低点 12.79 / 13.32，均高于带上沿；收 +1.54% / +2.01%。不追是对的。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">07</span><h2>数据缺口与假设</h2></div>
+    <div class="gap">
+      <p style="margin:0 0 8px"><b>① 涨停池是并集。</b>11-30 zt_cases 缺失；pack 池 200 只（size=200 截断）、本地涨停价复算 247 只、高涨幅疑似 9 只，三者取并集 257 只，其中非 ST 228 只，与复盘 228 一致。不同口径不可混用。</p>
+      <p style="margin:0 0 8px"><b>② pct_chg 被回填 0。</b>11-30 有 3,152/5,227 行 pct_chg=0（如科思实际 +13.38% 显示 0）；本页断板幅全部用 F收/F前收-1 自算，全库修复 6,860 行。</p>
+      <p style="margin:0 0 8px"><b>③ 11-30 龙虎榜 0 条。</b>F 日资金全部缺失；S 日（11-27）龙虎榜可用。缺失不代表无资金，只代表数据未落库/未达阈值。</p>
+      <p style="margin:0 0 8px"><b>④ 5m 分时、F 日封单/开板次数缺失。</b>“分时不破下沿”“站上均价”只能盘中人工确认，页面不预判。</p>
+      <p style="margin:0 0 8px"><b>⑤ 题材口径冲突。</b>江丰“半导体材料”细分 3 家全断，但电子行业 51 只涨停、半导体资金 +127.5 亿；本页按行业口径算延续，不按细分题材。</p>
+      <p style="margin:0"><b>两条假设：</b>A. 昇腾/机器人延续 → 证伪：12-01 昇腾涨停 &lt;5 家或龙头断板。B. 262 只断板是高位换手而非派发 → 证伪：川大/科思低开破 F 低且 30 分钟不收回。</p>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    数据来源：本地日线（前复权，11-30 收盘）／zt_cases 11-27 涨停池（423 只）／pack_1130 涨停池（200 只，截断）／sector_flow_daily 11-30／state_review_1130（情绪 93）。<br>
+    二波分、低吸分为系统启发式评分，不是概率；同类基准为近 90 日同板数×同断板幅度样本，按 F 收盘买、3 日后收盘卖，仅作参照。<br>
+    本页为研究判断，不构成投资建议。个股风险自担，下单前请自行核对交易所公告与实时盘口。
+  </p>
+
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <button class="btn" id="copyRec">📋 复制推荐标的（3只）</button>
+    <button class="btn ghost" id="copyWatch">观察清单</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var REC = [
+    "断板二波低吸 · 2026-11-30 收盘 → 12-01（全部为条件单，不进带不买）",
+    "002253 川大智胜 6.92-6.96 止损6.78 仓位1%",
+    "[深回踩] 688788 科思科技 22.18-22.62 止损21.74 仓位1%",
+    "[深回踩] 300666 江丰电子 212.02-216.26 止损207.78 仓位1%"
+  ].join("\n");
+  var WATCH = [
+    "断板二波低吸 · 观察清单 · 2026-11-30",
+    "300604 长川科技 观察 210.65",
+    "301396 宏景科技 观察 118.47",
+    "603895 天永智能 观察 24.49",
+    "002815 崇达技术 观察 16.59",
+    "002077 大港股份 观察 13.71",
+    "002199 东晶电子 观察 11.43",
+    "600602 云赛智联 观察 14.31",
+    "002787 华源控股 观察 16.09"
+  ].join("\n");
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1900);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(text, btn, okLabel, okMsg){
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = okLabel;
+      btn.disabled = true;
+      setTimeout(function(){ btn.textContent = old; btn.disabled = false; }, 1800);
+      toast(okMsg);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        if (fallbackCopy(text)) done(); else toast("复制失败，请长按选择文本");
+      });
+    } else {
+      if (fallbackCopy(text)) done(); else toast("复制失败，请长按选择文本");
+    }
+  }
+
+  var btnRec = document.getElementById("copyRec");
+  var btnWatch = document.getElementById("copyWatch");
+  btnRec.addEventListener("click", function(){
+    copy(REC, btnRec, "✅ 已复制 3 只", "已复制 3 只条件单（2 只深回踩已标注）");
+  });
+  btnWatch.addEventListener("click", function(){
+    copy(WATCH, btnWatch, "✅ 已复制", "已复制 8 只观察清单");
+  });
+})();
+</script>
+</body>
+</html>
