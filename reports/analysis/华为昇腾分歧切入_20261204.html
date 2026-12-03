@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>华为昇腾链 · 1204 分歧切入：主选神州数码，备选广电运通</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#4f8cff,#a78bfa);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  .hero{padding:22px 0 8px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.hot{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.08)}
+  .chip.blue{color:var(--blue);border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+  .chip.up{color:var(--up);border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08)}
+  h1{font-size:26px;line-height:1.28;margin:0 0 10px;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .lead b{color:var(--text)}
+  .callout{border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,rgba(245,165,36,.09),rgba(245,165,36,.02));
+    border-radius:var(--radius);padding:14px 14px 12px;margin:12px 0 4px}
+  .callout .tag{font-size:11px;color:var(--amber);letter-spacing:.6px;font-weight:700}
+  .callout p{margin:5px 0 0;font-size:14px;color:#f3e7cf}
+  .callout p b{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+  .stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;color:var(--dim);margin-top:1px}
+  section{margin-top:28px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+  .sec-h .no{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:-.2px;min-width:0}
+  .sec-h .sub{font-size:11px;color:var(--dim);margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
+  .card.amber{border-color:rgba(245,165,36,.32)}
+  .card.blue{border-color:rgba(79,140,255,.3)}
+  .card-h{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .card-h .name{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .card-h .code{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:5px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2);font-weight:600;white-space:nowrap}
+  .badge.hot{color:var(--amber);border-color:rgba(245,165,36,.4);background:rgba(245,165,36,.1)}
+  .badge.ok{color:var(--blue);border-color:rgba(79,140,255,.4);background:rgba(79,140,255,.1)}
+  .badge.bad{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kv div{background:var(--card2);border-radius:10px;padding:8px 9px}
+  .kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span{display:block;font-size:10px;color:var(--dim)}
+  .why{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .why b{color:var(--text)}
+  .t1{color:var(--up);font-variant-numeric:tabular-nums;font-weight:700}
+  .up{color:var(--up);font-variant-numeric:tabular-nums}
+  .down{color:var(--down);font-variant-numeric:tabular-nums}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px;font-variant-numeric:tabular-nums}
+  thead th{background:var(--card2);color:var(--dim);font-weight:600;font-size:11px;text-align:right;padding:9px 10px;white-space:nowrap}
+  thead th:first-child{text-align:left}
+  tbody td{padding:10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+  tbody td:first-child{text-align:left}
+  tbody td .nm{font-weight:700;font-size:13px}
+  tbody td .cd{display:block;font-size:10px;color:var(--dim)}
+  tbody .sub{display:block;font-size:10px;color:var(--dim)}
+  .step{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed rgba(36,44,61,.7)}
+  .step:last-child{border-bottom:0;padding-bottom:2px}
+  .step .t{flex:none;width:52px;font-size:11px;color:var(--amber);font-variant-numeric:tabular-nums;font-weight:700;padding-top:2px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .step p b{color:var(--text)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+  details summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+  details summary::-webkit-details-marker{display:none}
+  details summary .arrow{margin-left:auto;color:var(--dim);font-size:11px;transition:transform .2s}
+  details[open] summary .arrow{transform:rotate(90deg)}
+  .detail{padding:0 13px 13px;border-top:1px solid rgba(36,44,61,.6)}
+  .item{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(36,44,61,.65)}
+  .item:last-child{border-bottom:0;padding-bottom:0}
+  .item .n{flex:none;width:18px;height:18px;border-radius:6px;background:var(--bg2);color:var(--dim);
+    font-size:10px;display:grid;place-items:center;margin-top:2px}
+  .item p{margin:0;font-size:13px;color:var(--muted)}
+  .item p b{color:var(--text)}
+  .note{font-size:12px;color:var(--dim);margin-top:8px}
+  .check{display:grid;gap:8px}
+  .check .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+  .check .row b{color:var(--text)}
+  .gap{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .gap b{color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--dim);line-height:1.7;margin:22px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,14,20,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .btn{flex:1;border:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;
+    color:#0b0e14;background:linear-gradient(135deg,#f5a524,#ff8a3d);cursor:pointer;text-align:center;text-decoration:none;
+    box-shadow:0 6px 18px rgba(245,165,36,.22);white-space:nowrap}
+  .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none;flex:.72}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:#1d2537;color:var(--text);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:720px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">昇</div>
+      <div><b>华为昇腾 · 分歧切入</b><span>国产算力 / 整机 / 软件生态</span></div>
+    </div>
+    <div class="date">2026-12-04<br>盘前 · 07:5x</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip up">昇腾指数 5 日 +28.6%</span>
+      <span class="chip hot">12-03 成交 890 亿</span>
+      <span class="chip blue">费半 +3.90%</span>
+      <span class="chip">情绪 49 · 账户 99.8% 满仓</span>
+    </div>
+    <h1>今天是<em>二次分歧</em>，不是第一次：<br>能低吸，但只买有承接的中军</h1>
+    <p class="lead">12-03 昇腾指数 <b>+2.18%</b>、成交额 <b>890 亿（+24%）</b>，涨幅却从 12-02 的 +6.56% 腰斩——<b>量增价滞</b>就是分歧。高位已经先断：证通 6 板 <b class="down">-5.81%</b>、拓维 5 板 <b class="up">+0.59%</b>、高新发展 <b class="down">-9.61%</b>。今天若低开，是二次分歧的低吸窗口，但只做<b>神州数码</b>（主选）与<b>广电运通</b>（低位备选），不碰常山/荣联/深圳华强的高位板。</p>
+
+    <div class="callout">
+      <div class="tag">结论先行</div>
+      <p>主选 <b>神州数码（000034）</b>：低吸 <b>27.0-27.6</b>，止损 <b>26.17</b>，目标 <b>28.8 / 30.5</b>；站回 28.20 为右侧确认。备选 <b>广电运通（002152）</b>：低吸 <b>9.10-9.30</b>，止损 <b>8.88</b>，目标 <b>10.4 / 10.9</b>。前提：<b>常山不核按钮 + 昇腾指数不破 1380</b>；破 1380 或常山跌停 → 全部取消。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b class="up">+28.6%</b><span>昇腾指数 5 日</span></div>
+      <div class="stat"><b>890 亿</b><span>12-03 板块成交</span></div>
+      <div class="stat"><b>77 / 36</b><span>涨跌家数</span></div>
+      <div class="stat"><b class="down">49</b><span>情绪（69→49）</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>前提校验：分歧已经在发生</h2><span class="sub">THS 886058 · 12-03 收盘</span></div>
+    <div class="card">
+      <div class="step"><div class="t">11-27</div><p><b>+12.66%</b>，成交 441 亿：国常会稳市 + 芯片管制新规，板块第一次全面点火。</p></div>
+      <div class="step"><div class="t">11-30</div><p><b>+7.00%</b>，成交 531 亿：昇腾 950 全球商用，加速。</p></div>
+      <div class="step"><div class="t">12-01</div><p><b class="down">-2.04%</b>，成交 561 亿：<b>第一次分歧</b>，指数收阴但量未缩。</p></div>
+      <div class="step"><div class="t">12-02</div><p><b>+6.56%</b>，成交 719 亿：DeepSeek 开源 DeepInfer 昇腾生产级推理 + 中信/华泰研报，修复。</p></div>
+      <div class="step"><div class="t">12-03</div><p><b>+2.18%</b>，成交 <b>890 亿（+24%）</b>：<b>第二次分歧</b>——量增价滞，77 涨 / 36 跌，高位开始断板。</p></div>
+      <p class="why" style="margin-top:12px"><b>读法：</b>12-01 第一次分歧后，12-02 用一根 +6.56% 修复；12-03 的第二次分歧没有修复完成（涨幅腰斩、成交放大、涨跌家数转弱）。<b>今天 12-04 是第三次测试</b>：修复成功＝主升延续，修复失败＝退潮。所以今天的买点是「分歧低吸」，不是「追强」。
+
+      </p>
+    </div>
+    <div class="card blue">
+      <p class="why" style="margin-top:0"><b>12-03 高位断板清单：</b>证通电子 6 板 → <b class="down">-5.81%</b>；拓维信息 5 板 → <b class="up">+0.59%</b>（106.5 亿巨量，收在 VWAP 下方）；高新发展 <b class="down">-9.61%</b>；华丰科技 <b class="down">-6.09%</b>；润和软件 <b class="down">-4.46%</b>；法本信息 <b class="down">-5.03%</b>。</p>
+      <p class="why"><b>外盘：</b>12-03 美股收盘 纳指 <b class="up">+0.34%</b>、费半 <b class="up">+3.90%</b>、AMD <b class="up">+7.14%</b>、美光 <b class="up">+5.78%</b>、英伟达 <b class="down">-0.76%</b>；富时 A50 夜盘 <b>12,886（-0.05%）</b>。读法：<b>支持低开修复，不支持高开追涨</b>；21:30 非农是盘后事件，不改变日内结构。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>筛选：114 只 → 109 只 → 8 只</h2><span class="sub">THS 华为昇腾成分 + 本地日线</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>标的 / 角色</th><th>12-03</th><th>5 日</th><th>距 MA5</th><th>成交</th><th>PE / PB</th><th>10 日涨停</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nm">神州数码</span><span class="cd">000034 · 昇腾整机核心</span></td><td class="up">28.33<br>+8.25%</td><td class="up">+46.0%</td><td class="up">+15.0%</td><td>65.2 亿<br><span class="sub">量比 4.26</span></td><td>45.5 / 2.45</td><td>3</td><td><span class="badge hot">主选</span></td></tr>
+          <tr><td><span class="nm">广电运通</span><span class="cd">002152 · 昇腾整机 / 算力</span></td><td class="up">9.94<br>+9.96%</td><td class="up">+28.8%</td><td class="up">+11.1%</td><td>12.1 亿<br><span class="sub">量比 3.19</span></td><td>32.6 / 2.01</td><td>2</td><td><span class="badge ok">低位备选</span></td></tr>
+          <tr><td><span class="nm">深圳华强</span><span class="cd">000062 · 海思分销</span></td><td class="up">26.09<br>+9.99% 2 板</td><td class="up">+56.0%</td><td class="up">+18.6%</td><td>33.2 亿<br><span class="sub">量比 2.40</span></td><td>39.6 / 4.05</td><td>4</td><td><span class="badge">深水区才看</span></td></tr>
+          <tr><td><span class="nm">东华软件</span><span class="cd">002065 · 昇腾一体机</span></td><td class="up">7.38<br>+9.99% 2 板</td><td class="up">+36.4%</td><td class="up">+13.9%</td><td>6.1 亿<br><span class="sub">换手 2.9%</span></td><td>66.8 / 1.91</td><td>3</td><td><span class="badge">一字观察</span></td></tr>
+          <tr><td><span class="nm">软通动力</span><span class="cd">301236 · 昇腾软件生态</span></td><td class="down">40.12<br>-1.28%</td><td class="up">+34.3%</td><td class="up">+2.9%</td><td>26.9 亿<br><span class="sub">量比 1.01</span></td><td>亏损 / 3.17</td><td>1</td><td><span class="badge">技术好·基本面弱</span></td></tr>
+          <tr><td><span class="nm">常山北明</span><span class="cd">000158 · 总龙头</span></td><td class="up">22.36<br>+9.99% 6 板</td><td class="up">+61.1%</td><td class="up">+19.9%</td><td>64.4 亿<br><span class="sub">量比 8.36</span></td><td>1,049 / 6.87</td><td>6</td><td><span class="badge bad">不买</span></td></tr>
+          <tr><td><span class="nm">拓维信息</span><span class="cd">002261 · 5 板断板</span></td><td class="up">30.88<br>+0.59%</td><td class="up">+47.3%</td><td class="up">+12.0%</td><td>106.5 亿<br><span class="sub">换手 29.7%</span></td><td>669 / 14.92</td><td>5</td><td><span class="badge bad">不买</span></td></tr>
+          <tr><td><span class="nm">高新发展</span><span class="cd">000628 · 华鲲振宇</span></td><td class="down">50.43<br>-9.61%</td><td class="up">+12.9%</td><td class="down">-3.6%</td><td>19.7 亿<br><span class="sub">换手 19.5%</span></td><td>118.5 / 7.72</td><td>0</td><td><span class="badge bad">未止跌</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">口径：THS 华为昇腾概念 114 只（886058.TI，当前成分）；109 只有完整日线。剔除规则：5 日涨幅 &gt;45%、距 MA5 &gt;15%、PE 为负或 &gt;200、12-03 成交 &lt;5 亿、ST/*ST。高新发展不在 THS 昇腾成分内，按「华鲲振宇 = 昇腾整机」产业链逻辑纳入对照。所有价格后复权，12-03 收盘。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>三只重点：基本面 × 资金 × 情绪</h2><span class="sub">2026Q3 财报 · 12-03 龙虎榜</span></div>
+
+    <div class="card amber">
+      <div class="card-h">
+        <div class="name">神州数码<span class="code">000034 · 主板</span></div>
+        <span class="badge hot">主选 · 昇腾整机核心</span>
+      </div>
+      <div class="kv">
+        <div><b>28.33</b><span>收盘 +8.25%</span></div>
+        <div><b class="up">+46.0%</b><span>5 日涨幅</span></div>
+        <div><b>65.2 亿</b><span>成交 · 量比 4.26</span></div>
+      </div>
+      <div class="kv">
+        <div><b>1,367 亿</b><span>2026Q3 营收 +33.6%</span></div>
+        <div><b>7.80 亿</b><span>归母 +16.4%</span></div>
+        <div><b>3.2% / 82.8%</b><span>毛利率 / 负债率</span></div>
+      </div>
+      <div class="kv">
+        <div><b>45.5 / 2.45</b><span>PE(TTM) / PB</span></div>
+        <div><b class="down">-1.33 亿</b><span>LHB 3 日净卖</span></div>
+        <div><b class="up">+0.22 亿</b><span>其中机构净买</span></div>
+      </div>
+      <p class="why"><b>基本面：</b>旗下<b>神州鲲泰</b>是昇腾/鲲鹏整机厂商，同时是华为最大分销商，昇腾收入是「真业务」不是纯概念。2026Q3 营收 1,367 亿（+33.6%）、归母 7.80 亿（+16.4%），增长来自 AI 服务器与分销放量；但分销模式毛利率仅 3.2%、负债率 82.8%、经营现金流/利润 -2.0，是典型的「规模大、利润薄、现金流紧」。</p>
+      <p class="why"><b>资金：</b>12-03 成交 65.2 亿、量比 4.26，收盘 28.33 仍在当日 VWAP 28.20 上方，说明巨量换手后有承接；3 日龙虎榜净卖 -1.33 亿，但拆开看是<b>机构 +0.22 亿、游资 -0.43 亿</b>——机构在接游资的获利盘，这是中军换手，不是单边出货。</p>
+      <p class="why"><b>情绪：</b>10 日内 3 个涨停、5 日 +46%、距 MA5 +15%、60 日新高；12-03 高开 +7.26%、触板 +10.01%、最低 +2.79%、收 +8.25%，<b>触板未封 + 巨量</b>＝分歧已现。今天低开回踩是二次分歧的低吸点，但位置仍高，只能轻仓、不能追。</p>
+      <p class="why"><b>操作：</b>低吸带 <b>27.0-27.6</b>（12-03 低点 26.90 上方）；右侧确认＝站回 <b>28.20</b> 且分时量能放大；止损 <b>26.17</b>（12-03 前收，收盘破位即走）；目标 <b>28.8 / 30.5</b>；首笔 2%，确认后加到 5% 上限。</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-h">
+        <div class="name">广电运通<span class="code">002152 · 主板</span></div>
+        <span class="badge ok">低位备选 · 昇腾整机</span>
+      </div>
+      <div class="kv">
+        <div><b>9.94</b><span>收盘 +9.96% 首板</span></div>
+        <div><b class="up">+28.8%</b><span>5 日涨幅</span></div>
+        <div><b>12.1 亿</b><span>成交 · 量比 3.19</span></div>
+      </div>
+      <div class="kv">
+        <div><b>75.1 亿</b><span>2026Q3 营收 -5.1%</span></div>
+        <div><b>4.98 亿</b><span>归母 -17.4%</span></div>
+        <div><b>28.1% / 43.3%</b><span>毛利率 / 负债率</span></div>
+      </div>
+      <div class="kv">
+        <div><b>32.6 / 2.01</b><span>PE(TTM) / PB</span></div>
+        <div><b class="down">-14.3×</b><span>经营现金流/利润</span></div>
+        <div><b>0.27 亿</b><span>12-03 封单（弱）</span></div>
+      </div>
+      <p class="why"><b>基本面：</b>控股子公司<b>广电五舟</b>是昇腾/鲲鹏整机厂商，12-03 涨停原因即「算力租赁 + 昇腾 + 机器人」。估值与负债率是全组最低（PE 32.6、PB 2.01、负债 43.3%），但营收 -5.1%、归母 -17.4%，传统金融设备业务仍在拖累；经营现金流/利润 -14.3 倍，是硬伤。便宜有便宜的原因，只能短做、不能当价值票拿。</p>
+      <p class="why"><b>资金：</b>12-03 成交 12.1 亿、量比 3.19，收盘 9.94 在当日 VWAP 9.74 上方；但封单仅 <b>0.27 亿</b>、盘中开板 2 次、封单衰减 95%，是典型的「弱封」——今天大概率低开。没有龙虎榜，资金关注度低于神州数码。</p>
+      <p class="why"><b>情绪：</b>10 日内 2 个涨停、5 日 +28.8%、20 日仅 +11.9%（位置全组最低）、距 MA5 +11.1%。12-03 低开 -1.11% 后直线拉板，是「弱转强」的第一天；今天若低开回踩不破 9.10，是二次分歧的低吸点。</p>
+      <p class="why"><b>操作：</b>低吸带 <b>9.10-9.30</b>（5 日 VWAP 9.10 / MA5 8.95）；止损 <b>8.88</b>（12-03 低点，收盘破位即走）；目标 <b>10.4 / 10.9</b>；首笔 2%。若低开直接破 8.88，不接。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div class="name">深圳华强<span class="code">000062 · 主板</span></div>
+        <span class="badge">深水区才看 · 不追</span>
+      </div>
+      <div class="kv">
+        <div><b>26.09</b><span>收盘 +9.99% 2 板</span></div>
+        <div><b class="up">+56.0%</b><span>5 日涨幅</span></div>
+        <div><b>33.2 亿</b><span>成交 · 量比 2.40</span></div>
+      </div>
+      <div class="kv">
+        <div><b>273.1 亿</b><span>2026Q3 营收 +54.7%</span></div>
+        <div><b>5.88 亿</b><span>归母 +62.8%</span></div>
+        <div><b>7.9% / 61.3%</b><span>毛利率 / 负债率</span></div>
+      </div>
+      <div class="kv">
+        <div><b>39.6 / 4.05</b><span>PE(TTM) / PB</span></div>
+        <div><b class="up">+0.41 亿</b><span>LHB 净买</span></div>
+        <div><b class="down">-0.18 亿</b><span>其中机构净卖</span></div>
+      </div>
+      <p class="why"><b>基本面：</b>华为海思核心分销商，2026Q3 营收 273.1 亿（+54.7%）、归母 5.88 亿（+62.8%）、ROE 8.5%，是全组<b>增长最好</b>的一只；但分销毛利率 7.9%，估值 PB 4.05 不便宜。</p>
+      <p class="why"><b>资金/情绪：</b>5 天 4 板、12-03 2 板但 <b>10:58 才封、开板 2 次</b>、封单衰减 49%，龙虎榜 +0.41 亿里机构净卖 -0.18 亿、游资 +0.33 亿——是游资票，不是机构票。距 MA5 +18.6%、5 日 +56%，位置全组最极端。今天若分歧，只做深水区 <b>23.7-24.2</b>（12-03 前收 23.72 / 低点 23.11 上方），止损 23.11，目标 27.5；不到不买。</p>
+    </div>
+
+    <details>
+      <summary><b>其他两只：东华软件 / 软通动力</b><span class="badge">观察</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>东华软件 002065：</b>2 板、09:31 封死、封单 1.75 亿、换手仅 2.9%，3 日龙虎榜 +1.30 亿（机构 +0.15 亿）。昇腾一体机 + 算力租赁是真的，但营收 +1.4%、归母 -35.1%、PE 66.8，基本面弱于神州。今天大概率高开/一字，<b>只有开板回踩 6.79-6.95 才看</b>，止损 6.71。</p></div>
+        <div class="item"><span class="n">2</span><p><b>软通动力 301236：</b>技术形态最像「先分歧」——12-03 -1.28%、距 MA5 仅 +2.9%、5 日 VWAP 38.95 与 MA5 38.99、12-03 低点 39.05 三重支撑重合。但 2026Q3 归母 <b>-1.15 亿</b>、PE 为负、PB 3.17，基本面不支持重仓；只适合 38.9-39.3 的短线试仓，止损 37.46，不列为正式推荐。</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>今日三剧本</h2><span class="sub">12-04 · 开盘 30 分钟定方向</span></div>
+    <div class="check">
+      <div class="row"><b>强（常山 7 板 / 板块高开高走）：</b>不追高。神州数码只有<b>站回 28.20 且放量</b>才做右侧 1%；广电运通不回踩 9.30 不买。强修复日追高，是二次分歧里最贵的买法。</div>
+      <div class="row"><b>中（概率最高：常山断板 / 板块低开震荡）：</b>只做低吸。神州数码 <b>27.0-27.6</b> 首笔 2%；广电运通 <b>9.10-9.30</b> 首笔 2%。两只只开一只，不双开；买完后不再加，等右侧确认。</div>
+      <div class="row"><b>弱（常山跌停 / 昇腾指数破 1380）：</b>取消全部买入。持仓不加、不补；等指数回到 <b>1338（MA5）</b> 再评估。退潮第一天的反抽，是全场最贵的。</div>
+    </div>
+    <p class="note">分水岭：昇腾指数 12-03 低点 <b>1380.21</b>；MA5 <b>1337.64</b>。常山北明 12-03 封单 6.68 亿、衰减 56%，是今天全链的情绪温度计——只看它，不买它。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>账户约束：先腾额度，再谈切入</h2></div>
+    <div class="card blue">
+      <p class="why" style="margin-top:0"><b>现状：</b>12-03 收盘仓位 <b>99.8%</b>（114,591 元 / 现金 235 元），7 只持仓；最大单票 <b>易天股份 25.7%</b>（1,600 股，成本 18.6471，12-03 收 18.42）。</p>
+      <p class="why"><b>所以：</b>想切昇腾，只有两条路——① 易天反弹 <b>≥19.00 全清</b>（调度·降集中度），腾出约 3 万额度；② 易天收盘破 <b>18.21</b> 被动清。两条都没触发，就<b>不买</b>，不为腾额度去卖主线内的小仓位浮盈票（凡拓教训）。</p>
+      <p class="why"><b>仓位：</b>B 档（情绪 49、跌停 15）单票上限 5%、首笔 2%（约 2,300 元）；神州 + 广电合计不超过 4%。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>风险与证伪</h2><span class="sub">先想清楚什么情况下不买</span></div>
+    <div class="card amber">
+      <div class="step"><div class="t">情绪</div><p><b>常山 6 板封单衰减 56%</b>（最大 15.22 亿 → 收盘 6.68 亿），游资净买 +2.47 亿；一旦核按钮，全链高位票补跌，低位票也扛不住。</p></div>
+      <div class="step"><div class="t">纯度</div><p><b>嘉环科技 12-03 盘后澄清</b>：「北京昇腾生态先锋中心」本身不直接带来收入及利润。昇腾概念 114 只里含大量泛 IT/软件服务，<b>纯度不一</b>，这是本报告只选「有整机/分销收入」标的的原因。</p></div>
+      <div class="step"><div class="t">位置</div><p>板块 5 日 +28.6%、12-03 成交 890 亿，<b>量增价滞</b>；高位股已开始退潮（九阳/克来/盛剑跌停）。二次分歧做错，回撤会比第一次深。</p></div>
+      <div class="step"><div class="t">事件</div><p><b>21:30 美国非农</b>是盘后事件，不影响日内，但会影响下周开盘；周五持仓不过重。</p></div>
+      <p class="why" style="margin-top:12px"><b>证伪（任一触发即取消）：</b>神州数码收盘破 26.17；广电运通收盘破 8.88；常山北明跌停；昇腾指数破 1380；10:00 前板块跌停 &gt;10 家。</p>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    数据来源：本地日线库 kline_cache（日线 / 后复权，2026-12-03 收盘）；同花顺概念指数 886058.TI（12-03 收盘 1,419.74，+2.18%，成交 890.5 亿，涨跌 77/36）；东财板块资金 sector_flow_daily 12-03（华为昇腾 +6.84%、净流入 43.7 亿，clist_paged 口径——与 THS 指数 +2.18% 的差异来自成分与加权不同，本文以 THS 看趋势、东财看资金）；龙虎榜 fuyao 12-03（3 日口径）；财务为 2026Q3 累计（合并、归母，来源同花顺 iFinD 接口）；美股/富时 A50 为新浪 hq 2026-12-04 06:30 / 05:14；新闻取自财联社 12-03 归档。涨停家数本地 pack 口径 91（财联社 88）。概念成分为同花顺当前口径，含泛 IT 标的，不等于纯昇腾业务。仅供研究参考，不构成投资建议。
+  </p>
+
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <button class="btn" id="copyBtn">复制切入清单</button>
+    <a class="btn ghost" href="https://pinkling.github.io/dailyReport/">返回站点</a>
+  </div>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const TEXT = [
+  "华为昇腾 · 2026-12-04 分歧切入清单（二次分歧，只低吸不追高）",
+  "主选 神州数码 000034：低吸 27.0-27.6，止损 26.17，目标 28.8/30.5；站回 28.20 右侧确认",
+  "备选 广电运通 002152：低吸 9.10-9.30，止损 8.88，目标 10.4/10.9；封板弱，低开再看",
+  "深水区 深圳华强 000062：23.7-24.2 才看，止损 23.11，不到不买",
+  "不买：常山北明（6板/PE1049）、荣联科技（7板/PE459）、拓维信息（5板断板/106亿）、高新发展（-9.61%未稳）",
+  "前提：常山不核按钮 + 昇腾指数不破 1380；破 1380 或常山跌停 → 全部取消",
+  "仓位：现仓 99.8%，只有易天（300812）≥19.00 全清才有额度；单票≤5%，首笔2%"
+].join("\n");
+const btn = document.getElementById("copyBtn");
+const toast = document.getElementById("toast");
+btn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(TEXT);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = TEXT; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  btn.textContent = "已复制 ✓";
+  toast.classList.add("show");
+  setTimeout(() => { toast.classList.remove("show"); btn.textContent = "复制切入清单"; }, 1600);
+});
+</script>
+</body>
+</html>
