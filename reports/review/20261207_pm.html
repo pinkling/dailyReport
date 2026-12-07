@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A股每日复盘报告 · 20261207</title>
+<style>
+
+/* ═══ 玻璃拟态基线 · 复盘日报（2026-10-09 V1，B2 改版） ═══
+   规范要点：暗色底+低饱和光斑 → 半透明白卡+backdrop blur+1px 白描边；正文对比度 ≥4.5:1；
+   @supports 回退实色；红涨绿跌/版式铁律不变。 */
+:root{--bg:#0a0e18;--card:rgba(255,255,255,.09);--card2:rgba(255,255,255,.06);--card-solid:#141b2c;--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.22);--tx:#e9eef6;--tx2:#97a3bb;--up:#ff5d5d;--dn:#3ddc97;--gold:#ffc857;--cy:#4dd6b8;--exp:#7fb3ff;--blur:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+*:focus-visible{outline:2px solid rgba(255,200,87,.7);outline-offset:2px;border-radius:4px}
+html{scrollbar-color:#3ddc97 #131a2b;scrollbar-width:thin}
+body{background:var(--bg);color:var(--tx);font:14px/1.65 "Microsoft YaHei",system-ui,sans-serif;padding:18px;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(640px 460px at 12% 8%,rgba(64,120,220,.16),transparent 70%),
+ radial-gradient(720px 520px at 88% 88%,rgba(35,190,150,.11),transparent 70%),
+ radial-gradient(520px 400px at 68% 18%,rgba(130,105,255,.09),transparent 70%)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#0b0f1a}::-webkit-scrollbar-thumb{background:rgba(61,220,151,.75);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#6bf0b5}
+.wrap{max-width:1500px;margin:0 auto}
+header h1{font-size:22px;color:#fff;letter-spacing:.5px;text-shadow:0 2px 18px rgba(64,120,220,.35)}
+header .meta{color:var(--tx2);font-size:12px;margin:6px 0 14px}
+.tldr{background:linear-gradient(135deg,rgba(255,200,87,.09),rgba(255,255,255,.04));border:1px solid rgba(255,200,87,.35);border-left:4px solid var(--gold);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14px;backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%)}
+.grid2{display:grid;grid-template-columns:70% 30%;gap:14px;align-items:start}
+.maincol{display:flex;flex-direction:column;gap:14px}
+.sidecol{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%);box-shadow:0 8px 32px rgba(0,0,0,.28);transition:border-color .2s}
+.card:hover{border-color:var(--line2)}
+.card.hl{border-color:rgba(255,200,87,.5);box-shadow:0 0 0 1px rgba(255,200,87,.22),0 8px 32px rgba(0,0,0,.28)}
+h2{font-size:15px;margin:16px 0 10px;padding:7px 10px;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:9px;color:#fff}
+h3{font-size:13.5px;color:var(--cy);margin:10px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;table-layout:fixed}
+th{background:rgba(255,255,255,.055);color:#d5e2f5;padding:7px 8px;text-align:left;border-bottom:1px solid var(--line2);position:sticky;top:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+tr:hover td{background:rgba(255,255,255,.035)}
+.scroll{max-height:520px;overflow-y:auto}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+b.gold{color:#ffc857}b.cy{color:#4dd6b8}b.exp{color:#7fb3ff}
+.card ul,.card ol{padding-left:20px}.card li{margin:4px 0}
+.big{font-size:16px;font-weight:700}
+.stock{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;transition:border-color .2s}
+.stock:hover{border-color:rgba(255,200,87,.35)}
+.stock .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.stock .hd b,.stock .hd .nm{color:#fff;font-size:14px}
+.stock .hd span{color:var(--tx2);font-size:11.5px}
+.stock .cd{color:var(--gold);font-family:Consolas,monospace;margin-right:4px}
+.stock .hd .clickable{cursor:pointer;transition:.2s}
+.stock .hd .clickable:hover .nm{color:var(--cy)}
+.stock .hd .clickable:active .nm{color:var(--dn)}
+.stock .hd .cp-hint{color:var(--tx2);font-size:10.5px;margin-left:6px}
+.clickable{cursor:pointer;transition:.2s}.clickable:hover{color:var(--cy)}
+.ignite{background:rgba(77,214,184,.07);border-left:3px solid var(--cy);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:12.5px;margin:6px 0}
+.kv .it{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-size:12px}
+.kv .it b{color:var(--gold)}
+.kv b{color:var(--gold);white-space:nowrap}
+.kv .v{min-width:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin-right:6px}
+.tag.tr{background:rgba(255,93,93,.16);color:#ff7373;border:1px solid rgba(255,93,93,.55)}
+.tag.tg{background:rgba(255,200,87,.16);color:#ffc857;border:1px solid rgba(255,200,87,.5)}
+.tag.tb{background:rgba(77,214,184,.16);color:#4dd6b8;border:1px solid rgba(77,214,184,.5)}
+.tag.tp{background:rgba(127,179,255,.16);color:#7fb3ff;border:1px solid rgba(127,179,255,.5)}
+.tag.must{font-weight:700;box-shadow:0 0 8px rgba(255,93,93,.5)}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin-right:6px}
+.b-hit{background:rgba(255,93,93,.16);color:#ff7373;border:1px solid rgba(255,93,93,.55)}/*红=利好/命中*/
+.b-miss{background:rgba(61,220,151,.16);color:#3ddc97;border:1px solid rgba(61,220,151,.55)}/*绿=利空/证伪*/
+.b-warn{background:rgba(255,200,87,.16);color:#ffc857;border:1px solid rgba(255,200,87,.5)}
+.dim{color:var(--tx2)}
+.mono{font-family:Consolas,monospace}
+.risk{background:rgba(255,93,93,.07);border:1px solid rgba(255,93,93,.35);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12.5px}
+.note{background:rgba(77,214,184,.06);border-left:3px solid var(--cy);border-radius:9px;padding:8px 12px;margin:8px 0;font-size:12.5px}
+.bsp{background:rgba(255,200,87,.06);border-left:3px solid var(--gold);border-radius:9px;padding:8px 12px;margin:8px 0;font-size:12.5px}
+footer{color:var(--tx2);font-size:11.5px;margin-top:16px;line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.card,.tldr,.stock,.fab,.toc-panel,th{background:var(--card-solid)}
+.kv .it,.note,.bsp,.ignite{background:#182136}
+}
+@media (max-width:768px){
+body{padding:10px}.grid2{grid-template-columns:1fr}.sidecol{position:static}
+table{font-size:11px}td,th{padding:4px 5px}
+.scroll{max-height:none;overflow:visible}
+th{position:static}
+.hide-m{display:none}
+}
+@media print{body{background:#fff;color:#111}body::before{display:none}
+.card,.tldr,.stock,.kv .it,.note,.bsp,.ignite,th{background:#fff;border-color:#ccc;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+h2{background:#f0f2f6;color:#111;border-color:#ccc}td,th{color:#111;border-color:#ddd}
+header h1{color:#111;text-shadow:none}
+}
+
+.footer-block { margin: 4px 0 10px; font-size: 12px; color: var(--dim, #889); line-height: 1.7; }
+.footer-block > b { display: block; margin-bottom: 2px; color: var(--fg, #ccd); }
+.footer-list { margin: 0; padding-left: 18px; }
+.footer-list li { margin: 1px 0; word-break: break-all; }
+.fab { position: fixed; right: 16px; z-index: 90; border: 1px solid var(--line, #2a3040); background: var(--card, #161b26); color: var(--fg, #ccd); border-radius: 20px; padding: 8px 14px; font-size: 13px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.fab-dir { bottom: 20px; }
+.fab-top { bottom: 64px; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 16px; }
+.fab:hover { border-color: var(--gold, #d4a017); color: var(--gold, #d4a017); }
+html, body { overflow-x: hidden; }
+.toc-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 98; }
+.toc-mask.show { display: block; }
+.toc-panel { position: fixed; top: 0; right: 0; transform: translateX(105%); width: 300px; max-width: 82vw; height: 100vh; background: var(--card, #161b26); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); border-left: 1px solid var(--line, #2a3040); z-index: 99; transition: transform .25s ease; display: flex; flex-direction: column; }
+.toc-panel.open { transform: none; }
+.toc-hd { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line, #2a3040); font-size: 15px; }
+.toc-close { background: none; border: none; color: var(--fg, #ccd); font-size: 16px; cursor: pointer; padding: 4px 8px; }
+.toc-body { overflow-y: auto; flex: 1; padding: 8px 0; }
+.toc-list { margin: 0; padding: 0 8px; list-style: none; }
+.toc-list li { border-bottom: 1px dashed var(--line, #222836); }
+.toc-list a { display: block; padding: 9px 10px; color: var(--fg, #ccd); text-decoration: none; font-size: 13px; line-height: 1.5; }
+.toc-list a:hover { color: var(--gold, #d4a017); background: rgba(255,255,255,.03); }
+details.appendix > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--tx2, #8a94ab); padding: 2px 0; }
+details.appendix > summary::-webkit-details-marker { display: none; }
+details.appendix > summary::before { content: '▸'; transition: transform .2s; display: inline-block; }
+details.appendix[open] > summary::before { transform: rotate(90deg); }
+details.appendix[open] > summary { color: var(--fg, #ccd); }
+details.appendix .ap-h { font-size: 13.5px; color: var(--cy, #4dd6b8); margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1px dashed var(--line, #232d44); }
+@media print { .wrap { max-width:100%; } .card { break-inside: avoid; } .footer-block { break-inside: avoid; } .fab, .toc-panel, .toc-mask { display: none !important; } details.appendix { display: block !important; } details.appendix > summary { color:#111; } }
+.pf-badge { margin-left:4px; }
+</style>
+</head>
+<body>
+<div id="app">
+<div class="wrap">
+<button type="button" class="fab fab-dir" id="fabDir" aria-label="打开目录">☰ 目录</button>
+<button type="button" class="fab fab-top" id="fabTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toc-mask" id="tocMask"></div>
+<aside class="toc-panel" id="tocPanel" role="dialog" aria-modal="true" aria-label="报告目录">
+  <div class="toc-hd"><b>📑 目录</b><button type="button" class="toc-close" id="tocClose" aria-label="关闭">✕</button></div>
+  <nav class="toc-body"><ol class="toc-list"></ol></nav>
+</aside>
+<header>
+<h1>A股每日复盘报告 · 2026-12-07（周一·缩量分化日·情绪修复 vs 指数续跌）</h1>
+<div class="meta">复盘对象日 1207（周一·缩量分化）· 收盘后全量 · T+1 结算日 = 12-08（周二）· 风险评级 <b class="dn">高</b>（情绪 25→44、涨停 53、成交缩至 1.57 万亿；创业板 -2.25% 收 2,301）· 一句话总评：<b class="gold">报告「低开修复 2,369」被证伪（高 2,358 未过），但 ⑦池 6 只全红、4 只涨停（组均 +7.72%）、情绪从 25 修到 44；用户反做报告——清五洲/华人、昆船卖半（收 20.20 涨停）、尚水/特一反加 1,400 股、新开合百/君正，账户 +2,278.85（+2.12%）跑赢创业板 4.37pct；代价是尚水单票集中度 41.9%、君正 24.7%</b></div>
+</header>
+
+<div class="card hl"><div class="tldr">
+<ol><li><b class="exp"><b>今天怎么走的</b>：创业板低开 <b class="dn">2,324.06（-1.28%）</b> → 10:00 前冲 <b>2,358.12</b>（距 2,369 还差 10.9 点）→ 13:02 跌逾 2% → 低 <b class="dn">2,275.26</b> → 收 <b class="dn">2,301.07（-2.25%）</b>；上证开 3,606.14 → 低 <b>3,578.00</b> → 收 <b class="dn">3,600.62（-0.50%）</b>（收盘位置 51%）；科创50 <b class="dn">1,328.37（-2.40%）</b>。成交 <b>1.57 万亿</b>（<b class="dn">-22.2%</b>，60 日分位 36.7），涨停 <b>53</b>／跌停 <b class="dn">46</b>／炸板率 30.3%，情绪 <b class="up">25→44</b>；<b class="up">涨 1,533／跌 3,556（中位 -1.47%）</b>、上涨行业 <b>100/320</b>；<b class="gold">白酒 +4.29% 第一、PCB -5.26／元件 -4.79／半导体 -3.82 垫底</b>。账本 <b class="big">hit 15/29（51.7%）· ★核心 0/3 · 引擎 3/5</b></b></li><li><b class="exp"><b>最大对错 = 方向全对、指数错、执行反做</b>：⑦池 6 只 <b class="up">全红</b>（华立 <b class="up">+10.03</b>／长虹美菱 <b class="up">+9.96</b>／金徽 <b class="up">+10.00</b>／格尔 <b class="up">+10.02</b> 四只涨停，华胜 +3.60／长城 +2.68），组均 <b class="up">+7.72%</b>——<b class="dn">但「2,369 站回」总闸门从未打开，0 执行</b>。持仓 5 条清仓指令按结果口径 <b class="dn">2/5 对</b>：华人 12.05→收 12.02、五洲 51.35→48.96 卖对；尚水 50.50→50.96、特一 7.91→8.07、<b class="dn">昆船 17.00→20.20（涨停）</b>卖早。用户实际：五洲/华人清、昆船卖半、<b class="dn">尚水+200／特一+1,200</b>、新开合百/君正——<b class="gold">反做赚了 +1,179 执行差</b>。</b></li><li><b class="exp"><b>明日焦点 = 缩量后的第二根 K 线，以及「指数弱、个股强」能否延续</b>：①创业板收 2,301、低 2,275，<b class="gold">2,275 是明日第一观察点</b>；反抽 2,320（破位回抽）/2,369（MA10）不过则仍是弱势；②情绪 44 与指数 -2.25% 背离——涨停 53（39→53）、晋级率 45.5%、昨日涨停今日 +1.90%，<b class="cy">「指数弱、个股强」是今天最重要的结构</b>；③白酒 +4.29%/餐饮 +3.79/家电 +3.7 是第一日，样本 n=1，只做回踩不追高；④量子/华为分化（量子指数 -3.01% 因国盾 -17.06，但小票 4 涨停）；⑤持仓：尚水 41.9% 集中度 + 昆船涨停后缠论 2 卖，明日先处理集中度。</b></li></ol>
+</div></div>
+
+<div class="grid2"><div class="maincol">
+
+<!-- 3.1D T+1 对账 -->
+<div class="card">
+<h2 id="sec-01">3.1D T+1 兑现预案对账表（逐单三件套核对）</h2>
+<table>
+<colgroup><col style="width:15%"><col style="width:30%"><col style="width:33%"><col style="width:22%"></colgroup>
+<tr><th>标的</th><th>预案三件套（昨日报告）</th><th>T+1 实际</th><th>兑现判定</th></tr>
+<tr>
+  <td>尚水智能 700</td><td>卖出全清·兑现 52.51（+5%）·触发 ≥50.50·风险 <b class="dn">高</b></td><td>开 49.11、高 <b>51.65</b>、低 48.60、收 <b>50.96（+1.90%）</b>；13.8% 换手</td>
+  <td><span class="badge b-warn">触发 50.50 成立（高 51.65），但收 50.96 &gt; 50.50——&lt;b class=&#34;dn&#34;&gt;清仓卖早 0.9%&lt;/b&gt;；用户反加 200@51.57</span> <span class="dim">加仓在日内 97.4% 分位，纸面 -122；集中度 32.6%→41.9%</span></td>
+</tr>
+<tr>
+  <td>特一药业 2,200</td><td>卖出全清·兑现 8.14（+4%）·触发 ≥7.91·风险 <b class="dn">高</b></td><td>开 7.75、高 <b>8.22</b>、低 7.74、收 <b>8.07（+3.07%）</b></td>
+  <td><span class="badge b-warn">触发 7.91 成立；&lt;b&gt;兑现价 8.14 盘中触及（8.22）&lt;/b&gt;，按兑现价卖可高于收盘——但触发价 7.91 低于收盘 &lt;b class=&#34;dn&#34;&gt;2.0%&lt;/b&gt;</span> <span class="dim">用户反加 1,200@8.01（低于收盘 0.06），纸面 +72</span></td>
+</tr>
+<tr>
+  <td>华人健康 800</td><td>卖出全清·兑现 12.41·触发 ≥12.05·风险 <b>中高</b></td><td>开 11.81、高 <b>12.38</b>、低 11.81、收 <b>12.02（+0.75%）</b></td>
+  <td><span class="badge b-warn">触发 12.05 成立；用户 13:14 卖 12.00（低于触发 0.05）→ 结果 miss 16 元</span> <span class="dim">清仓执行到位，但卖价在触发价下方</span></td>
+</tr>
+<tr>
+  <td>昆船智能 400</td><td>卖出全清·兑现 17.50·触发 ≥17.00·风险 <b>中高</b></td><td>开 <b class="up">18.46（+9.7%）</b>、高=收 <b class="up">20.20（+20.02% 涨停）</b>；LHB +0.87 亿</td>
+  <td><span class="badge b-warn">&lt;b class=&#34;dn&#34;&gt;开盘即远高于兑现价 17.50&lt;/b&gt;——卖半仓 18.90、留 200 收涨停：卖飞 260、留仓 +568</span> <span class="dim">缠论 12-07 标记 20.20 为 2 卖（参考位），明日冲高不过 21.5 可做 T</span></td>
+</tr>
+<tr>
+  <td>五洲新春 300</td><td>卖出全清·兑现 52.88·触发 ≥51.35·风险 <b>中高</b></td><td>开 49.99、高 <b>52.39</b>、低 48.49、收 <b class="dn">48.96（-3.70%）</b></td>
+  <td><span class="badge b-hit">触发 51.35 成立；用户 09:58 卖 &lt;b&gt;51.88&lt;/b&gt; → 收 48.96，&lt;b class=&#34;up&#34;&gt;执行差 +876&lt;/b&gt;（本期最佳）</span> <span class="dim">卖点 86.9% 分位；兑现价 52.88 未到</span></td>
+</tr>
+<tr>
+  <td>⑦池·华胜天成</td><td>回撤 26.70-27.20·兑现 28.88·破 25.02 放弃</td><td>开 27.51、低 <b>26.85（触带）</b>、高 <b>28.88（正好兑现价）</b>、收 28.49（+3.60%）</td>
+  <td><span class="badge b-warn">带与兑现价双双触及——&lt;b&gt;教科书路径，但 2,369 总闸门未开，0 执行&lt;/b&gt;</span> <span class="dim">若按带中 26.95 买、28.88 兑现，单票 +7.2%</span></td>
+</tr>
+<tr>
+  <td>⑦池·中国长城</td><td>回撤 13.75-14.02·右侧不破 14.02·破 13.01 放弃</td><td>开 14.40、低 14.17、高 15.59、收 <b class="up">14.55（+2.68%）</b></td>
+  <td><span class="badge b-warn">带未触；右侧口径（开 14.40 不破 14.02）成立，收 +2.68%——同样 0 执行</span> <span class="dim">信创红盘 ≥3 成立（神州 +10、大唐 +4.1、长城 +2.7）</span></td>
+</tr>
+<tr>
+  <td>⑦池·金徽酒</td><td>回撤 16.68-17.02·白酒≥3/6·破 15.63 放弃</td><td>开 17.22、低 <b>17.11</b>、高=收 <b class="up">18.92（+10.00%）</b></td>
+  <td><span class="badge b-warn">带未触（差 0.09）；白酒 7/7 红——方向对、买点差 0.09，0 执行</span> <span class="dim">若开盘 17.22 直接买，收 +9.9%</span></td>
+</tr>
+</table>
+<p class="note"><b>纸面利润回查</b>：①<b>昆船</b>昨日收 16.83、今日涨停 20.20——昨日「破线清仓」若是纸面判断，今日 +20.02% 证明「破线」与「趋势结束」不是一回事；②<b>尚水/特一</b>昨日收在最低附近，今日分别 +1.90/+3.07%——「收最低=次日必跌」在本期失效；③<b>华胜</b>昨日首板 114.93 亿，今日 +3.60% 且盘中给到 28.88 兑现价——「高位首板=兑现」对，但兑现后仍收 28.49，说明<i>兑现盘</i>与<i>趋势盘</i>同时存在。<b class="cy">T+1 口径统一按今日收盘结算，纸面与实现的差额已在 3.7 三本账中分列。</b></p>
+</div>
+
+<!-- 3.3 资金四时段 -->
+<div class="card">
+<h2 id="sec-02">3.3 资金流向实际路径（四时段）</h2>
+<table>
+<colgroup><col style="width:13%"><col style="width:52%"><col style="width:35%"></colgroup>
+<tr><th>时段</th><th>路径与证据</th><th>判读</th></tr>
+<tr><td>竞价</td><td>上证开 <b>3,606.14（-0.35%）</b>／创业板开 <b class="dn">2,324.06（-1.28%）</b>／科创50 开 1,347.67（-0.99%）；昨日涨停股竞价溢价 <b class="up">+2.20%</b>；央行 3045 亿隔夜逆回购（1.25%）</td><td><b>低开但不恐慌</b>：创业板低开 -1.28% 落在报告写的 2,307-2,343 区间内；昨日涨停 39 只溢价 +2.20%（59% 高开），说明<b class="cy">情绪已在修复、指数还在补跌</b>——开盘 5 分钟就能看到这个背离</td></tr>
+<tr><td>早盘</td><td>09:30 量子科技反复活跃（格尔 6 天 5 板）→ 09:42 大消费/白酒（西安饮食涨停、茅台 +1.31）→ 10:00 人形机器人回升（北特 11 天 5 板）→ 创业板冲 <b>2,358.12</b> 后回落；11:00 锂价再跌 1350 元/吨</td><td><b>两条腿：消费/防御 + 小票题材</b>。指数反抽到 2,358 就停（距 2,369 差 10.9 点），但涨停家数一路增加——<b class="gold">资金在做个股、不做指数</b>；白酒/家电是今天真正的主线</td></tr>
+<tr><td>午后</td><td>13:02 创业板跌逾 2% → 13:06 两市成交破 1 万亿、较上日同期缩量超 3400 亿 → 13:34 台交所收跌 <b class="dn">5.07%</b>（半导体链）→ PCB/元件/半导体材料加速下杀；量子小票继续封板</td><td><b>外部（台股半导体）压权重、内部（消费/小票）做修复</b>：台股 -5.07% 把 A 股半导体/PCB 再打一遍；<b class="cy">国盾量子 -17.06% 拖累量子指数 -3.01%，但华立/长虹美菱/神州/格尔仍涨停——板块指数在跌、涨停在涨</b></td></tr>
+<tr><td>尾盘</td><td>14:50 尾盘 2 只宽基 ETF 显著放量（创业板ETF易方达 15 分钟成交超 45 亿）→ 创业板收 <b class="dn">2,301.07（-2.25%，位置 31%）</b>；上证低 3,578 后收回 <b>3,600.62</b>；成交 <b>1.57 万亿</b>；涨停 53／跌停 46</td><td><b>GJD 托底第 2 日、只托指数</b>：创业板 ETF 尾盘放量但创业板仍收在低位；<b class="cy">上证收回 3,600 = 权重有人管，创业板 -2.25% = 成长没人接</b>。缩量 1.57 万亿是「卖压衰竭」还是「买盘消失」，明日见分晓</td></tr>
+</table>
+<p class="dim"><b>涨在哪</b>：白酒 <b class="up">+4.29%</b>、餐饮 +3.79、冰洗 +3.72、彩电 +3.38、其他酒类 +3.22、啤酒 +2.98、酒店 +2.97、医院 +2.54、乳品 +2.53、药店 +2.52、贵金属 <b class="up">+2.49%</b>、饮料 +2.49、化妆品 +2.43。<b>跌在哪</b>：民爆 <b class="dn">-6.12%</b>、光学元件 -5.93、航天装备 -5.83、电子化学品 -5.55、激光设备 -5.35、PCB -5.26、地面兵装 -4.85、元件 -4.79、半导体材料 -4.56、军工电子 -4.40。<b class="gold">一句话：钱从「AI 硬件/军工」切到「白酒/家电/消费/黄金」，量子与华为内部分化</b>。<b class="cy">数据说明</b>：THS 320 行业实测（上涨 100/320=31.2%）；em_flow 仅 400 板块部分入库（clist 分页失败、流出侧截断），只作方向证据：超级品牌 +26.2 亿／茅指数 +25.2／食品饮料 +20.1／白酒 +16.3。</p>
+</div>
+
+<!-- 3.3A/3.3B -->
+<div class="card">
+<h2 id="sec-03">3.3A 对手盘复盘（四类）· 3.3B 主力视角验证</h2>
+<table>
+<colgroup><col style="width:16%"><col style="width:44%"><col style="width:40%"></colgroup>
+<tr><th>对手盘</th><th>登场证据</th><th>护栏实测</th></tr>
+<tr><td>主力（高切低）</td><td>LHB 净买：电科网安 <b class="up">+2.45 亿</b>（3 板 +9.99）／北新建材 +1.34／创新医疗 +1.27／深圳华强 +1.07／晶科 +1.03／楚天龙 +1.01／证通 +1.01／<b>昆船 +0.87</b>（+20.02）／华宝 +0.82；净卖：创意信息 <b class="dn">-2.60 亿</b>／中京 -1.31／华胜 -1.23／荣联 -1.20</td><td><b class="cy">主力在「量子/网络安全/军工」净买、在「华为算力高位」净卖</b>：华胜 +3.60% 但 LHB -1.23 亿 = 兑现盘；电科 +2.45 亿 = 新方向。明日看电科/昆船能否带动「网安+军工」扩散</td></tr>
+<tr><td>量化</td><td>涨停 53／炸板 23（炸板率 <b class="up">30.3%</b>）／2 板晋级 <b>5/11=45.5%</b>／高度 4 板（华映/格尔）；33 只昨日涨停今日仅 16 只收红？</td><td><b class="up">炸板率从 40.9% 降到 30.3%、晋级率从 21.4% 升到 45.5%</b>——量化从「两头割」转为「做晋级」；明日 4 板（华映/格尔）是否一字决定情绪能否延续</td></tr>
+<tr><td>监管/公告</td><td>盘后：<b>匠心家居</b>股价异动公告（连续 2 日涨幅偏离）／松发股份 12-11 改名恒力重工／深圳瑞捷 5.6 亿收购升达康 70%／红板科技定增 47 亿</td><td><b class="cy">高位票开始出异动公告</b>（匠心家居今日 +19.06%）；明日 4 板/3 板票若收到关注函，晋级链会断——高位只做换手、不接一字</td></tr>
+<tr><td>外部（美国/台股）</td><td><b>黄仁勋国会质询 11 小时、近 300 页记录、260 次「不知道/不记得」</b>（快科技 14:31）；英伟达 GB300 需求（马斯克公开求购）；台交所收跌 <b class="dn">5.07%</b>；蓝色起源 <b>100 亿美元 A 轮</b>（英伟达/OpenAI 参投、估值 1400 亿美元）；问界 M8 L3 架构</td><td><b class="dn">外部 AI 链的监管风险（国会质询）仍在，但叙事从「算力短缺」转向「算力需求真实」</b>（GB300 求购）；A 股半导体跟台股、不跟英伟达单一叙事——半导体继续回避，商业航天/智驾可作题材观察</td></tr>
+</table>
+<p class="note"><b>主力三证据</b>：①<b>LHB 结构切换</b>——净买前五（电科 +2.45／北新 +1.34／创新医疗 +1.27／深圳华强 +1.07／晶科 +1.03）全是「量子/网安/低位」，净卖前五（创意 -2.60／中京 -1.31／华胜 -1.23／荣联 -1.20／万向 -1.16）全是「华为算力高位/PCB」；②<b>ETF 尾盘托底</b>——创业板ETF易方达 15 分钟 45 亿，连续第 2 日；③<b>消费/白酒放量</b>——白酒板块成交 234.9 亿、7/7 红，em_flow 白酒 +16.3 亿。<b class="gold">主力最优策略 = 早盘卖华为高位/PCB、全天买白酒/消费、尾盘买宽基 ETF</b>；报告 ⑦池的华胜/长城方向对，但执行被指数闸门挡住。</p>
+</div>
+
+<!-- 3.4 + 3.5 -->
+<div class="card">
+<h2 id="sec-04">3.4 催化生命周期验证 · 3.5 量价形态复盘（含持仓）</h2>
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup>
+<tr><th>催化</th><th>分级</th><th>今日走势与修正</th></tr>
+<tr><td>白酒/消费（白酒 +4.29%、餐饮 +3.79、冰洗 +3.72、彩电 +3.38；金徽酒/会稽山/西安饮食涨停）</td><td>中期</td><td><b class="up">今天真正的赢家</b>：白酒 7/7 红、样本均 <b class="up">+5.07%</b>，em_flow +16.3 亿；催化=消费复苏预期 + 全球 risk-off 下的高股息/低估值抱团。<b class="cy">报告把防御列第三、只作避险——排序错了，但 ⑦池给了金徽酒，方向没漏</b>。明日看第 2 日：白酒若继续放量，才是「主线」；缩量回落=一日游</td></tr>
+<tr><td>量子/抗量子（华立 +10.03／长虹美菱 +9.96／神州 +10.00／格尔 +10.02 四涨停；国盾量子 -17.06）</td><td>中期</td><td><b class="up">涨停潮延续第 2 日，但内部分化</b>：小票 4 涨停、权重国盾 -17.06 拖累量子指数 -3.01%；LHB 电科 +2.45 亿。<b class="dn">国盾 -17% 说明「量子」已从「板块普涨」进入「个股博弈」</b>——只做换手板/回踩，不碰高位权重</td></tr>
+<tr><td>华为算力（华胜 +3.60／长城 +2.68／四川长虹 +7.67／捷荣 +9.98；华胜 LHB -1.23 亿）</td><td>中期</td><td><b class="cy">价格强、资金撤</b>：华胜盘中给到 28.88 兑现价但 LHB 净卖 -1.23 亿、荣联 -1.20 亿——<b>高位算力在「换手兑现」</b>；长城/长虹是低位补涨。明日只做回踩，不追高</td></tr>
+<tr><td>黄仁勋国会质询（11 小时、260 次不记得）+ 英伟达 GB300 求购（马斯克）</td><td>中期</td><td><b>产品级/监管级双信号</b>：质询是「监管风险」，GB300 求购是「需求真实」；两者对 A 股是<b class="dn">半导体承压、国产算力相对独立</b>。今日半导体 -3.82%、PCB -5.26 已定价监管风险；国产算力（长城/长虹）收红</td></tr>
+<tr><td>蓝色起源 100 亿美元 A 轮（英伟达/OpenAI 参投、估值 1400 亿美元）</td><td>中期</td><td><b>商业航天新叙事</b>：一级市场估值锚（1400 亿美元）+ 英伟达/OpenAI 背书；A 股商业航天/卫星链今日未反应（航天装备 -5.83%），<b class="cy">明日看中国卫星/上海沪工等是否补涨</b>，只作题材观察</td></tr>
+<tr><td>问界 M8 L3 架构 + 特斯拉 FSD 讨论（快科技 16:12/16:46）</td><td>中期</td><td><b>智驾产品级催化</b>：问界详解 L3 架构（预留能力、未合法启用）、特斯拉 FSD 买断模式讨论；今日汽车零部件未成主线，<b class="cy">明日看浙江世宝/索菱/万集是否异动</b>，不追整车</td></tr>
+</table>
+<table>
+<colgroup><col style="width:14%"><col style="width:24%"><col style="width:22%"><col style="width:40%"></colgroup>
+<tr><th>标的</th><th>量价形态</th><th>分类</th><th>次日条款</th></tr>
+<tr><td>创业板指</td><td>成交 <b>1.57 万亿</b>（-22.2%、60 日分位 36.7）、<b class="dn">-2.25%</b>、收盘位置 <b>31.1%</b>、振幅 3.52%</td><td>缩量阴线（非放量派发）</td><td><b class="gold">缩量下跌 = 卖压衰竭或买盘消失，方向未定</b>；明日 2,275 不破且成交 ≥1.5 万亿 → 修复；破 2,275 → 2,240</td></tr>
+<tr><td>上证指数</td><td>开 3,606.14、低 <b>3,578.00</b>、高 3,622.40、收 <b class="dn">3,600.62（-0.50%）</b>、位置 51.0%</td><td>缩量十字星</td><td>3,578（今日低）是明日第一支撑；3,600 收回=权重有托底，破 3,578 看 3,560</td></tr>
+<tr><td>白酒（板块）</td><td>板块 <b class="up">+4.29%</b>、成交 234.9 亿、样本 7/7 红、5 日 +9.96%、20 日 +2.18%</td><td>放量长阳（低位启动）</td><td><b class="up">休眠 23 日后复出、2 日强度</b>；明日回踩不破今日低（板块指数）可低吸，追高只做龙头</td></tr>
+<tr><td>PCB/元件（板块）</td><td>PCB <b class="dn">-5.26%</b>、元件 -4.79%、光学元件 -5.93%，成交 671.7/771.5 亿</td><td>放量长阴（二次定价）</td><td><b class="dn">费半 -6.05% 的二次定价第 2 日</b>；不抄底、不接反抽，等费半止跌 + 板块红盘 ≥60% 再谈</td></tr>
+<tr><td>尚水智能（持仓 900）</td><td>开 49.11、低 48.60、高 <b>51.65</b>、收 <b class="up">50.96（+1.90%）</b>、换手 13.78%、位置 77.4%</td><td>放量反抽（仍破均线）</td><td><b class="dn">收盘仍在 MA5 53.15/MA10 52.11/MA20 54.21 下方</b>；明日锚 49.00（成本×0.92 托底），破锚收盘清；反弹 52.1-53.2 是减仓窗口</td></tr>
+<tr><td>昆船智能（持仓 200）</td><td>开 <b class="up">18.46（+9.7%）</b>、低=开、高=收 <b class="up">20.20（+20.02% 涨停）</b>、换手 9.25%、LHB +0.87 亿</td><td>放量涨停（加速）</td><td><b class="cy">涨停后不做追高</b>：明日竞价高开 >5% 只做兑现；冲 21.5 不过做 T 全仓回转；锚 17.91（振幅校验）、破锚收盘清</td></tr>
+<tr><td>君正股份（持仓 300）</td><td>开 94.50、高 95.99、低 <b>89.27</b>、收 <b class="dn">90.20（-5.71%）</b>、换手 7.39%、位置 13.8%</td><td>放量长阴（破位）</td><td><b class="dn">买在半导体回避方向</b>：明日锚 89.27，破锚收盘清；反弹 93.8（MA10）不过减仓</td></tr>
+</table>
+</div>
+
+<!-- 3.6 缠论 -->
+<div class="card">
+<h2 id="sec-05">3.6 缠论结构收盘快照（ref 参考位·置信上限 10%·不构成买卖建议）</h2>
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup>
+<tr><th>标的</th><th>结构</th><th>ref 参考位</th></tr>
+<tr><td>上证指数</td><td>11/26 低 3,476.88 形成 1 买 → 12/03 高 3,674.49 后回落，今日 -0.50% 仍守 MA10 3,598.70/MA20 3,602.34</td><td>结构参考：<b class="gold">3,578</b>（今日低）第一支撑，3,476.88（1 买）是中期底；上方 3,640.86（MA5）</td></tr>
+<tr><td>创业板指</td><td>11/26 低 2,189.82（1 买）→ 12/03 高 2,503.83 后下跌 8.1%，今日 -2.25% 破 2,320、收 2,301（MA5 2,414.61/MA10 2,371.16/MA20 2,371.16 全在上方）</td><td>结构参考：<b class="gold">2,275</b>（今日低）与 2,189.82（1 买）；上方 2,371（MA10/MA20 重合）是反抽压力</td></tr>
+<tr><td>科创50</td><td>11/26 低 1,169.99（2 买）→ 12/03 1,383.20 后回落，今日 -2.40% 收 1,328.37，仍守 MA10 1,321.66</td><td>结构参考：<b class="gold">1,322</b>（今日低/MA10）是最后防线；破则看 1,290（MA20）</td></tr>
+</table>
+<p class="dim"><b class="cy">缠论只做参考、不做直接建议</b>（1107 用户裁定，conf 封顶 10）。本节价位不得写进持仓建议、明日买区、⑦池买点。昆船 12-07 20.20 标记 2 卖，仅作结构提示。</p>
+</div>
+
+<!-- 3.7 交易归因 -->
+<div class="card">
+<h2 id="sec-06">3.7 持仓与交易执行归因（逐笔+三本账+三选一对账）</h2>
+<p class="note"><b>昨日三选一 vs 今日实际</b>：报告给「5 只全部卖出（全清），触发价 尚水 50.50／特一 7.91／华人 12.05／昆船 17.00／五洲 51.35，禁加仓」；用户执行「<b>卖 五洲 300（清）／华人 800（清）／昆船 200（留 200）</b>＋<b>买 尚水 200／特一 1,200</b>＋<b>新开 合百 100／君正 300</b>」——10 笔，仓位 79.1% → <b class="dn">96.9%</b>，现金 22,394 → 3,396.85。<b class="up">五洲/华人卖对</b>（五洲 +876、华人 -16）；<b class="dn">尚水/特一反加、昆船只卖半仓</b>——三笔「违反报告」合计贡献 +1,229 毛额。</p>
+<table>
+<colgroup><col style="width:14%"><col style="width:20%"><col style="width:22%"><col style="width:14%"><col style="width:30%"></colgroup>
+<tr><th>标的</th><th>操作</th><th>成交 vs 当日区间</th><th>标签</th><th>两维归因</th></tr>
+<tr><td>昆船智能 200</td><td>09:30:47 卖 200@18.90（留 200）</td><td>卖点在 18.46-20.20 区间的 <b class="dn">25.3%</b> 位置——开盘就卖，卖在最低区</td>
+  <td><span class="tag tb">报告内·卖半仓（卖飞）</span></td><td><b class="dn">vs 收盘 -260</b>（200 股×1.30）；但 vs 报告触发价 17.00 <b class="up">+380</b>——卖价高于报告，仍被涨停打脸；留仓 200 浮盈 +568</td></tr>
+<tr><td>五洲新春 300</td><td>09:58:32 卖 300@51.88（全清）</td><td>卖点在 48.49-52.39 区间的 <b class="up">86.9%</b> 位置，高于收盘 2.92 元/股</td>
+  <td><span class="tag tb">报告内·破线清（正确）</span></td><td><b class="up">+876 元</b>（vs 收盘）；vs 报告触发 51.35 <b class="up">+159</b>——本期最佳执行</td></tr>
+<tr><td>合百集团 100</td><td>10:14:36 买 100@6.55</td><td>买点在 6.28-6.80 区间的 51.9% 位置；收 6.35</td>
+  <td><span class="tag tb">报告外·新开</span></td><td><b class="dn">-20 元</b>（vs 收盘）；仓位 0.6%，影响可忽略；但报告未覆盖该票，属「报告外」</td></tr>
+<tr><td>尚水智能 200</td><td>11:12:36 买 200@51.57（加仓）</td><td>买点在 48.60-51.65 区间的 <b class="dn">97.4%</b> 位置——买在日内最高附近</td>
+  <td><span class="tag tb">违反「破线全清/禁加仓」</span></td><td><b class="dn">-122 元</b>（vs 收盘）；成本 53.2597、持仓 900 股；<b class="dn">集中度 32.6%→41.9%</b>——本期最大执行风险</td></tr>
+<tr><td>特一药业 1,200</td><td>13:03:38/39 买 500+700@8.01（加仓）</td><td>买点在 7.74-8.22 区间的 56.3% 位置；收 8.07</td>
+  <td><span class="tag tb">违反「破线全清/禁加仓」</span></td><td><b class="up">+72 元</b>（vs 收盘）；成本 8.2688、持仓 3,400 股；加仓价低于收盘，但仍在报告「卖出」方向的反面</td></tr>
+<tr><td>华人健康 800</td><td>13:14:38 卖 300+500@12.00（全清）</td><td>卖点在 11.81-12.38 区间的 33.3% 位置；低于报告触发 12.05</td>
+  <td><span class="tag tb">报告内·破线清（略早）</span></td><td><b class="dn">-16 元</b>（vs 收盘 12.02）；vs 报告触发 12.05 <b class="dn">-40</b>——卖在触发价下方 0.05</td></tr>
+<tr><td>君正股份 300</td><td>14:09:36 买 200+100@91.04（新开）</td><td>买点在 89.27-95.99 区间的 26.4% 位置；收 90.20</td>
+  <td><span class="tag tb">报告外·新开（半导体回避方向）</span></td><td><b class="dn">-252 元</b>（vs 收盘）；仓位 24.7%——<b class="dn">买在报告「半导体回避」方向、且单票 24.7%，是比尚水更硬的风险</b></td></tr>
+</table>
+<table>
+<colgroup><col style="width:20%"><col style="width:26%"><col style="width:54%"></colgroup>
+<tr><th>三本账</th><th>金额（T+1 实现口径）</th><th>明细</th></tr>
+<tr><td class="dn">报告错</td><td class="num dn"><b class="dn">-629 元</b></td><td>5 条清仓触发价 vs 收盘：尚水 -322（700×0.46）／特一 -352（2,200×0.16）／华人 +24（800×0.03）／昆船 -696（400×1.74）／五洲 +717（300×2.39）——<b>3 条卖早、2 条卖对</b></td></tr>
+<tr><td class="up">执行差</td><td class="num up"><b class="up">+1,179 元</b></td><td>实际成交 vs 报告计划：昆船卖半留半 +436（卖价高 0.44 + 留仓多赚）／五洲卖高 +159／尚水不卖反买 -50／特一不卖反买 +630／华人卖低 -40——<b>「违背报告」合计为正</b></td></tr>
+<tr><td class="dn">报告外</td><td class="num dn"><b class="dn">-272 元</b></td><td>合百 -20／君正 -252——两笔新开都在收盘下方；不含费用</td></tr>
+<tr><td class="dn">费用</td><td class="num dn">-48.15 元</td><td>10 笔佣金/印花税（卖 36.18＋买 11.97）；按万 2.5 + 印花千 1 计</td></tr>
+<tr><td class="up">合计（交易差）</td><td class="num up"><b class="up">+229.8 元</b></td><td>当日 +2,278.85 vs 躺平 +2,049（持仓不动：尚水 +665／特一 +528／华人 +72／昆船 +1,348／五洲 -564／爱康 0）</td></tr>
+</table>
+<p class="dim"><b>踏空归责</b>：①⑦池 6 只全红、0 执行——<b class="dn">「2,369 总闸门」是报告端设计缺陷，不算用户踏空</b>；②若按带位执行，华胜 1.5% 仓位约 +7%、大唐 0.5% 约 +5%，合计贡献约 +1,100 元；③<b class="cy">今日没有「等回踩纪律正确」的踏空</b>——因为指数闸门未开，所有买点都被系统性挡掉；这比单票踏空更值得修。</p>
+</div>
+
+<!-- 3.7A ⑦ 系 -->
+<div class="card">
+<h2 id="sec-07">3.7A ⑦D/⑦E/⑦B/⑦C 结算</h2>
+<table>
+<colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup>
+<tr><th>单元</th><th>今日 T+1 表现</th><th>判定</th></tr>
+<tr><td>⑦池（6 只）</td><td>华胜 <b class="up">+3.60</b>／长城 <b class="up">+2.68</b>／华立 <b class="up">+10.03</b>／长虹美菱 <b class="up">+9.96</b>／金徽 <b class="up">+10.00</b>／格尔 <b class="up">+10.02</b>，组均 <b class="up">+7.72%</b></td>
+  <td><span class="badge b-warn">&lt;b class=&#34;gold&#34;&gt;6/6 全红、4 涨停——本轮最佳选股&lt;/b&gt;；华胜触带、金徽差 0.09，其余一字/未触；&lt;b class=&#34;dn&#34;&gt;2,369 未站回 → 0 执行&lt;/b&gt;（方向对、执行 0）</span></td>
+</tr>
+<tr><td>⑦D 撑伞猫（3 只·避险）</td><td>建行 <b class="dn">-1.92</b>／农行 <b class="dn">-1.42</b>／长电 0.00，组均 <b class="dn">-1.11%</b> vs 创业板 -2.25%</td>
+  <td><span class="badge b-hit">相对 hit（跑赢 1.14pct）；绝对负收益——避险只防相对，不防绝对；0 执行（额度 0）</span></td>
+</tr>
+<tr><td>⑦A 彩票池（6 只）</td><td>三未 <b class="dn">-5.06</b>／大唐 <b class="up">+4.12</b>／神州 <b class="up">+10.00</b>／长虹 <b class="up">+7.67</b>／创意 <b class="dn">-9.42</b>／捷荣 <b class="up">+9.98</b>，组均 <b class="up">+2.88%</b></td>
+  <td><span class="badge b-warn">4 hit／2 miss；大唐触带 +5%、捷荣一字不可买——&lt;b&gt;彩票池方向对、可执行性一般&lt;/b&gt;，0 执行</span></td>
+</tr>
+<tr><td>⑦E 专家引擎（5 席）</td><td>撑伞猫 <b class="up">hit</b>（避险 -0.96 vs -2.25）／白河愁 <b class="dn">miss</b>（机械 -4.00，框架应 hit）／惑惑 <b>hit</b>（引擎按观望，语义应为 miss）／月月 <b>hit</b>（防守）／柴柴 <b class="dn">miss</b>（打满）</td>
+  <td><span class="badge b-warn">&lt;b&gt;框架判定 3 hit / 2 miss&lt;/b&gt;：撑伞猫/白河愁/月月对；惑惑（冰点重拳）错、柴柴（打满）错。四类归因：撑伞猫 双对（避险口径）／白河愁 框架对+标的错=选票口径问题／月月 双对／惑惑 框架错／柴柴 框架错</span></td>
+</tr>
+<tr><td>⑦B 用户清单</td><td>本期未附</td>
+  <td>—（不占执行位）</td>
+</tr>
+<tr><td>⑦C 奇想板</td><td>与 ⑦A 同源，无独立升级议题</td>
+  <td>—（不重复计分）</td>
+</tr>
+</table>
+</div>
+
+<!-- 3.8 持仓建议双表 -->
+<div class="card">
+<h2 id="sec-08">② 3.8 持仓持有建议（逐只 · 三选一+点位+T+1 预案双表）</h2>
+<div class="stock">
+  <div class="hd"><span class="clickable" data-copy=" "><span class="cd"></span><span class="nm"></span></span><span>尚水智能 900 股（成本 53.26）</span></div>
+  <table>
+  <colgroup><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:18%"></colgroup>
+  <tr><th>操作</th><th>支撑</th><th>压力</th><th>止损</th><th>目标</th><th>隔夜风险</th></tr>
+  <tr><td class="dn"><b>持有·破 49.00 收盘清</b></td><td>48.60（今日低）/49.00（锚·成本×0.92 托底）</td><td>52.11（MA10）/53.15（MA5）</td><td class="dn">收盘破 49.00 全清</td><td>52.1→53.2（成本区）</td><td class="dn">高</td></tr>
+  </table>
+</div>
+<div class="stock">
+  <div class="hd"><span class="clickable" data-copy=" "><span class="cd"></span><span class="nm"></span></span><span>特一药业 3,400 股（成本 8.27）</span></div>
+  <table>
+  <colgroup><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:18%"></colgroup>
+  <tr><th>操作</th><th>支撑</th><th>压力</th><th>止损</th><th>目标</th><th>隔夜风险</th></tr>
+  <tr><td class=""><b>持有·破 7.74 收盘清</b></td><td>7.74（今日低/锚）</td><td>8.28（MA5）/8.35（MA10）</td><td class="dn">收盘破 7.74 全清</td><td>8.35→8.60</td><td class="dn">中高</td></tr>
+  </table>
+</div>
+<div class="stock">
+  <div class="hd"><span class="clickable" data-copy=" "><span class="cd"></span><span class="nm"></span></span><span>昆船智能 200 股（成本 17.36）</span></div>
+  <table>
+  <colgroup><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:18%"></colgroup>
+  <tr><th>操作</th><th>支撑</th><th>压力</th><th>止损</th><th>目标</th><th>隔夜风险</th></tr>
+  <tr><td class=""><b>持有·冲 21.5 不过做 T 全仓回转</b></td><td>18.46（今日开/低）/17.91（锚）</td><td>21.50（涨停次日压力）</td><td class="dn">收盘破 17.91 全清</td><td>21.5→22.5</td><td class="dn">中高</td></tr>
+  </table>
+</div>
+<div class="stock">
+  <div class="hd"><span class="clickable" data-copy=" "><span class="cd"></span><span class="nm"></span></span><span>合百集团 100 股（成本 6.55）</span></div>
+  <table>
+  <colgroup><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:18%"></colgroup>
+  <tr><th>操作</th><th>支撑</th><th>压力</th><th>止损</th><th>目标</th><th>隔夜风险</th></tr>
+  <tr><td class=""><b>持有·破 6.03 收盘清</b></td><td>6.28（今日低）/6.03（锚）</td><td>6.55（成本）/6.80（今日高）</td><td class="dn">收盘破 6.03 清</td><td>6.55→6.80</td><td class="">中</td></tr>
+  </table>
+</div>
+<div class="stock">
+  <div class="hd"><span class="clickable" data-copy=" "><span class="cd"></span><span class="nm"></span></span><span>君正股份 300 股（成本 91.04）</span></div>
+  <table>
+  <colgroup><col style="width:17%"><col style="width:17%"><col style="width:15%"><col style="width:15%"><col style="width:18%"><col style="width:18%"></colgroup>
+  <tr><th>操作</th><th>支撑</th><th>压力</th><th>止损</th><th>目标</th><th>隔夜风险</th></tr>
+  <tr><td class="dn"><b>持有观察·破 89.27 收盘清</b></td><td>89.27（今日低/锚）</td><td>93.84（MA10）/97.78（MA5）</td><td class="dn">收盘破 89.27 全清</td><td>—（先修复）</td><td class="dn">高</td></tr>
+  </table>
+</div>
+<table>
+<colgroup><col style="width:14%"><col style="width:30%"><col style="width:28%"><col style="width:28%"></colgroup>
+<tr><th>标的</th><th>T+1 兑现预案（三件套）</th><th>持有条件</th><th>隔夜风险</th></tr>
+<tr><td>尚水智能</td><td>不破 49.00 持有 900；反弹 52.11（MA10）不过 → 全清；开盘破 49.00 → 直接清；<b>禁止再加</b></td><td>锂电设备红盘 ≥3 家 + 不破 48.60</td>
+  <td class="dn">高</td></tr>
+<tr><td>特一药业</td><td>不破 7.74 持有 3,400；冲 8.35 不过可 T 全仓回转；收盘破 7.74 → 清</td><td>医药商业红盘 ≥3 家</td>
+  <td class="dn">中高</td></tr>
+<tr><td>昆船智能</td><td>不破 17.91 持有 200；竞价高开 >5% 只做兑现；冲 21.5 不过 → T 全仓回转；破 17.91 收盘清</td><td>机器人/中船系红盘 ≥3 家</td>
+  <td class="dn">中高</td></tr>
+<tr><td>合百集团</td><td>不破 6.03 持有 100；冲 6.80 不过 → 清；仓位 0.6%，不占执行位</td><td>商业百货红盘</td>
+  <td class="">中</td></tr>
+<tr><td>君正股份</td><td>不破 89.27 持有 300；冲 93.84 不过 → 全清；<b>报告外半导体仓位 24.7%，优先降</b></td><td>半导体止跌 + 不破 89.27</td>
+  <td class="dn">高</td></tr>
+</table>
+<p class="note"><b>仓位</b>：96.9%（市值 106,137／现金 3,396.85／总资产 109,533.85），较昨日 79.1% <b>升 17.8pct</b>；<b class="dn">尚水 41.9% + 特一 25.0% + 君正 24.7% = 91.6%</b>，三票集中度是当前最大风险。<b class="cy">结构</b>：消费/医药（特一/合百）+ 机器人（昆船）+ 半导体（君正）+ 锂电（尚水）——与报告「量子/华为/防御」三方向只对上「防御（特一/合百）」一半。<b>研报面</b>：尚水/特一/昆船/合百/君正 30 日内无机构覆盖（零覆盖声明，不作为减清仓独立依据）。<b>锚位口径</b>：5 只全部过 anchor_calc——尚水振幅 5.99% → 锚 49.00（成本×0.92 托底）/特一 5.95% → 7.74/昆船 8.61% → 17.91/合百 8.19% → 6.03/君正 7.45% → 89.27。</p>
+</div>
+
+<!-- 3.9 LHB -->
+<div class="card">
+<h2 id="sec-09">3.9 龙虎榜/连板梯队明日初判（置信度低一档）</h2>
+<table>
+<colgroup><col style="width:26%"><col style="width:24%"><col style="width:50%"></colgroup>
+<tr><th>席位信号</th><th>性质</th><th>判读</th></tr>
+<tr><td>净买（12-07）：电科网安 <b class="up">+2.45 亿</b>（3 板 +9.99）／北新建材 +1.34（+10.03）／创新医疗 +1.27（+10.01）／深圳华强 +1.07（+10.01）／晶科科技 +1.03（+10.04）／楚天龙 +1.01（+6.06）／证通电子 +1.01（+7.61）／<b>昆船智能 +0.87（+20.02）</b>／华宝股份 +0.82（+20.01）</td><td class="up">量子/网安/军工净买</td><td><b class="up">净买集中在新方向</b>：电科（量子+网安）、昆船（军工/机器人）、华宝（消费）——与涨停结构一致；<b class="cy">电科 +2.45 亿是全场第一，明日看能否带动网安扩散</b></td></tr>
+<tr><td>净卖（12-07）：创意信息 <b class="dn">-2.60 亿</b>（-9.42）／中京电子 -1.31（-9.99）／华胜天成 <b class="dn">-1.23</b>（+3.60）／荣联科技 -1.20（-2.32）／万向德农 -1.16（+5.33）／东方海洋 -1.01（+8.15）／国盾量子 -0.99（-17.06）</td><td class="dn">华为算力/PCB 兑现</td><td><b class="dn">华胜 +3.60% 却被净卖 1.23 亿、荣联 -2.32% 净卖 1.20 亿</b>——华为算力高位在「价格强、资金撤」；创意 -2.60 亿是 PCB/AI 应用最大卖单。<b class="cy">明日华为只做回踩，不接兑现盘</b></td></tr>
+<tr><td>游资 vs 机构：电科网安 机构净卖 -0.17 亿、游资净买 +2.45 亿；昆船 机构净买 +0.87 亿；华胜 游资净卖 -2.95 亿</td><td class="warn">游资主导、机构撤退</td><td><b>今天是游资定价日</b>：净买前五全是游资/短线席位，机构只在少数低位票（北新/昆船）出现；<b class="cy">游资定价的行情持续 2-3 日，明日不追高、只做首板换手</b></td></tr>
+</table>
+<p class="dim"><b>梯队</b>：4 板 2 只（华映科技·华为面板 封 0.77 亿／格尔软件·抗量子 3.18 亿）／3 板 3 只（博菲电气·核电 2.85 亿／神州信息·量子 1.67 亿／电科网安·量子+网安 0.58 亿）／2 板 5 只（华立股份、四通股份、长虹美菱、捷荣技术、金徽酒）／首板 <b>43</b> 只。<b class="up">2 板晋级 5/11 = 45.5%</b>（昨日 21.4%）；<b class="cy">高度从 6 板（ST）降到 4 板，但晋级率翻倍——梯队从「高位独苗」变成「多点开花」</b>，这是情绪修复的直接证据。</p>
+</div>
+
+<!-- 3.10 前瞻 -->
+<div class="card">
+<h2 id="sec-10">3.10 明日可买板块前瞻（三源交叉，低置信度）</h2>
+<table>
+<colgroup><col style="width:15%"><col style="width:25%"><col style="width:32%"><col style="width:28%"></colgroup>
+<tr><th>板块</th><th>代表（龙头/弹性/低吸）</th><th>启动条件三层</th><th>T+1 预案雏形</th></tr>
+<tr><td><b class="gold">白酒/消费（白酒 +4.29%、7/7 红、5 日 +9.96%；金徽酒 +10.00）</b></td><td>金徽酒 18.92／会稽山 21.30／西安饮食 9.80（板块龙头+弹性+低位）</td><td>①白酒板块不破今日低 ②金徽不破 17.11（今日低）③样本红盘 ≥5/7</td><td>只做回踩，单票 ≤1.5%；金徽 17.2-17.6 回踩带、破 17.11 放弃；第 2 日缩量=一日游，不追高</td></tr>
+<tr><td><b class="gold">量子/抗量子（4 涨停：华立/长虹美菱/神州/格尔；国盾 -17.06 拖累指数）</b></td><td>格尔软件 21.31（4 板）／神州信息 12.98（3 板）／电科网安 18.60（3 板）</td><td>①格尔/神州不一字 ②电科不破 18.03（今日低）③量子小票红盘 ≥5/9</td><td>只做换手板/回踩，单票 ≤1%；国盾 -17% 说明板块进入个股博弈，不碰高位权重；破今日低离场</td></tr>
+<tr><td><b class="gold">华为算力（华胜 +3.60/长城 +2.68/长虹 +7.67/捷荣 +9.98；华胜 LHB -1.23 亿）</b></td><td>中国长城 14.55／四川长虹 9.26／华胜天成 28.49</td><td>①长城不破 14.17（今日低）②长虹不破 8.66 ③华为概念红盘 ≥4/6</td><td>只做回踩，不追高；华胜 LHB 净卖 -1.23 亿，28.88 兑现价不过则减；单票 ≤1.5%</td></tr>
+</table>
+<p class="dim"><b class="cy">低置信度声明</b>：白酒/消费是第 1 日（n=1），历史上「白酒单日 +4% 后第 2 日」的延续率没有足够样本；量子/华为已进入第 2-3 日，分化加剧。<b class="gold">明日只做二值化：创业板 2,275（不破=修复）与 2,320/2,371（反抽不过=减仓）</b>；中间不预测。禁买清单：PCB/元件/半导体/机器人/化工（连续第 2 日下跌，未见止跌信号）。</p>
+</div>
+
+<!-- 3.10A 情景矩阵 -->
+<div class="card">
+<h2 id="sec-11">3.10A 指数情景矩阵预生成（1208 周二）</h2>
+<table>
+<colgroup><col style="width:17%"><col style="width:37%"><col style="width:10%"><col style="width:36%"></colgroup>
+<tr><th>情景</th><th>触发（机械口径）</th><th>档位</th><th>动作</th></tr>
+<tr><td>A 缩量止跌·2,275 不破</td><td>创业板低开 -0.5%~+0.5%（2,290-2,313）+ 不破 2,275 + 成交 ≥1.5 万亿 + 涨停 ≥50</td><td class="num">中高</td><td>持仓按锚位持有；⑦池只做回踩（金徽 17.2-17.6/长城 14.2-14.4），单票 ≤1.5%；白酒/消费第 2 日确认才加</td></tr>
+<tr><td>B 反抽 2,320-2,371 不过</td><td>反抽 2,320-2,371 后 10:30 跌回 2,300 下方 + 成交 <1.5 万亿</td><td class="num">中</td><td>持仓逢反弹减（尚水 52.1/特一 8.35）；不新开；等第三根 K 线</td></tr>
+<tr><td>C 再破 2,275</td><td>跌破 2,275 + 跌停 >60 + 成交 ≥1.6 万亿 → 2,240/2,200</td><td class="num">中</td><td>推荐轨关闭；持仓破锚全清（尚水 49.00/特一 7.74/昆船 17.91/君正 89.27）；只留现金</td></tr>
+<tr><td>D 权重补跌·白酒退潮</td><td>白酒板块跌 >2% + 上证跌破 3,578 + 银行/消费同步走弱</td><td class="num">中低</td><td>防御腿取消；只留现金与逆回购；不接任何反抽</td></tr>
+<tr><td>E 事件窗·FOMC 前夜</td><td>12-10 FOMC 前（12-08/09）成交 <1.4 万亿 + 创业板横盘 2,275-2,320</td><td class="num">中低</td><td>不抢跑加息落地；只做已有持仓的锚位管理；新开等 FOMC 后</td></tr>
+</table>
+</div>
+
+<!-- 3.12 -->
+<div class="card">
+<h2 id="sec-12">3.12 明日修正要点（实证来源+条款位置）</h2>
+<ul><li><b>【执行】总闸门与个股买区分离</b>：⑦池不再强制等指数站回 MA10；改为「指数决定总仓位上限、个股满足板块强度+右侧即执行」。实证=1207 ⑦池 6/6 红 0 执行；条款位置=策略 ⑦ 池执行条件（V5.12 第 7 节）。</li><li><b>【定价】破线清仓价从 +1% 改为分层</b>：情绪回升日（情绪较前日 +≥10 且涨停增加）清仓触发价上移至 +3%，或改为「开盘 30 分钟不破昨低则持有到收盘」。实证=尚水/特一/昆船 3/5 卖早；条款位置=复盘 2.7 持仓三选一 + 策略 2.7。</li><li><b>【结构】防御排序按 5 日强度/资金流</b>，不用「避险」标签降级：白酒 5 日 +9.96%、今日 +4.29%、em_flow +16.3 亿——防御可以是主线。实证=1207；条款位置=策略 ⑥ 板块四分组排序规则。</li><li><b>【风控】单票集中度上限 35% 硬约束</b>：尚水 41.9%、君正 24.7% 都是加仓/新开造成；超过 35% 次日必须降到 35% 以下（不加仓、只做 T 或清）。实证=1207；条款位置=策略 2.10 仓位额度前置。</li><li><b>【数据】em_flow 部分入库必须声明</b>：1207 仅 400 板块（clist 分页失败、流出侧截断），报告已标「方向证据、非资金口径」；下次分页失败重试 2 次仍失败才降级。条款位置=数据源降级链（复盘 1.2）。</li><li><b>【账本】引擎 惑惑/白河愁 口径缺陷</b>：discipline「出手」被按「观望」结算、allocation「减仓对象」被当持仓平均——本期在 2.7A 单列框架判定，待 digest 修引擎口径。实证=b1204-201/202；条款位置=engine/settle_engine.py + 2.7A。</li></ul>
+</div>
+
+<!-- 3.12A 反思（V3.7 · 对当日策略日报的自我复盘，展示后归档至 kb「反思」） -->
+<div class="card">
+<h2 id="sec-12a">3.12A 反思 · 对当日策略日报的自我复盘</h2>
+<div class="bsp"><b class="gold">反思 1207｜错在「指数绑定」与「清仓价」，不在选方向</b>：①指数判断错——把「情绪 25 极值反指」直接推成「指数修复 2,369」，忽略了权重（半导体/PCB）与个股的背离；②结构排序错——防御（白酒 +4.29%）被排第三、只作避险，实际是当日第一；③持仓清仓价错——5 条 +1% 机械反弹位，在情绪修复日 3 条卖早（昆船涨停、尚水/特一收涨）。<b class="cy">但 ⑦池 6/6 全红、4 涨停证明「选方向」是对的；Q 型错误在「把个股 alpha 绑在指数闸门上」，导致 0 执行。</b></div>
+<table>
+<colgroup><col style="width:15%"><col style="width:31%"><col style="width:33%"><col style="width:21%"></colgroup>
+<tr><th>判断项</th><th>报告预测</th><th>当日实际</th><th>结果</th></tr>
+<tr><td>指数形态</td><td>低开 2,307-2,343 → 10:30 站回 2,369 → 2,390-2,400；破 2,320 按 D 档</td><td>开 2,324.06（区间内）→ 高 2,358.12（差 10.9 点）→ 破 2,320 → 低 2,275.26 → 收 2,301.07（-2.25%）</td>
+  <td><span class="badge b-miss">错</span></td></tr>
+<tr><td>结构排序</td><td>量子/抗量子 ≈ 华为算力 > 防御 > 半导体反抽</td><td>白酒 +4.29%（7/7 红）> 量子 +3.45% ≈ 华为 +2.75% > 半导体 -3.82%</td>
+  <td><span class="badge b-miss">错（防御低估）</span></td></tr>
+<tr><td>量能档</td><td>成交 ≤1.9 万亿 = 缩量止跌 → 修复</td><td>1.57 万亿（-22.2%）但收 -2.25%、位置 31%——缩量阴跌，不是止跌</td>
+  <td><span class="badge b-miss">读法错</span></td></tr>
+<tr><td>⑦池定价</td><td>6 只回撤带/右侧，只在 2,369 站回后执行</td><td>6 只全红（4 涨停）、组均 +7.72%；2,369 未开 → 0 执行</td>
+  <td><span class="badge b-warn">部分对（选股对、执行条件错）</span></td></tr>
+<tr><td>持仓清仓</td><td>5 只反弹即清（+1% 触发价）</td><td>2/5 对；尚水 50.50→50.96、特一 7.91→8.07、昆船 17.00→20.20 卖早</td>
+  <td><span class="badge b-miss">错</span></td></tr>
+<tr><td>排除栏</td><td>化工/半导体/PCB 回避；高位 4 板不碰</td><td>化工 -3.41/PCB -5.26/半导体 -3.82 对；华映/格尔 4 板涨停错</td>
+  <td><span class="badge b-warn">部分对</span></td></tr>
+</table>
+<div class="bsp"><b class="cy">更深一层</b>：<b>同一组「情绪 25」被两个模块用出相反结论</b>：指数模块读「≤30 极值反指 → 修复」，持仓模块读「破线 → 反弹即清」——一个看多、一个清仓。<b class="gold">结果两边都只对了一半：指数没修复（-2.25%）、个股修复了（涨停 53/情绪 44）；「反指」应该作用在情绪载体（小票/涨停链），不应该作用在指数权重（半导体/PCB）。</b>第二个矛盾：⑦池与 ⑦D 同一天给出「量子/华为进攻」与「银行/公用避险」两套完全相反的配置，报告用「2,369 站回」把两者串起来——结果指数没站回、进攻腿 0 执行、避险腿相对跑赢，<b>等于用指数闸门替用户做了「选避险」的决定</b>。</div><p class="note"><b class="cy">错因（按贡献排序）</b></p>
+<ul><li><b>① 指数绑定（贡献最大）</b>：把「情绪 25 极值反指」翻译成「创业板修复 2,369」，没有区分「权重指数」与「个股情绪」——实际涨停 39→53、晋级 21.4%→45.5%、情绪 25→44，全部指向个股修复；指数被半导体/PCB 权重拖住。</li><li><b>② 清仓价机械</b>：5 条清仓触发价统一用「+1% 反弹位」，没有按隔夜情绪/板块强度分层；情绪回升日 3/5 卖早，昆船直接卖在涨停前。</li><li><b>③ 防御排序标签化</b>：把「防御」等同于「避险、只观察」，没有看 5 日强度（白酒 5 日 +9.96%）和资金流（+16.3 亿）——排序错了，但 ⑦池给了金徽酒，方向没完全漏。</li><li><b>④ 总闸门一刀切</b>：⑦池/⑦A 全部绑定「2,369 站回」，把「指数修复」当成「个股可买」的必要条件；结果 6/6 全红 0 执行。</li><li><b>⑤ 高位排除惯性</b>：4 板+ 条款性回避连续第 2 日放走涨停（华映/格尔），R090 的 1% 试仓仍未落地——条款与资金流（电科 +2.45 亿）方向相反。</li></ul>
+<p class="note"><b class="cy">本可救回的信号（盘中可见）</b></p>
+<ul><li><b>09:30 可观测</b>：昨日涨停 39 只竞价溢价 <b>+2.20%</b>（59% 高开）、创业板低开仅 -1.28%——<b>开盘 5 分钟就能看出「个股不恐慌」</b>，指数的低开是权重补跌，不是全面风险。</li><li><b>09:42 可观测</b>：大消费/白酒板块活跃（西安饮食涨停、茅台 +1.31）、金徽酒 17.22 高开——<b>防御在开盘 12 分钟就给出强度</b>，不需要等收盘验证。</li><li><b>10:00 可观测</b>：创业板冲 2,358.12 后回落、距 2,369 差 10.9 点——<b>指数修复在 10:00 前已被证伪</b>；同时间涨停家数已超 40，说明「指数弱、个股强」成立。</li><li><b>13:06 可观测</b>：两市成交破 1 万亿、较上日同期缩量 3,400 亿——<b>缩量不是放量派发</b>，D 档「成交 >2 万亿」的作废条件不成立，破位是权重杀而非流动性危机。</li></ul>
+<p class="note"><b class="cy">规则产出（待 n≥10 验证）</b></p>
+<ul><li><b>总闸门与个股买区分离</b>：若 ⑦池/⑦A 个股满足「板块强度 + 右侧确认」→ 直接执行，不再强制等指数站回 MA10；指数只决定总仓位上限。<b>待验证</b>（编号 <b>R094</b>，rule_reg 1207 取号；1207 实证 ⑦池 6/6 红、0 执行）。</li><li><b>破线清仓价分层</b>：情绪较前日回升 ≥10 且涨停增加 → 清仓触发价从 +1% 上移至 +3%，或改为「开盘 30 分钟不破昨低则持有到收盘」。<b>待验证</b>（编号 <b>R095</b>，rule_reg 1207 取号；1207 实证 3/5 卖早、昆船涨停）。</li></ul>
+<p class="dim">kb「反思」合集 a0bf965e4d · 条目 51df3fdae2dc</p>
+</div>
+
+<!-- 附：账本与对账存档（3.1A / 3.1B·3.1C / 3.2 / 3.11 融合，默认折叠） -->
+<details class="card appendix">
+<summary>附：账本与对账存档（3.1A 信念账本 · 3.1B/3.1C 信号源与校准 · 3.2 兑现度 · 3.11 错误模式）</summary>
+
+<div class="ap-h">3.1A 信念账本分层结算（29 条计分：hit 15 / miss 14（51.7%）· ★核心 0/3 · 专家引擎 3/5）</div>
+<p class="note">结算口径：b1207 手写 24 条 + b1204 引擎 5 条到期；<b>T+1 收盘口径</b>；持仓操作类按 V3.17「结果口径」（卖出价 vs 收盘，不以是否执行为准）。报告只引用 report 池（<b>n=883 · hit 56.1%</b>；近期 100 条 53.0%）。<b class="cy">本期 ★核心 0/3</b>：指数修复（开在区间内、方向错）、结构排序（防御最强被排第三）、持仓反弹即清（3/5 卖早）全 miss——<b class="dn">是本轮首次三核心全错，但 ⑦池方向 6/6 全红、用户反做盈利，说明错在「指数绑定」与「清仓价」，不在选方向。</b> <span class="badge b-hit">hit 15</span> <span class="badge b-miss">miss 14</span> <span class="badge b-hit">★核心 0/3</span> <span class="badge b-warn">engine 3/5</span></p>
+<table>
+<colgroup><col style="width:17%"><col style="width:38%"><col style="width:12%"><col style="width:33%"></colgroup>
+<tr><th>条目</th><th>claim 摘要</th><th>判定</th><th>证据（T+1 口径）</th></tr>
+<tr>
+  <td><b class="gold">★ b1207-001</b></td>
+  <td>★指数：创业板低开 -2%~-0.5%（2,307-2,343）+ 10:30 站回 2,369 + 成交 ≤1.9 万亿 → 反抽 2,390-2,400；破 2,320 按 D 档</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>开 <b>2,324.06（-1.28%，区间内）</b>→ 高 <b>2,358.12（未站回 2,369）</b>→ 破 2,320 → 低 <b class="dn">2,275.26</b> → 收 <b class="dn">2,301.07（-2.25%）</b>；成交 1.57 万亿（缩量）。<b>低开区间对、修复方向错；D 档 2,320 兑现</b></td>
+</tr>
+<tr>
+  <td><b class="gold">★ b1207-002</b></td>
+  <td>★结构：量子/抗量子 ≈ 华为算力 > 防御 > 半导体反抽；化工/PCB/CPO 无承接</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td><b class="dn">防御最强</b>：白酒 <b class="up">+4.29%</b>（样本 7/7 红、均 +5.07%）> 量子样本 +3.45%（6/9 红）≈ 华为 +2.75%（5/6 红）> 半导体 <b class="dn">-3.82%</b>；PCB -6.71、机器人 -3.03 无承接对。<b>「防御只作避险」排序错</b></td>
+</tr>
+<tr>
+  <td><b class="gold">★ b1207-003</b></td>
+  <td>★持仓：尚水≥50.50/特一≥7.91/华人≥12.05/昆船≥17.00/五洲≥51.35 反弹即清；低开 ≤-5% 暂缓 30 分钟</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>按结果口径 <b class="dn">2/5 对</b>：华人 12.05→12.02、五洲 51.35→48.96 对；尚水 50.50→50.96、特一 7.91→8.07、<b class="dn">昆船 17.00→20.20（涨停）卖早</b>。执行：五洲/华人清、昆船卖 200、<b class="dn">尚水/特一反加 1,400 股</b></td>
+</tr>
+<tr>
+  <td>b1207-004</td>
+  <td>⑦池·华胜天成：回撤 26.70-27.20 + 华为≥3/6 → 1.5%；开盘 ≥28.88 先减；破 25.02 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>开 27.51 → 低 <b>26.85（触带）</b> → 收 <b class="up">28.49（+3.60%）</b>；126.5 亿、换手 41.4%。<b class="dn">但 2,369 总闸门未开，0 执行</b></td>
+</tr>
+<tr>
+  <td>b1207-005</td>
+  <td>⑦池·中国长城：回撤 13.75-14.02 + 信创≥3 → 1%；破 13.01 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>低 <b>14.17（未触带）</b>；右侧口径（开 14.40 不破 14.02）成立，收 <b class="up">14.55（+2.68%）</b>——带未触发但方向对</td>
+</tr>
+<tr>
+  <td>b1207-006</td>
+  <td>⑦池·华立股份：回撤 12.67-12.93 + 量子≥5/11 → 1%；破 11.90 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>一字板 <b class="up">14.37（+10.03%）</b>，开=高=低=收——<b>带未触、不可买</b>，仅方向 hit</td>
+</tr>
+<tr>
+  <td>b1207-007</td>
+  <td>⑦池·长虹美菱：回撤 4.87-4.97 + 量子≥5/11 → 1%；破 4.56 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>一字板 <b class="up">5.52（+9.96%）</b>，带未触、不可买；仅方向 hit</td>
+</tr>
+<tr>
+  <td>b1207-008</td>
+  <td>⑦池·金徽酒：回撤 16.68-17.02 + 白酒≥3/6 → 1%；破 15.63 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>低 <b>17.11（未触带，差 0.09）</b> → 收 <b class="up">18.92（+10.00%）</b>；白酒 <b class="up">+4.29%</b> 全场第一——方向 hit、带未触发</td>
+</tr>
+<tr>
+  <td>b1207-009</td>
+  <td>排除·化工（氟化工/民爆/氮肥）：12-04 一日游确认；不低吸不接力</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>氟化工 <b class="dn">-3.41%</b>／氮肥 -3.22／民爆 <b class="dn">-6.12</b>，连续第 2 日下跌——排除正确</td>
+</tr>
+<tr>
+  <td>b1207-010</td>
+  <td>排除·半导体/PCB/CPO/存储：费半 -6.05% 未止跌；只观察不接</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>半导体设备 <b class="dn">-3.03%</b>／PCB <b class="dn">-5.26</b>／元件 -4.79／存储芯片 -3.69——回避正确</td>
+</tr>
+<tr>
+  <td>b1207-011</td>
+  <td>排除·高位 4 板以上：4 板+ 不追板/不接力，R090 仅 1% 试仓不进 ⑦ 系清单</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td><b class="up">华映 4 板 +10.08／格尔 4 板 +10.02／神州 3 板 +10.00</b>；高位组仍强，条款性回避继续负 alpha（常山 -1.94 是唯一回落）</td>
+</tr>
+<tr>
+  <td>b1207-012</td>
+  <td>次日预测·形态：低开修复 2,307-2,343 → 2,369 → 2,390-2,400；作废：10:30 跌停 >60 或 成交 >2.3 万亿</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>低开区间对（2,324），但 10:30 未站回 2,369、破 2,320 收 2,301；作废条件（跌停>60／成交>2.3 万亿）均未触发，修复仍失败</td>
+</tr>
+<tr>
+  <td>b1207-013</td>
+  <td>持仓·尚水智能：卖出全清·反弹 ≥50.50 全清；低开 ≤47.51 暂缓；禁加仓</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td><b class="dn">执行 miss（未清、反加 200@51.57）</b>；结果 miss：计划 50.50 vs 收 <b>50.96</b>（卖早 0.9%）；加仓纸面 -122</td>
+</tr>
+<tr>
+  <td>b1207-014</td>
+  <td>持仓·特一药业：卖出全清·反弹 ≥7.91 全清；低开 ≤7.44 暂缓</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td><b class="dn">执行 miss（未清、反加 1,200@8.01）</b>；结果 miss：7.91 vs 收 <b>8.07</b>（卖早 2.0%）；加仓纸面 +72</td>
+</tr>
+<tr>
+  <td>b1207-015</td>
+  <td>持仓·华人健康：卖出全清·反弹 ≥12.05 全清；低开 ≤11.33 暂缓</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>执行 hit（13:14 清 800@12.00）；<b>结果 miss：12.00 < 收 12.02</b>（少卖 16 元）——卖在触发价下方 0.05</td>
+</tr>
+<tr>
+  <td>b1207-016</td>
+  <td>持仓·昆船智能：卖出全清·反弹 ≥17.00 全清；低开 ≤15.99 暂缓</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>执行部分（卖 200@18.90、留 200）；<b class="dn">结果 miss：18.90 < 收 20.20（涨停），卖飞 200 股 260 元</b>；留仓 200 反成今日最大正贡献 +568</td>
+</tr>
+<tr>
+  <td>b1207-017</td>
+  <td>持仓·五洲新春：卖出全清·反弹 ≥51.35 全清；低开 ≤48.30 暂缓</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>09:58 卖 300@<b>51.88</b>（日高 52.39／86.9% 分位），收 <b class="dn">48.96</b>——<b class="up">结果 hit +876 元</b>，本期最佳执行</td>
+</tr>
+<tr>
+  <td>b1207-018</td>
+  <td>⑦A·三未信安：回撤 48.12-49.11 + 量子≥5/11 → 0.5%；破 45.89 放弃</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>开 <b class="dn">48.01（低于带下沿）</b> → 低 45.00 → 收 <b class="dn">47.10（-5.06%）</b>；带内即亏</td>
+</tr>
+<tr>
+  <td>b1207-019</td>
+  <td>⑦A·大唐电信：回撤 7.77-7.93 + 量子≥5/11 → 0.5%；破 7.78 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>低 <b>7.68（触带）</b> → 收 <b class="up">8.34（+4.12%）</b>；带内买入约 +5%——本期 ⑦A 最佳</td>
+</tr>
+<tr>
+  <td>b1207-020</td>
+  <td>⑦A·神州信息：观察·开板回踩 11.45-11.68 不破 + 量子≥5/11 → 仅观察</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>低 12.68（未回踩）→ 收 <b class="up">12.98（+10.00%，3 板）</b>；观察方向对、未给买点</td>
+</tr>
+<tr>
+  <td>b1207-021</td>
+  <td>⑦A·四川长虹：回撤 8.34-8.51 + 华为≥3/6 → 0.5-1%；破 7.52 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>低 8.66（未触带）→ 收 <b class="up">9.26（+7.67%）</b>；方向 hit、带未触发</td>
+</tr>
+<tr>
+  <td>b1207-022</td>
+  <td>⑦A·创意信息：回撤 8.03-8.20 + 昇腾≥3/6 → 0.5%；破 6.90 放弃</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>开 <b class="dn">7.99（低于带下沿）</b> → 低 7.10 → 收 <b class="dn">7.50（-9.42%）</b>；LHB 净卖 -2.60 亿</td>
+</tr>
+<tr>
+  <td>b1207-023</td>
+  <td>⑦A·捷荣技术：回撤 11.56-11.80 + 华为≥3/6 → 0.5%；破 10.72 放弃</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>一字板 <b class="up">13.11（+9.98%）</b>，带未触、不可买；仅方向 hit</td>
+</tr>
+<tr>
+  <td>b1207-024</td>
+  <td>市况切换·B→C 冰点：情绪 25≤40 + 跌停 62>15 → 档 C；总仓 ≤20%、只右侧、禁低吸</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>情绪 <b class="up">25→44（偏冷非冰点）</b>、涨停 39→53、晋级 45.5%、赚钱效应 +1.9%、昨日涨停今日 +1.90%——<b>「冰点/流动性风险」档位不成立</b>；但指数 -2.25% 的降仓提示仍对</td>
+</tr>
+<tr>
+  <td>b1204-200</td>
+  <td>引擎·撑伞猫避险组合：银行 60%（建行/农行）/公用 40%（长电）</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>建行 <b class="dn">-1.92%</b>／农行 -1.42／长电 0.00，组合均 <b class="dn">-0.96%</b> vs 创业板 <b class="dn">-2.25%</b>——相对跑赢 1.29pct</td>
+</tr>
+<tr>
+  <td>b1204-201</td>
+  <td>引擎·白河愁失败情景：减仓序列（机器人/AI应用/PCB/CPO/存储/半导体设备）+ 降回撤 CXO/黄金</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>引擎机械口径：配置组合均 <b class="dn">-4.00%（n=8）</b> vs -2.25% → miss；<b class="cy">但其减仓对象今日确实普跌（PCB -5.26/机器人 -3.03/存储 -3.69）、降回撤的黄金 +2.49/CXO 药明 +0.14——引擎把「减仓对象」当持仓平均，口径失真，框架判定应为 hit</b></td>
+</tr>
+<tr>
+  <td>b1204-202</td>
+  <td>引擎·惑惑冰点重拳：冰点反指窗口开启、可按计划出手</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>引擎按「无标的→观望躲对」记 hit（创业板 -2.25%）；<b class="dn">但语义相反：惑惑是「出手」不是「观望」</b>——按框构应记 miss（冰点反指未兑现：指数续跌）</td>
+</tr>
+<tr>
+  <td>b1204-203</td>
+  <td>引擎·月月主跌防守：均线失效 + 亏钱效应 → 减仓保命、换避险</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>创业板 <b class="dn">-2.25%</b> 续跌——防守正确（状态判定 hit）</td>
+</tr>
+<tr>
+  <td>b1204-204</td>
+  <td>引擎·柴柴打满档（8-10 成）：2,354 < 2,500 按点位表打满</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>创业板 <b class="dn">-2.25%</b>——点位加仓档判多失败；<b class="cy">该档位表为 2026-10 口径、且与「2500 打满」的机械规则冲突，连续第 2 日 miss</b></td>
+</tr>
+</table>
+<p class="dim"><b>★核心 0/3 归因</b>：三条不是同一类错——①<b>指数</b>：低开区间写对（2,307-2,343），但把「情绪 25 极值反指」直接翻译成「指数修复」，忽略了权重（宁德/东财/半导体）与个股的背离；②<b>结构</b>：量子/华为方向选对，但把「防御」排第三、只作避险，实际白酒 <b class="up">+4.29%</b> 是全场第一，<b class="dn">排序错不是方向错</b>；③<b>持仓</b>：5 条清仓触发价全部按 +1% 反弹设定，在情绪修复日（涨停 39→53、昨日涨停 +1.90%）必然卖飞——<b class="gold">错在「用一个 +1% 的机械反弹位去执行「破线清仓」，而不是按隔夜情绪/板块强度分层</b>。三条 miss 的共同根因：**把「指数/机械价位」当成执行锚，没有把「情绪修复」作为独立变量**。</p>
+<p class="dim"><b class="exp">准确率口径</b>（<code>ledger_cli truth</code>）：日报预判 <b class="up">56.1%</b>（n=883）；全库原口径 49.8%（n=1476）。差额来自已剔除的三类非预判条目——<b>不计分池 297 条</b>（指数方向/情景矩阵/景气排查/仓位映射，1114 起降级、不进胜率）、<b>回测批量回放 250 条</b>（命中 25.6%，回测引擎回放旧条款的机械记录）与<b>已停用条款 46 条</b>（买区可达性 v1，1011 起由 v2 取代）。口径于 1114 切换（上述三类降级为不计分池），切换前旧口径为 <b>54.7%</b>（n=1180），两套数字并存至 1116 起满一个月。</p>
+<div class="ap-h">3.1B 信号源计分表（含 ref 态）· 3.1C 校准审查</div>
+<table>
+<colgroup><col style="width:22%"><col style="width:13%"><col style="width:16%"><col style="width:14%"><col style="width:35%"></colgroup>
+<tr><th>来源</th><th>n</th><th>Brier</th><th>状态</th><th>一句话</th></tr>
+<tr><td>知识库</td><td class="num">558</td><td class="num">0.255</td>
+  <td><span class="tag tb">active</span></td><td>本期 ★3+观察 21 的主力；hit 56.6%</td></tr>
+<tr><td>情绪指数</td><td class="num">85</td><td class="num">0.244</td>
+  <td><span class="tag tb">active</span></td><td>25→44 的修复读数本期最准</td></tr>
+<tr><td>资金流</td><td class="num">263</td><td class="num">0.250</td>
+  <td><span class="tag tb">active</span></td><td>白酒/消费净流入，方向对</td></tr>
+<tr><td>专家引擎</td><td class="num">96</td><td class="num">0.259</td>
+  <td><span class="tag tb">active</span></td><td>3/5；撑伞猫/月月对，惑惑语义错位</td></tr>
+<tr><td>用户</td><td class="num">137</td><td class="num">0.254</td>
+  <td><span class="tag tb">active</span></td><td>反做 + 新开贡献 +907 毛额</td></tr>
+<tr><td>LHB</td><td class="num">20</td><td class="num">0.281</td>
+  <td><span class="tag tb">ref</span></td><td>n<30，只作参考</td></tr>
+<tr><td>回测先验</td><td class="num">266</td><td class="num">0.306</td>
+  <td><span class="tag tb">ref</span></td><td>hit 27.4%，参考位</td></tr>
+<tr><td>缠论</td><td class="num">31</td><td class="num">0.174</td>
+  <td><span class="tag tb">ref</span></td><td>hit 19.4%，conf 封顶 10，禁排序</td></tr>
+<tr><td>映射通道</td><td class="num">10</td><td class="num">0.227</td>
+  <td><span class="tag tb">active</span></td><td>独立评估线，n 仍小</td></tr>
+</table>
+<p class="note"><b>校准审查</b>：last10 自称 ≥60% 的条目实际兑现 4/10（偏移 -20pct 边缘）；<b>用户栏</b>本期 10 笔交易、判断与执行分离——买点分位 26%-97%，其中尚水 97% 分位是最大偏差；<b>覆盖率</b>：29 条全部到期结算，覆盖率 100%，无 pending。<b class="cy">本期信号源结论</b>：情绪指数（25→44）是唯一提前给出「修复」的信号，知识库 ★核心却把它用反（指数看多→持仓看空），说明问题不在信号源，在「同一读数跨模块使用」。</p>
+
+<div class="ap-h">3.2 预判兑现度核对表（含排除栏+四分支）</div>
+<table>
+<colgroup><col style="width:26%"><col style="width:40%"><col style="width:11%"><col style="width:23%"></colgroup>
+<tr><th>昨日预判</th><th>今日实际</th><th>判定</th><th>偏差原因</th></tr>
+<tr><td>A 主档·低开修复：创业板低开 -2.0%~-0.5%（2,307-2,343）+ 10:30 站回 2,369 + 成交 ≤1.9 万亿 → 2,390-2,400</td><td>开 <b>2,324.06（-1.28%，区间内）</b>；10:00 前高 <b>2,358.12</b>（未到 2,369）；成交 <b>1.57 万亿</b>（≤1.9 万亿）；13:02 跌逾 2%、收 <b class="dn">2,301.07</b></td>
+  <td><span class="badge b-miss">错（方向）</span></td>
+  <td>低开与缩量两个条件都成立，但<b>修复没有发生</b>——「缩量止跌」被读成「缩量修复」，实际是<b class="dn">缩量阴跌</b>（收盘位置 31%、跌停 46）；2,369 是 MA10，全天最高距其 10.9 点</td></tr>
+<tr><td>B 次档·低开震荡：2,320-2,369 横盘 + 成交 1.6-1.9 万亿 + 跌停 <30</td><td>开盘 2,324 在区间内，但 13:02 破 2,320、低 2,275；成交 1.57 万亿（低于 1.6）；跌停 46（>30）</td>
+  <td><span class="badge b-warn">三条仅一条成立</span></td>
+  <td>B 档把「横盘」与「缩量」绑定，但今天缩量后选择向下——<b class="dn">缩量不是止跌的同义词</b></td></tr>
+<tr><td>C 三档·反抽不过：反抽 2,369-2,390 后 10:30 跌回 2,340 下方 + 炸板率 >35%</td><td>全天未到 2,369（高 2,358）；炸板率 <b class="up">30.3%</b>（<35%）</td>
+  <td><span class="badge b-hit">未发生</span></td>
+  <td>C 档的反抽前提不存在，条件写对避免了误判</td></tr>
+<tr><td>D 四档·继续破位：跌破 2,320 + 跌停 >50 + 成交 >2 万亿 → 2,280</td><td>破 2,320 ✓；跌停 <b>46（池）/63（本地）</b>；成交 <b>1.57 万亿（<2）</b>；低 <b>2,275.26</b>、收 2,301</td>
+  <td><span class="badge b-warn">价格兑现、量能不符</span></td>
+  <td><b class="dn">D 档把「破位」与「放量」绑在一起</b>——今天是缩量破位，量能条件反而把最该执行的清仓档挡在门外（与 1204 同一缺陷第 2 次）</td></tr>
+<tr><td>E 尾档·外盘二次冲击：纳指期货 -2%/费半 -4% 或 上证 <3,600 + 创业板 <2,280 + 成交 <1.5 万亿</td><td>外盘未再大跌（纳指期货缺数据）；上证低 <b>3,578</b>（<3,600）但收 3,600.62；创业板低 <b>2,275（<2,280）</b>、收 2,301；成交 1.57 万亿（>1.5）</td>
+  <td><span class="badge b-warn">两条盘中触及、收盘未确认</span></td>
+  <td>E 档的「盘中破位、收盘收回」路径对，但同样被「成交 <1.5 万亿」挡住</td></tr>
+<tr><td>排除栏·化工（氟化工/民爆/氮肥）：一日游确认，不低吸不接力</td><td>氟化工 <b class="dn">-3.41%</b>／氮肥 -3.22／民爆 <b class="dn">-6.12%</b></td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>连续第 2 日下跌，排除正确</td></tr>
+<tr><td>排除栏·半导体/PCB/CPO/存储：费半未止跌，只观察不接</td><td>半导体设备 <b class="dn">-3.03%</b>／PCB <b class="dn">-5.26</b>／元件 -4.79／存储 -3.69；国盾量子 -17.06</td>
+  <td><span class="badge b-hit">hit</span></td>
+  <td>费半 -6.05% 的二次定价延续，回避正确</td></tr>
+<tr><td>排除栏·高位 4 板以上：不追板/不接力</td><td>华映 <b class="up">4 板 +10.08</b>／格尔 <b class="up">4 板 +10.02</b>／神州 3 板 +10.00；常山 -1.94</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td>高位组 3 只涨停——条款性回避连续第 2 日负 alpha</td></tr>
+<tr><td>⑦池 6 只：回撤带/右侧确认，全部只在 2,369 站回后执行</td><td>6 只 <b class="up">全红</b>（4 涨停），组均 <b class="up">+7.72%</b>；华胜触带、金徽差 0.09、其余未触；<b>2,369 未站回 → 0 执行</b></td>
+  <td><span class="badge b-warn">方向 hit、执行 0</span></td>
+  <td><b class="gold">选方向对、执行条件错</b>：总闸门把个股 alpha 绑在指数上，指数没修复导致 6 只全放走</td></tr>
+<tr><td>⑦D 撑伞猫避险：建行/农行/长电，仓位不减</td><td>建行 <b class="dn">-1.92%</b>／农行 -1.42／长电 0.00，组均 <b class="dn">-1.11%</b> vs 创业板 -2.25%</td>
+  <td><span class="badge b-hit">相对 hit</span></td>
+  <td>避险组合跑赢 1.14pct，但绝对负收益——「避险」只防相对，不防绝对</td></tr>
+<tr><td>持仓 5 只：全部反弹即清（三选一=卖出）</td><td>按结果口径 2/5 对（华人/五洲对；尚水/特一/昆船卖早）；用户实际清 2 只、卖半 1 只、反加 2 只</td>
+  <td><span class="badge b-miss">miss</span></td>
+  <td><b class="dn">+1% 反弹位在情绪修复日必然卖飞</b>；昆船收涨停是极端案例，尚水/特一也有 0.9%-2.0% 的卖早</td></tr>
+</table>
+
+<div class="ap-h">3.11 高频错误模式统计（三本账+纸面利润单列+迟钝警报）</div>
+<ul><li><b>指数修复误判</b>：低开区间 2,307-2,343 写对（开 2,324），但把「情绪 25 极反指」直接推到「指数修复 2,369」——全天最高 2,358，差 10.9 点；<b>指数被权重（半导体/PCB）拖住，个股在修复</b>。</li><li><b>防御排序低估</b>：结构写「量子≈华为>防御>半导体」，实际白酒 <b>+4.29%</b> 全场第一、样本 7/7 红——<b>防御被排第三、只作避险，是本期最大结构错</b>。</li><li><b>持仓「反弹即清」3/5 卖早</b>：尚水 50.50→收 50.96、特一 7.91→8.07、昆船 17.00→20.20（涨停）——+1% 机械反弹位在情绪修复日必然卖飞。</li><li><b>总闸门把个股 alpha 绑在指数上</b>：⑦池 6/6 全红、4 涨停，但「2,369 站回」未开，0 执行——<b>选股对、执行条件错</b>；这是 1204「额度 0」之后的第 2 种「执行归零」形态。</li><li><b>高位 4 板排除再错</b>：华映/格尔 4 板涨停、神州 3 板 +10%——条款性回避连续第 2 日负 alpha；R090 的 1% 试仓仍未落地。</li><li><b>执行·尚水加仓 97% 分位</b>：11:12 买 200@51.57（日内 97.4% 分位），集中度 32.6%→41.9%；<b>君正 24.7% 买在半导体回避方向</b>——两笔都把组合风险推到新高。</li></ul>
+
+</details>
+
+</div>
+
+<div class="sidecol">
+
+<div class="card">
+<h2 id="sec-13">今日账户快照</h2>
+<div class="kv"><span class="it">当日盈亏 <b class="up">+2,278.85 元（+2.12%）</b></span><span class="it">已实现 <b class="dn">-24.20 元</b></span></div>
+<div class="kv"><span class="it">持仓 <b class="dn">5 只 · 仓位 96.9%</b></span><span class="it">vs 躺平 <b class="up">+229.8 元</b></span></div>
+<div class="kv"><span class="it">最大单票 <b class="dn">尚水 41.9%</b></span><span class="it">现金 <b class="">3,396.85 元</b></span></div>
+<div class="kv"><span class="it">执行差（反做/卖半） <b class="up">+1,179</b></span><span class="it">报告错（3 条卖早） <b class="dn">-629</b></span></div>
+<div class="kv"><span class="it">报告外（合百/君正） <b class="dn">-272</b></span><span class="it">费用 <b class="dn">-48.15</b></span></div>
+<div class="kv"><span class="it">vs 创业板 -2.25% <b class="up">+4.37pct</b></span><span class="it">vs 躺平 +1.91% <b class="up">+0.21pct</b></span></div>
+<div class="kv"><span class="it">前三集中度 <b class="dn">91.6%</b></span><span class="it">涨停持仓 <b class="up">昆船 200 股</b></span></div>
+<p class="dim"><b>账本闭合（相对昨收口径）</b>：躺平 <b class="up">+2,049</b>（6 只按昨收持有）+ 报告错 <b class="dn">-629</b> + 执行差 <b class="up">+1,179</b> + 报告外 <b class="dn">-272</b> + 费用 <b class="dn">-48.15</b> = <b>+2,278.85</b>，与账户实际 +2,278.85 完全一致。已实现盈亏（相对成本）：昆船 +308／五洲 +51.84／华人 -384 = <b class="dn">-24.20</b>。<b class="cy">仓位</b>：79.1%→96.9%，现金 22,394→3,396.85；<b class="dn">尚水 41.9% + 特一 25.0% + 君正 24.7% = 91.6% 是当前最大风险</b>。</p>
+</div>
+
+<div class="card">
+<h2 id="sec-14">指数与情绪</h2>
+<table>
+<colgroup><col style="width:25%"><col style="width:37%"><col style="width:38%"></colgroup>
+<tr><th>指数</th><th>收盘</th><th>涨跌</th></tr>
+<tr><td>上证指数</td><td class="num">3,600.62</td><td class="num dn">-0.50%</td></tr>
+<tr><td>创业板指</td><td class="num">2,301.07</td><td class="num dn">-2.25%</td></tr>
+<tr><td>科创50</td><td class="num">1,328.37</td><td class="num dn">-2.40%</td></tr>
+<tr><td>全市场成交</td><td class="num">15,742 亿</td><td class="num dn">-22.2%</td></tr>
+</table>
+<table>
+<colgroup><col style="width:30%"><col style="width:34%"><col style="width:36%"></colgroup>
+<tr><th>情绪项</th><th>值</th><th>vs 昨日</th></tr>
+<tr><td>涨停/跌停</td><td class="num up">53 / 46</td><td class="num up">昨日 39/62；涨停 +14、跌停 -16</td></tr>
+<tr><td>情绪</td><td class="num up">44 偏冷</td><td class="num up">25→44（+19）</td></tr>
+<tr><td>炸板率</td><td class="num up">30.3%</td><td class="num up">23 只炸板，昨日 40.9%</td></tr>
+<tr><td>2 板晋级率</td><td class="num up">45.5%</td><td class="num up">5/11；高度 4 板（华映/格尔）</td></tr>
+</table>
+<p class="dim"><b class="gold">指数跌、情绪升</b>：涨 1,533／跌 3,556（中位 <b class="dn">-1.47%</b>）、上涨行业 <b>100/320 = 31.2%</b>、涨停 53、跌停 46、情绪 25→44、昨日涨停今日 <b class="up">+1.90%</b>——<b class="cy">这不是「全面下跌」，是「权重杀、个股修复」</b>。成交缩到 1.57 万亿（-22.2%、60 日分位 36.7）说明卖压在衰竭；创业板收 2,301（位置 31%）、上证收回 3,600（位置 51%），<b>GJD 托权重、游资做小票</b> 是今天的资金分工。</p>
+</div>
+
+<div class="card">
+<h2 id="sec-15">📌 明日速览（）</h2>
+<ul><li><b>关键位</b>：创业板 <b class="gold">2,275（今日低）/2,301（收）/2,320（破位回抽）/2,371（MA10=MA20）</b>；上证 <b class="gold">3,578（今日低）/3,600/3,640（MA5）</b>；科创50 1,322（今日低/MA10）。<b>2,275 不破=修复；反抽 2,371 不过=减仓</b>。</li><li><b>情绪与指数的背离</b>：情绪 25→44、涨停 39→53、晋级 21.4%→45.5%，但创业板 -2.25%——<b class="gold">明日看「个股强」能否把指数带起来</b>；若涨停 ≥50 且创业板不破 2,275，背离修复；若涨停 <40，情绪二次探底。</li><li><b>持仓先处理集中度</b>：尚水 41.9% + 特一 25.0% + 君正 24.7% = 91.6%；<b>尚水反弹 52.1 不过即清、君正 93.84 不过即清</b>——降集中度优先于赚最后一个点。</li><li><b>昆船涨停后的处理</b>：200 股、成本 17.36、收 20.20；缠论标记 2 卖（参考）；<b>竞价高开 >5% 只做兑现、冲 21.5 不过做 T 全仓回转、破 17.91 收盘清</b>；不追板。</li><li><b>主线只做回踩</b>：白酒/消费（金徽 17.2-17.6）、量子（格尔/神州换手）、华为（长城 14.2-14.4）；<b>不追一字、不接 4 板</b>；PCB/元件/半导体/机器人继续回避。</li><li><b>仓位与额度</b>：96.9% 满仓 + 现金 3,396；明日先卖后买——<b>尚水/君正任一破锚即清</b>，释放额度给回踩票；单票 ≤1.5%、总仓 ≤8 成过夜。</li></ul>
+</div>
+
+<div class="card">
+<h2 id="sec-16">⚠️ 高频错误模式（近10日）</h2>
+<ul><li><b>指数绑定</b>：情绪 25 反指→指数修复，实际个股修复、指数 -2.25%</li><li><b>防御排序</b>：白酒 +4.29% 全场第一，报告排第三</li><li><b>清仓价</b>：+1% 反弹位 3/5 卖早（昆船涨停）</li><li><b>总闸门</b>：⑦池 6/6 红、0 执行（2,369 未开）</li><li><b>高位排除</b>：华映/格尔 4 板涨停，连续第 2 日</li><li><b>执行</b>：尚水加仓 97% 分位、君正 24.7% 回避方向</li></ul>
+</div>
+
+<div class="card">
+<h2 id="sec-17">💡 账本新增登记（）</h2>
+<ul><li><b>本批 29 条已全部结算</b>：b1207-001~024（手写 24）+ b1204-200~204（引擎 5）——check pass=true，open 0。</li><li><b>b1207-001/002/003 ★核心全 miss</b>：指数修复错（-2.25%）、结构排序错（防御第一）、持仓 3/5 卖早。</li><li><b>b1207-004~008 ⑦池</b> → 5 hit（华胜/长城/华立/长虹美菱/金徽），<b>b1207-006/007/023</b> 为一字板「方向 hit、不可执行」。</li><li><b>b1207-009~011 排除栏</b> → 2 hit（化工/半导体）+ 1 miss（高位 4 板）。</li><li><b>b1207-013~017 持仓</b> → 1 hit（五洲）/ 4 miss（尚水/特一/华人/昆船）。</li><li><b>b1207-018~023 ⑦A</b> → 4 hit（大唐/神州/长虹/捷荣）/ 2 miss（三未/创意）。</li><li><b>b1204-200~204 引擎</b> → 3 hit（撑伞猫/惑惑/月月）/ 2 miss（白河愁/柴柴）；<b class="cy">惑惑/白河愁为引擎口径缺陷，框架判定已单列</b>。</li><li><b>新规则 R094/R095 待验证</b>：R094 总闸门与个股买区分离；R095 破线清仓价分层（情绪回升日 +3%）。</li><li><b>待 digest</b>：①引擎 discipline/allocation 结算口径修正；②单票 35% 集中度硬约束入策略 2.10。</li></ul>
+</div>
+
+<details class="card appendix">
+<summary>这些词什么意思（术语小抄 · 6 条）</summary>
+<div class="kv"><b>缩量阴跌</b><span class="v">成交比昨天少很多、价格还在跌——不是有人砸盘，是买盘消失后自然下滑；今天 1.57 万亿（-22.2%）、创业板 -2.25%。</span><b>情绪指数</b><span class="v">用涨停家数、涨跌停比、晋级率、高度、炸板率、竞价溢价、赚钱效应七项打的分；今天 25→44，说明短线赚钱效应在修复。</span><b>总闸门</b><span class="v">报告给 ⑦池设的「指数站回 2,369 才允许买」的总开关；今天指数最高 2,358，开关没开，6 只全红也没买。</span><b>结果口径</b><span class="v">持仓清仓类判断不看「有没有卖」，只看「卖价 vs 收盘」；卖得比收盘低就是 miss，哪怕执行了。</span><b>集中度</b><span class="v">单只股票市值占总资产的比例；尚水 41.9% 意味着账户四成押在一只票上。</span><b>负 alpha</b><span class="v">一条规则长期反而拖累收益；「4 板以上不碰」今天又放走华映/格尔两个涨停。</span></div>
+</details>
+
+<div class="card">
+<h2 id="sec-18">🧾 结算与工具链</h2>
+<p class="dim">回填 <b>fuyao_backfill</b> 5,227/5,230（3 只停牌/退市缺口；9 只 fallback 中 6 只无数据）· 六指数 <b>idx_000001/399001/399006/000688/000300/000016</b> 补行（qfq）· THS 行业 320 + 概念 390（--days 300 全量刷新）· 情绪七项 shortterm（asof 19:14）· LHB 73 只（81 条，游资 15）· em_flow <b class="dn">400 板块部分入库（clist 分页失败、流出侧截断）</b>· 财联社 465 条（B 39）+ 12-06 夜 45 条（B 6）· 全球快讯 707 条（tech 40，archive world_news_1207）· 雪球 柴柴 +40 / 撑伞猫 +20 / 三石 0 / 其他低频跳过 · 账本 <b>29 条结算（手写 24 + 引擎 5）· check pass=true</b> · 反思校验 validate_reflection 待跑</p>
+<p class="dim">免责声明：本报告为 AI 辅助个人交易研判记录，基于公开数据生成，所有点位/概率不构成投资建议。</p>
+</div>
+
+</div></div>
+</div>
+<footer><div class="wrap">
+<p><b>免责声明</b>：本报告为 AI 辅助个人交易研判记录，基于公开数据生成，所有点位/仓位/判断均为研究假设，不构成任何投资建议。市场有风险，决策需独立。</p>
+<div class="footer-block"><b>数据来源</b>
+<ul class="footer-list"><li>数据来源：fuyao K 线（5,227 行）／指数日线（idx_000001/399001/399006/000688/000300/000016）／同花顺行业 320 + 概念 390／龙虎榜 73 只（游资 15 条）／财联社 465 条（B 39）+ 12-06 夜 45 条（B 6）／全球快讯九源 707 条（产业命中 40）／雪球增量（柴柴 +40、撑伞猫 +20）／交割单 10 笔。<b class="dn">缺失声明</b>：①3 只停牌/退市无当日 K 线（000016 *ST康佳/002731 萃华退/301139 元道退等）；②指数分时（5m/60m）未落库，四时段路径用日线 OHLC+财联社时间戳+个股成交重建；③em_flow 仅 400 板块部分入库（clist 分页失败、流出侧截断），只作方向证据；④跌停两口径：池内 46／本地复算 63（含 ST/北交所）；⑤美股为 12-04 收盘口径（12-07 无新美股交易）；⑥美债为 12-03 财政部曲线；⑦费用按万 2.5+印花千 1 估算（交割单未列费用）。本报告仅供研究参考，不构成投资建议。</li></ul></div>
+<div class="footer-block"><b>生成自检</b>
+<ul class="footer-list"><li>✅ 账户闭合（+2,278.85 = 躺平 +2,049 + 报告错 -629 + 执行差 +1,179 + 报告外 -272 - 费用 48.15）｜</li><li>✅ 29 条账本全结算（check pass=true / open 0）｜</li><li>✅ 报告池口径（n=883 / 56.1%）｜</li><li>✅ 代码过 stock_list｜</li><li>✅ 锚位过 anchor_calc（5 只全部）｜</li><li>✅ state 对账（成交 15,742 亿／涨停 53／跌停 46，与 state_daily 一致）｜</li><li>✅ 三色计数（gold/cy/exp）｜⚠ 指数分时缺失已声明｜⚠ 跌停两口径｜⚠ em_flow 部分入库｜⚠ 美股为 12-04 收盘</li></ul></div>
+</div></footer>
+</div>
+
+<script>
+
+// 目录数据：从静态 DOM 提取（id 在骨架已固化为 sec-NN）
+(function(){
+  var items = [];
+  document.querySelectorAll('h2[id^="sec-"]').forEach(function(h){
+    items.push({ id: h.id, text: h.textContent.trim() });
+  });
+  window.TOC_ITEMS = items;
+  var panel = document.getElementById('tocPanel'), mask = document.getElementById('tocMask');
+  function closeToc(){ if (panel) { panel.classList.remove('open'); } if (mask) { mask.classList.remove('show'); } }
+  window.closeToc = closeToc;
+  if (panel) {
+    var list = panel.querySelector('.toc-list');
+    if (list && items.length) {
+      list.innerHTML = items.map(function(it){
+        return '<li><a href="#' + it.id + '">' + it.text + '</a></li>';
+      }).join('');
+    }
+  }
+  var d = document.getElementById('fabDir'), t = document.getElementById('fabTop'), c = document.getElementById('tocClose');
+  if (d) d.addEventListener('click', function(){
+    if (mask) mask.classList.add('show');
+    if (panel) panel.classList.add('open');
+  });
+  if (c) c.addEventListener('click', closeToc);
+  if (mask) mask.addEventListener('click', closeToc);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeToc(); });
+  if (t) t.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (panel) panel.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#sec-"]');
+    if (!a) return;
+    e.preventDefault();
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    closeToc();
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('.clickable').forEach(function(el){
+  el.addEventListener('click', function(){
+    var t = el.getAttribute('data-copy') || '';
+    if (navigator.clipboard) navigator.clipboard.writeText(t);
+    var hint = el.querySelector('.cp-hint');
+    if (!hint) { hint = document.createElement('span'); hint.className = 'cp-hint'; el.appendChild(hint); }
+    hint.textContent = '\u2713已复制';
+    setTimeout(function(){ hint.textContent = '（点击复制）'; }, 1200);
+  });
+});
+</script>
+</body>
+</html>
