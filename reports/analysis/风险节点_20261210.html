@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>风险节点 · 1210 夜：FOMC 落地 + 中央经济工作会议通稿，12-11 怎么定价</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#f43f5e,#f5a524);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  .hero{padding:22px 0 8px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.hot{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.08)}
+  .chip.blue{color:var(--blue);border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+  .chip.up{color:var(--up);border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08)}
+  .chip.ok{color:var(--down);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)}
+  h1{font-size:26px;line-height:1.28;margin:0 0 10px;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .lead b{color:var(--text)}
+  .callout{border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,rgba(245,165,36,.09),rgba(245,165,36,.02));
+    border-radius:var(--radius);padding:14px 14px 12px;margin:12px 0 4px}
+  .callout .tag{font-size:11px;color:var(--amber);letter-spacing:.6px;font-weight:700}
+  .callout p{margin:5px 0 0;font-size:14px;color:#f3e7cf}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center}
+  .stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;color:var(--dim);margin-top:1px}
+  section{margin-top:28px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+  .sec-h .no{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:-.2px;min-width:0}
+  .sec-h .sub{font-size:11px;color:var(--dim);margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
+  .card.amber{border-color:rgba(245,165,36,.32)}
+  .card.blue{border-color:rgba(79,140,255,.3)}
+  .card.gray{opacity:.92}
+  .card-h{display:flex;align-items:flex-start;gap:10px}
+  .card-h .name{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .card-h .code{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:5px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-left:auto}
+  .badge.ok{color:var(--blue);border-color:rgba(79,140,255,.45);background:rgba(79,140,255,.1)}
+  .badge.part{color:var(--amber);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.1)}
+  .badge.bad{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .badge.wait{color:var(--amber);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.1)}
+  .badge.high{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .badge.mid{color:var(--muted);border-color:var(--line);background:var(--bg2)}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kv div{background:var(--card2);border-radius:10px;padding:8px 9px}
+  .kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span{display:block;font-size:10px;color:var(--dim)}
+  .why{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .why b{color:var(--text)}
+  .band{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+  .stop{color:var(--down);font-variant-numeric:tabular-nums}
+  .t1{color:var(--up);font-variant-numeric:tabular-nums}
+  .trig{display:grid;gap:8px}
+  .trig-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .trig-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .trig-top .tname{font-size:13px;font-weight:700}
+  .trig-top .tprice{margin-left:auto;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+  .trig-top .tsize{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+  .trig-note{font-size:11px;color:var(--dim);margin-top:4px}
+  .none{color:var(--dim)}
+  .prob{display:grid;gap:8px;margin:10px 0 0}
+  .prob-row{display:grid;grid-template-columns:1fr 42px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+  .prob-bar{grid-column:1/3;height:7px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:-3px}
+  .prob-bar i{display:block;height:100%;border-radius:999px}
+  .p1 i{background:linear-gradient(90deg,#f5a524,#ff8a3d)}
+  .p2 i{background:linear-gradient(90deg,#4f8cff,#7aa6ff)}
+  .p3 i{background:linear-gradient(90deg,#6b7488,#8b94a8)}
+  .prob-row b{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .mini h4{margin:0 0 5px;font-size:12px;color:var(--amber);letter-spacing:.3px}
+  .mini p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+  .mini p b{color:var(--text)}
+  .check{display:grid;gap:8px}
+  .check .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+  .check .row b{color:var(--text)}
+  .gap{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .gap b{color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--dim);line-height:1.7;margin:22px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,14,20,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .btn{flex:1;border:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;
+    color:#0b0e14;background:linear-gradient(135deg,#f5a524,#ff8a3d);cursor:pointer;
+    box-shadow:0 6px 18px rgba(245,165,36,.22);white-space:nowrap}
+  .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none;flex:.72;
+    text-align:center;text-decoration:none;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:#1d2537;color:var(--text);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:720px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">险</div>
+      <div><b>风险节点</b><span>1210 夜 · 3 结算 / 4 新开</span></div>
+    </div>
+    <div class="date">2026-12-10<br>21:40 更新</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip up">创业板 2,339.31 +1.52%</span>
+      <span class="chip blue">成交 1.664 万亿</span>
+      <span class="chip hot">情绪 62</span>
+      <span class="chip">涨停 60 / 跌停 6</span>
+      <span class="chip ok">涨 4,358</span>
+    </div>
+    <h1>FOMC 加息落地，A 股<em>利空出尽</em>普涨；<br>中央经济工作会议通稿今晚落地</h1>
+    <p class="lead">三笔旧账已结：PMI <b>49.4 弱复苏</b>分支对、非农 <b>-0.6 万</b>弱分支对但映射错、FOMC <b>加息 25bp</b> 三情景全落空。四张新牌：<b>12-11 CEWC 定价</b>（高）、12-15 11 月数据（高）、12-21 LPR、12-31 PMI。</p>
+
+    <div class="callout">
+      <div class="tag">核心判断</div>
+      <p>12-11 是「消费兑现 vs AI+ 接棒」的分水岭：消费已连涨 3-4 日、通稿又在收盘后发布，<b>高开 &gt;2% 的消费不追</b>；指数守住 <b>2,314.97</b> 才做回踩低吸，首选 AI+/半导体设备，而不是第 5 日消费。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>3</b><span>已结算</span></div>
+      <div class="stat"><b style="color:var(--amber)">4</b><span>待跟踪</span></div>
+      <div class="stat"><b style="color:var(--up)">2</b><span>高优先级</span></div>
+      <div class="stat"><b>1 天</b><span>最近节点</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>结算复盘：三笔旧账</h2><span class="sub">结论按事件当日/首个交易日</span></div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><span class="name">中国 11 月制造业 PMI</span><span class="code">11-30 09:30</span></div>
+        <span class="badge part">部分对</span>
+      </div>
+      <div class="meta">分支「49-50 弱复苏延续」（45%）兑现；但「结构市/哑铃」判断错</div>
+      <div class="kv">
+        <div><b class="band">49.4%</b><span>制造业（+0.1pct）</span></div>
+        <div><b class="t1">+4.02%</b><span>创业板当日</span></div>
+        <div><b>234 / 2.32 万亿</b><span>涨停 / 成交</span></div>
+      </div>
+      <p class="why"><b>实际：</b>制造业 49.4%、非制造业 49.7%、综合 50.0%（+0.3 升至临界点）；生产 50.5%（+0.7）、新订单 49.4% 持平（国家统计局，财联社 11-30 09:30）。<b>但当日不是结构市</b>——创业板 +4.02%、中位 +2.84%、电子 C39 +5.23%/48 涨停，政策底强度盖过弱数据。机会条款要求 PMI&lt;49 才触发，49.4 未触发→未执行；事后看错过普涨，但条款一致性正确。<b>教训：弱数据+政策底≠结构市，可能是普涨。</b></p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><span class="name">美国 11 月非农</span><span class="code">12-04 21:30</span></div>
+        <span class="badge part">部分对</span>
+      </div>
+      <div class="meta">分支「弱（&lt;10 万）」（25%）兑现；「降息→回补成长」映射错</div>
+      <div class="kv">
+        <div><b class="stop">-0.6 万</b><span>新增就业（预期 +9 万）</span></div>
+        <div><b>4.0%</b><span>失业率（预期 4.1%）</span></div>
+        <div><b class="stop">-2.25%</b><span>12-07 创业板</span></div>
+      </div>
+      <p class="why"><b>实际：</b>非农 -0.6 万、失业率 4.0%、时薪环比 +0.2%、9-10 月合计下修 7.8 万（财联社 12-04 21:30）。12-07 首个交易日创业板 -2.25% 收 2,301.07、中位 -1.47%、成交 1.574 万亿（&lt;1.6 万亿触发证伪），12-08 才 +1.51% 反包。<b>根因：</b>本轮美联储仍在加息（CME 12 月加息 100%），弱非农没有变成「降息交易」，先被「衰退担忧」定价。<b>教训：跨市场映射必须复核当期货币政策方向，不能套降息周期模板。</b></p>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><span class="name">美联储 12 月 FOMC</span><span class="code">12-10 03:00</span></div>
+        <span class="badge bad">错</span>
+      </div>
+      <div class="meta">三情景（按兵不动鹰/中/降息）全部落空；实际加息 25bp，A 股「利空出尽」</div>
+      <div class="kv">
+        <div><b class="band">4.00-4.25%</b><span>加息 25bp（12:0）</span></div>
+        <div><b>4.625%</b><span>2027 年底点阵图中值</span></div>
+        <div><b class="t1">+1.52%</b><span>创业板 12-10</span></div>
+      </div>
+      <p class="why"><b>实际：</b>加息 25bp 至 4.00-4.25%，点阵图 2027 年 +50bp（9 人两次/8 人三次/1 人降息两次），长期中性利率 3.4%，声明「经济活动强劲、通胀高企」，沃什发布会偏鹰（财联社 12-10 03:00-04:16）。<b>节点 market_pricing 停留在 11-28 的「按兵不动概率更高」，而市场 12-04 已定价加息 100%</b>——方向性误判；A 股 12-10 普涨 4,358 家、成交 1.664 万亿，与「防御占优」相反；2,350 生死线 12-07 已破（2,301.07）。<b>教训：议息节点必须在会前 3 日重取 CME。</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>12-11 主节点：CEWC 通稿定价</h2><span class="sub">高优先级 · 1 天</span></div>
+
+    <div class="card amber">
+      <div class="card-h">
+        <div><span class="name">中央经济工作会议通稿落地</span></div>
+        <span class="badge high">高</span>
+      </div>
+      <div class="meta">会议 12-09 至 12-10；通稿 12-10 18:06（收盘后）· 12-11 09:30 定价</div>
+      <p class="why" style="margin-top:8px"><b>通稿要点：</b>①整体优化扩大内需，消费扩容提质、投资止跌回稳，优化以旧换新，培育银发/体验/文旅康养/家政；②更加积极有效的财政政策；③<b>适度宽松的货币政策，综合运用降准降息等工具</b>；④深入推进「人工智能+」行动，整治内卷式竞争，全国统一大市场「一个条例、三张清单」；⑤房地产控增量、分类施策去库存；⑥完善资本市场稳市机制。</p>
+      <p class="why"><b>定价背景：</b>12-10 A 股已按 12-07 政治局会议 + FOMC 利空出尽定价——创业板 +1.52%、旅游零售 +7.98/白酒 +4.07/乳品 +5.21，消费连涨 3-4 日；通稿增量主要在「降准降息」与「AI+」，属于<b>兑现窗口而非起点</b>。</p>
+
+      <div class="prob">
+        <div class="prob-row"><span>高开分化：消费兑现、AI+/券商接棒</span><b>45%</b><div class="prob-bar p1"><i style="width:45%"></i></div></div>
+        <div class="prob-row"><span>继续普涨：增量政策定价、成交 ≥1.8 万亿</span><b>30%</b><div class="prob-bar p2"><i style="width:30%"></i></div></div>
+        <div class="prob-row"><span>高开低走：利好出尽</span><b>25%</b><div class="prob-bar p3"><i style="width:25%"></i></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="mini"><h4>机构</h4><p>卖消费、买政策增量：<b>AI+/券商</b>；地产只看落地。证伪：消费回落但 AI+ 也弱、指数破 2,315。</p></div>
+        <div class="mini"><h4>大资金</h4><p>跨年前最后布局，偏好低位政策增量：<b>地产/统一大市场/反内卷</b>，不接高位消费。</p></div>
+        <div class="mini"><h4>散户</h4><p>高开不追消费；等 10:00 方向明确，避免在情绪 62 接第 4-5 日消费。</p></div>
+        <div class="mini"><h4>综合</h4><p>基准「高开分化」45%；指数 <b>2,315-2,360</b>，<b>2,314.97</b> 是生死线；成交 ≥1.5 万亿=分化不崩，&lt;1.5 万亿=兑现。</p></div>
+      </div>
+
+      <p class="why"><b>风险：</b>通稿没有赤字率/降息幅度等增量数字→预期落空；12-10 华为 -64.8 亿、算力 -50.5 亿，AI+ 可能不接棒；消费第 4-5 日兑现→高开低走。</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-h">
+        <div><span class="name">机会：政策落地·回踩低吸</span></div>
+        <span class="badge ok">条件单</span>
+      </div>
+      <div class="meta">不追高开；等消费兑现、指数回踩不破 2,315</div>
+      <div class="trig">
+        <div class="trig-item">
+          <div class="trig-top"><span class="tname">中芯国际</span><span class="tsize">688981</span><span class="tprice band">回踩 MA5</span></div>
+          <div class="trig-note">AI+ 行动 + 半导体设备/材料 12-10 净流入 24.2 亿；12-10 低点不破</div>
+        </div>
+        <div class="trig-item">
+          <div class="trig-top"><span class="tname">沪电股份</span><span class="tsize">002463</span><span class="tprice band">回踩 5 日线</span></div>
+          <div class="trig-note">PCB + AI 算力，弹性大于板块；不追高开</div>
+        </div>
+      </div>
+      <p class="why"><b>触发：</b>创业板回踩 2,315-2,325 不破 + 半导体设备/材料红盘率 ≥50% + 成交 ≥1.5 万亿。<b>确认：</b>10:30 创业板收回 2,330、AI+ 红盘率 ≥50%、涨停 ≥60。<b>证伪：</b>跌破 2,300 且 10:30 未收回；或成交 &lt;1.4 万亿。<b>首批 ≤1/3。</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>后续节点：12-15 / 12-21 / 12-31</h2><span class="sub">按事件日排序</span></div>
+
+    <div class="trig">
+      <div class="trig-item">
+        <div class="trig-top"><span class="tname">中国 11 月经济数据</span><span class="tsize">12-15 10:00</span><span class="badge high" style="margin-left:auto">高</span></div>
+        <div class="trig-note">工业增加值/社零/固投/地产；11 月 PMI 49.4 弱复苏基数。基准「符合弱复苏」50%：数据弱→券商/地产政策博弈；数据稳→消费/AI+ 轮动。机会：弱数据+指数不破 2,280→低吸券商/地产，首批 ≤1/3。</div>
+      </div>
+      <div class="trig-item">
+        <div class="trig-top"><span class="tname">12 月 LPR</span><span class="tsize">12-21 09:15</span><span class="badge mid" style="margin-left:auto">中</span></div>
+        <div class="trig-note">CEWC「降准降息」后首个 LPR 窗口（12-20 周日顺延）。基准「持平」55%；5Y 下调 30%、双降 15%。仅在下调且地产不高开 &gt;2% 时做地产链低吸。</div>
+      </div>
+      <div class="trig-item">
+        <div class="trig-top"><span class="tname">中国 12 月制造业 PMI</span><span class="tsize">12-31 09:30</span><span class="badge mid" style="margin-left:auto">中</span></div>
+        <div class="trig-note">11 月 49.4 基数；CEWC 后第一个完整月。基准「49-50」50%；站上 50 且成交 ≥1.5 万亿→设备/材料低吸；&lt;49→防御。</div>
+      </div>
+    </div>
+
+    <p class="why" style="margin-top:10px"><b>待覆盖：</b>2027-01-08 美国 12 月非农、2027-01 FOMC（日期待官宣）——跨年外部变量，等官方日程确认后建节点，不预设日期。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>口径与缺口</h2></div>
+    <div class="gap">
+      <p style="margin:0 0 8px"><b>数据来源：</b>财联社电报（11-30 09:30 PMI、12-04 21:30 非农、12-10 03:00 FOMC、12-10 18:06 CEWC 通稿、12-10 21:30 CPI）；本地 K 线与广度（ledger/state_daily.jsonl，12-10 收盘）；节点库 risk/nodes.json（2026-12-10 21:40 更新）。</p>
+      <p style="margin:0 0 8px"><b>缺口：</b>12-15 经济数据、12-21 LPR、12-31 PMI 为惯例日期，待官网确认；CME FedWatch 仅 12-04 电报有值（加息 25bp 94.9%），11-28 节点未取到；LPR 无互换/一致预期入库。</p>
+      <p style="margin:0"><b>口径：</b>指数为收盘价，涨跌幅为当日；「涨停 60」为复盘口径（非 ST）；金额单位人民币；颜色红涨绿跌。</p>
+    </div>
+    <p class="disclaimer">本页为盘后风险节点推演，所有情景为条件判断，不构成投资建议。事件日期以官方公告为准；A 股 T+1、涨跌幅限制（主板 10%/创业板科创板 20%/北交所 30%/ST 5%）与停牌规则未在情景中逐条展开。数据缺失处已标注，未用假设值填充。</p>
+  </section>
+
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <a class="btn ghost" href="https://pinkling.github.io/dailyReport/" target="_blank" rel="noopener">日报站</a>
+    <button class="btn" id="copyBtn" type="button">复制 12-11 作战要点</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1900);
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  var COPY_TEXT = [
+    "【风险节点 · 12-11 作战要点】",
+    "指数：2,315-2,360，生死线 2,314.97（12-10 低点）",
+    "主判：CEWC 通稿落地 → 高开分化 45%；消费第 4-5 日兑现，AI+/券商接棒 30%，高开低走 25%",
+    "不追：消费高开 >2%（旅游/白酒/乳品已连涨 3-4 日）",
+    "低吸：创业板回踩 2,315-2,325 不破 + 成交 ≥1.5 万亿 → AI+/半导体设备，首批 ≤1/3",
+    "标的：中芯国际 688981（回踩 MA5）；沪电股份 002463（5 日线）",
+    "观察：中信证券 600030（券商，仅放量时）；保利发展 600048（地产，仅数据/LPR 博弈）",
+    "证伪：跌破 2,300 且 10:30 未收回；或成交 <1.4 万亿",
+    "后续：12-15 11 月数据 / 12-21 LPR / 12-31 PMI",
+    "—— 风险节点 2026-12-10 21:40"
+  ].join("\n");
+  var btn = document.getElementById("copyBtn");
+  btn.addEventListener("click", function(){
+    function done(){ btn.textContent = "已复制"; toast("作战要点已复制"); setTimeout(function(){ btn.textContent = "复制 12-11 作战要点"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(COPY_TEXT).then(done).catch(function(){
+        if (fallbackCopy(COPY_TEXT)) done(); else toast("复制失败，请长按选择文本");
+      });
+    } else {
+      if (fallbackCopy(COPY_TEXT)) done(); else toast("复制失败，请长按选择文本");
+    }
+  });
+})();
+</script>
+</body>
+</html>
