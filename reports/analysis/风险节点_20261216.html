@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>风险节点 · 1216：档 C 冰点后的跨年窗口（LPR / PMI / 元旦决策）</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#f43f5e,#f5a524);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  .hero{padding:22px 0 8px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.hot{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.08)}
+  .chip.blue{color:var(--blue);border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+  .chip.up{color:var(--up);border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08)}
+  .chip.ok{color:var(--down);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.08)}
+  h1{font-size:25px;line-height:1.3;margin:0 0 10px;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .lead b{color:var(--text)}
+  .callout{border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,rgba(245,165,36,.09),rgba(245,165,36,.02));
+    border-radius:var(--radius);padding:14px 14px 12px;margin:12px 0 4px}
+  .callout .tag{font-size:11px;color:var(--amber);letter-spacing:.6px;font-weight:700}
+  .callout p{margin:5px 0 0;font-size:14px;color:#f3e7cf}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center}
+  .stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;color:var(--dim);margin-top:1px}
+  section{margin-top:30px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 14px;flex-wrap:wrap}
+  .sec-h .no{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:-.2px;min-width:0}
+  .sec-h .sub{font-size:11px;color:var(--dim);margin-left:auto}
+  /* ---- 时间轴 ---- */
+  .tl{position:relative;margin:4px 0 6px;padding-left:22px}
+  .tl:before{content:"";position:absolute;left:6px;top:6px;bottom:14px;width:2px;
+    background:linear-gradient(180deg,rgba(245,165,36,.55),rgba(79,140,255,.35),rgba(107,116,136,.25));border-radius:2px}
+  .tl-item{position:relative;margin:0 0 14px}
+  .tl-item:before{content:"";position:absolute;left:-21px;top:16px;width:9px;height:9px;border-radius:50%;
+    background:var(--amber);box-shadow:0 0 0 3px rgba(245,165,36,.18)}
+  .tl-item.low:before{background:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.16)}
+  .tl-item.tbd:before{background:var(--dim);box-shadow:0 0 0 3px rgba(107,116,136,.14)}
+  .tl-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .tl-date .d{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+  .tl-date .n{font-size:10px;color:var(--bg);background:var(--amber);border-radius:999px;padding:1px 8px;font-weight:700}
+  .tl-date .n.b{background:var(--blue)}
+  .tl-date .n.g{background:var(--card2);color:var(--muted);border:1px solid var(--line);padding:0 7px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0}
+  .card.amber{border-color:rgba(245,165,36,.32)}
+  .card.blue{border-color:rgba(79,140,255,.3)}
+  .card-h{display:flex;align-items:flex-start;gap:10px}
+  .card-h .name{font-size:15.5px;font-weight:700;letter-spacing:-.2px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-left:auto;flex:none}
+  .badge.high{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .badge.mid{color:var(--muted);border-color:var(--line);background:var(--bg2)}
+  .badge.ok{color:var(--blue);border-color:rgba(79,140,255,.45);background:rgba(79,140,255,.1)}
+  .badge.part{color:var(--amber);border-color:rgba(245,165,36,.45);background:rgba(245,165,36,.1)}
+  .badge.bad{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .badge.neu{color:var(--muted);border-color:var(--line);background:var(--bg2)}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .prob{display:grid;gap:9px;margin:12px 0 0}
+  .prob-row{display:grid;grid-template-columns:1fr 40px;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .prob-bar{grid-column:1/3;height:7px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:-3px}
+  .prob-bar i{display:block;height:100%;border-radius:999px}
+  .p1 i{background:linear-gradient(90deg,#f5a524,#ff8a3d)}
+  .p2 i{background:linear-gradient(90deg,#4f8cff,#7aa6ff)}
+  .p3 i{background:linear-gradient(90deg,#6b7488,#8b94a8)}
+  .prob-row b{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+  .why{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .why b{color:var(--text)}
+  .band{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+  .stop{color:var(--down);font-variant-numeric:tabular-nums}
+  .t1{color:var(--up);font-variant-numeric:tabular-nums}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kv div{background:var(--card2);border-radius:10px;padding:8px 9px}
+  .kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span{display:block;font-size:10px;color:var(--dim)}
+  .acts{display:grid;gap:8px;margin-top:12px}
+  .act{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+  .act b{color:var(--amber)}
+  .act p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .mini h4{margin:0 0 5px;font-size:12px;color:var(--amber);letter-spacing:.3px}
+  .mini p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+  .mini p b{color:var(--text)}
+  /* 结算紧凑行 */
+  .sett{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:11px 12px;margin:8px 0}
+  .sett .s-date{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+  .sett .s-name{font-size:13px;flex:1;min-width:0;line-height:1.5}
+  .sett .s-note{font-size:11px;color:var(--dim);display:block;margin-top:2px}
+  .gap{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .gap b{color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--dim);line-height:1.7;margin:22px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,14,20,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .btn{flex:1;border:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;
+    color:#0b0e14;background:linear-gradient(135deg,#f5a524,#ff8a3d);cursor:pointer;
+    box-shadow:0 6px 18px rgba(245,165,36,.22);white-space:nowrap}
+  .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none;flex:.72;
+    text-align:center;text-decoration:none;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:#1d2537;color:var(--text);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:720px){h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">险</div>
+      <div><b>风险节点</b><span>1216 晚 · 2 结算 / 3 待跟踪</span></div>
+    </div>
+    <div class="date">2026-12-16<br>19:55 更新</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip up">创业板 2,359.21 +1.29%</span>
+      <span class="chip">上证 3,622.14 -0.15%</span>
+      <span class="chip blue">成交 1.402 万亿</span>
+      <span class="chip hot">情绪冰点修复中（12-15=27）</span>
+      <span class="chip">涨 1,416 / 跌 3,697</span>
+    </div>
+    <h1>指数稳、个股弱的<em>权重护盘</em>结构；<br>跨年三张牌：LPR · PMI · 元旦决策</h1>
+    <p class="lead">两笔旧账已结：CEWC <b>低开分化</b>（推演形态偏离）、11 月数据<b>低于预期</b>（固投 -8.9%/地产 -22.1% 恶化）。12-15 半导体 <b>+71.9 亿</b>回流全场第一、机器人 +68.6 亿——弱数据日资金选的是<b>筹码位置</b>，不是数据本身。</p>
+
+    <div class="callout">
+      <div class="tag">核心判断</div>
+      <p>档 C 冰点后的修复期+跨年资金面偏松=<b>下有托底、上无增量</b>。节前两周以减仓降集中度为主基调（清圣亚/劲旅、华正卖 200），唯一决策日是 <b>12-31（PMI 与过节双锚同日）</b>：量能 ≥1.5 万亿+情绪 &gt;45 才持股过节 ≤50%，否则持币只留底仓。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b style="color:var(--amber)">3</b><span>进行中</span></div>
+      <div class="stat"><b>16</b><span>已结算</span></div>
+      <div class="stat"><b style="color:var(--up)">5 天</b><span>最近节点 LPR</span></div>
+      <div class="stat"><b>3 部分 / 1 错</b><span>12 月结算胜率</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>未来时间轴：三张牌 + 两张待官宣</h2><span class="sub">按事件日排序</span></div>
+
+    <div class="tl">
+
+      <div class="tl-item">
+        <div class="tl-date"><span class="d">12-21（一）09:15</span><span class="n">5 天</span></div>
+        <div class="card blue">
+          <div class="card-h"><div class="name">12 月 LPR 报价</div><span class="badge mid">中</span></div>
+          <div class="meta">CEWC「降准降息」后首个窗口（12-20 周日顺延）· 1Y/5Y 是否下调</div>
+          <div class="prob">
+            <div class="prob-row"><span>持平</span><b>55%</b><div class="prob-bar p1"><i style="width:55%"></i></div></div>
+            <div class="prob-row"><span>5Y 下调 5-10bp</span><b>30%</b><div class="prob-bar p2"><i style="width:30%"></i></div></div>
+            <div class="prob-row"><span>1Y+5Y 双降</span><b>15%</b><div class="prob-bar p3"><i style="width:15%"></i></div></div>
+          </div>
+          <p class="why"><b>操作：</b>仅在 <b>5Y 下调 ≥5bp 且地产开盘不高于 +2%、成交 ≥1.4 万亿</b>时做地产链低吸（保利 600048 回踩不破前低，首批 ≤1/3）；持平=预期后移至 2027Q1，不追。<b>12-11 教训适用：</b>政策「确认信号」不是起点，先看开盘形态再动手。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date"><span class="d">12-31（四）09:30</span><span class="n">15 天</span></div>
+        <div class="card amber">
+          <div class="card-h"><div class="name">12 月 PMI + 元旦过节决策（双锚同日）</div><span class="badge high">高</span></div>
+          <div class="meta">节前最后交易日 = 月内事件密度峰值 · PMI 落地后按双锚定过节仓位</div>
+          <div class="prob">
+            <div class="prob-row"><span>PMI 49-50 弱复苏延续</span><b>50%</b><div class="prob-bar p1"><i style="width:50%"></i></div></div>
+            <div class="prob-row"><span>站上 50（复苏确认）</span><b>25%</b><div class="prob-bar p2"><i style="width:25%"></i></div></div>
+            <div class="prob-row"><span>明显走弱 &lt;49</span><b>25%</b><div class="prob-bar p3"><i style="width:25%"></i></div></div>
+          </div>
+          <div class="acts">
+            <div class="act"><b>持股过节档</b>：量能 ≥1.5 万亿 + 情绪 &gt;45 → 总仓 ≤50%，限资金回流方向（半导体/机器人）回踩低吸</div>
+            <div class="act"><b>轻仓双锚档</b>：量能 1.3-1.5 万亿 + 情绪 40-45 → 维持 ≤30%</div>
+            <div class="act"><b>持币过节档</b>：量能 &lt;1.3 万亿 + 情绪 &lt;40 → 只留底仓+ETF（511990 停泊）</div>
+          </div>
+          <p class="why"><b>证伪：</b>PMI &lt;49 且创业板破 2,289.03 → 双重利空共振，强制持币档；站上 50 但成交 &lt;1.4 万亿=假修复不动仓。<b>PMI ≥50 激活：</b>设备/材料低吸（688981 中芯回踩 MA5），首批 ≤1/3。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date"><span class="d">2027-01-01（五）</span><span class="n">16 天</span><span class="g">新增节点</span></div>
+        <div class="card blue">
+          <div class="card-h"><div class="name">元旦假期（跨年决策窗）</div><span class="badge high">高</span></div>
+          <div class="meta">休市仅 1/1 一天（连周末 3 天）· 1-04（周一）复市 · 假期外围累积风险有限</div>
+          <div class="prob">
+            <div class="prob-row"><span>节前缩量横盘（无惊无喜）</span><b>50%</b><div class="prob-bar p1"><i style="width:50%"></i></div></div>
+            <div class="prob-row"><span>节前修复反弹（情绪回升）</span><b>30%</b><div class="prob-bar p2"><i style="width:30%"></i></div></div>
+            <div class="prob-row"><span>节前再度下杀（二次探底）</span><b>20%</b><div class="prob-bar p3"><i style="width:20%"></i></div></div>
+          </div>
+          <div class="mini-grid">
+            <div class="mini"><h4>机构</h4><p>跨年排名收尾：防御底仓不动、节前不新开重仓；反弹档上调一档限<b>半导体/机器人</b>回流方向。证伪：反弹两日成交再破 1.3 万亿。</p></div>
+            <div class="mini"><h4>大资金</h4><p>锁排名不追绝对收益：只做低位首板+回流主线低吸，高位 3 板以上全部只观察。</p></div>
+            <div class="mini"><h4>散户</h4><p>情绪 27 冰点后两极拉锯：割肉盘 vs 抄底盘；「持股过节」叙事被渲染时作反指标。</p></div>
+            <div class="mini"><h4>综合</h4><p>基准横盘 50%；下有托底（跨年资金面偏松）、上无增量；1 月「降准降息」预期是节后开盘第一变量。</p></div>
+          </div>
+          <p class="why"><b>节前基调（12-16-12-29）：</b>档 C 纪律优先——总仓向 ≤20% 收缩、先清圣亚/劲旅、华正卖 200，不做新开重仓；1/3 晚产出 1/4 复市竞价预案。</p>
+        </div>
+      </div>
+
+      <div class="tl-item tbd">
+        <div class="tl-date"><span class="d">2027-01 中旬</span><span class="g">日期待官宣</span></div>
+        <div class="card">
+          <div class="card-h"><div class="name">1 月 FOMC + 12 月非农/CPI</div><span class="badge neu">待覆盖</span></div>
+          <div class="meta">12 月加息 25bp（4.00-4.25%）后 2027 年首次会议；大摩预计 2027 年 1/3/4 月三次加息、瑞银预计 1/3 月各一次</div>
+          <p class="why">维持 1210 口径：<b>等官方日程确认后建节点，不预设日期</b>。跨年外部变量=利率压制未解除（点阵图 2027 年底中值 4.625%、+50bp）。</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>本笔结算：CEWC 定价（12-11）</h2><span class="sub">形态偏离 · 评级 中</span></div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><span class="name">中央经济工作会议通稿落地</span><span class="code" style="font-size:11px;color:var(--dim);margin-left:6px">12-11 09:30 定价</span></div>
+        <span class="badge neu">中</span>
+      </div>
+      <div class="meta">推演「高开分化」→ 实际低开探底回升，三分支均未完全命中（outcome 记「其他」）</div>
+      <div class="kv">
+        <div><b class="stop">-0.96%</b><span>创业板收 2,316.96</span></div>
+        <div><b class="band">2,314.97 守住</b><span>生死线（收盘位置 69.3%）</span></div>
+        <div><b>1.712 万亿</b><span>成交（+2.9%，未达 1.8 万亿）</span></div>
+      </div>
+      <p class="why"><b>实际：</b>美股期指 -1.3% 传导 → A 股低开，创业板探底回升收 -0.96%；涨停 61/炸板率 19.7%（较 12-10 的 31.8% 改善）、中位 +1.99%=指数弱、个股修复的分化日。<b>对了一半：</b>「消费兑现」成立（旅游酒店资金 -6.43 亿、第 5 日退潮确认）；<b>落空：</b>「AI+/券商接棒」未发生——科技资金 -106 亿、华为四票两日下杀（拓维 -10.00/华胜 -8.95）。低吸条款「回踩 2,315-2,325 不破」成立但「半导体红盘率 ≥50%」未确认→按纪律不执行（正确保守）。<b>教训：隔夜外盘冲击会直接改写开盘形态，「高开分化/高开低走」类分支必须以外盘复盘为准再定形态词。</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>本笔结算：11 月经济数据（12-15）</h2><span class="sub">低于预期 · 评级 部分对</span></div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><span class="name">中国 11 月经济数据</span><span class="code" style="font-size:11px;color:var(--dim);margin-left:6px">12-15 10:00 统计局</span></div>
+        <span class="badge part">部分对</span>
+      </div>
+      <div class="meta">「低于预期」分支（30%）兑现：固投/地产两大拖累项降幅走阔</div>
+      <div class="kv">
+        <div><b class="stop">-8.9%</b><span>固投 1-11 月（前值 -8.1%）</span></div>
+        <div><b class="stop">-22.1%</b><span>地产开发投资</span></div>
+        <div><b class="band">+0.5%</b><span>11 月社零（近零增长）</span></div>
+      </div>
+      <p class="why"><b>实际：</b>工业增加值 +4.6%（稳）、社零 +0.5%（比 10 月 +0.4% 仅微升）、固投 -8.9% 走阔、地产 -22.1%（销售面积 -14.6%）、失业率 5.1% 持平；70 城一线新房环比 +0.1% 转涨。<b>盘面：</b>指数平稳（创业板 +0.28%）但个股极端分化——情绪 27（暴跌 27 点）、跌停 43 反超涨停 41、成交 0.83 倍、消费跌停潮；资金反而回流成长：半导体 +71.91 亿第一、机器人 +68.62 亿，档 B→C 降档。<b>落空：</b>「数据弱→券商/地产政策博弈」未发生（falsified_by 成立）；与 11 月 PMI 教训同构——政策底环境下弱数据不触发防御/政策博弈映射。<b>教训：三分支只覆盖数据强弱，未覆盖「资金选择」——弱数据的次日结构由筹码位置（超跌半导体 vs 高位消费）决定，而非数据本身。</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>12 月账本：五笔结算一览</h2><span class="sub">结论按事件当日/首个交易日</span></div>
+
+    <div class="sett"><span class="s-date">11-30</span><div class="s-name">11 月制造业 PMI 49.4<span class="s-note">弱复苏分支兑现，但「结构市」错——政策底强度盖过弱数据，走普涨</span></div><span class="badge part">部分对</span></div>
+    <div class="sett"><span class="s-date">12-04</span><div class="s-name">美国 11 月非农 -0.6 万<span class="s-note">弱分支兑现（25%），但「降息→回补成长」映射错——本轮仍在加息周期</span></div><span class="badge part">部分对</span></div>
+    <div class="sett"><span class="s-date">12-10</span><div class="s-name">美联储 12 月 FOMC 加息 25bp<span class="s-note">三情景全落空——market_pricing 停留在 11-28 旧判断，会前未重取 CME</span></div><span class="badge bad">错</span></div>
+    <div class="sett"><span class="s-date">12-11</span><div class="s-name">CEWC 通稿定价<span class="s-note">消费兑现对、AI+ 接棒落空；形态被美股期指 -1.3% 改写为低开</span></div><span class="badge neu">中</span></div>
+    <div class="sett"><span class="s-date">12-15</span><div class="s-name">11 月经济数据<span class="s-note">低于预期档兑现；弱数据次日资金选筹码位置不选数据</span></div><span class="badge part">部分对</span></div>
+
+    <p class="why" style="margin-top:12px"><b>累计教训三条：</b>①议息节点会前 3 日必须重取 CME（12-10 错）；②跨市场映射先复核当期货币政策方向（12-04 错）；③事件类节点的形态词由隔夜外盘定（12-11 中）、资金选择由筹码位置定（12-15 部分）。</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>市况背景：冰点后的两日结构</h2><span class="sub">ledger/state_daily 复算</span></div>
+    <div class="gap">
+      <p style="margin:0 0 8px"><b>12-15（数据日）：</b>上证 3,627.56（-0.14%）/创业板 2,329.16（+0.28%）；情绪 <b>27 冰点</b>（54→27，七项三项归零）；跌停 <b class="stop">43</b> 反超涨停 41；成交 1.351 万亿（0.83 倍）；消费跌停潮、电力第 2 日证伪；半导体 +71.91 亿回流第一、机器人 +68.62 亿；档 B→C 降档（总仓 ≤20%、只做右侧）。</p>
+      <p style="margin:0"><b>12-16（本页更新日）：</b>上证 3,622.14（-0.15%）/创业板 2,359.21（+1.29%，站回 MA20）但涨 1,416/跌 3,697（中位 -0.87%）、行业红盘率 18.1%、拥挤度 83 分位=<b>指数稳、个股弱的权重护盘结构</b>；成交 1.402 万亿（连续低量）。跨年窗口的下有托底、上无增量即由此而来。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">06</span><h2>口径与缺口</h2></div>
+    <div class="gap">
+      <p style="margin:0 0 8px"><b>数据来源：</b>财联社电报（12-15 10:00 统计局数据，加红电报）；本地 K 线与广度（ledger/state_daily.jsonl，12-16 收盘；cache.db 指数收盘）；节点库 risk/nodes.json（2026-12-16 19:50 更新，2 结算+1 新增）。</p>
+      <p style="margin:0 0 8px"><b>缺口：</b>12-21 LPR、12-31 PMI、2027-01 FOMC 均为惯例日期，待官网确认；CME FedWatch 仅 12-04 电报有值（加息 25bp 94.9%），12 月点阵图 2027 年底中值 4.625% 为 12-10 落地值；LPR 无互换/一致预期入库；12-16 情绪指数待盘后日报复核（本页未引用）。</p>
+      <p style="margin:0"><b>口径：</b>指数为收盘价，涨跌幅为当日（pct_chg 空值按收盘价手算）；「涨停/跌停」为复盘口径（非 ST）；金额单位人民币；颜色红涨绿跌。</p>
+    </div>
+    <p class="disclaimer">本页为盘后风险节点推演，所有情景为条件判断，不构成投资建议。事件日期以官方公告为准；A 股 T+1、涨跌幅限制（主板 10%/创业板科创板 20%/北交所 30%/ST 5%）与停牌规则未在情景中逐条展开。数据缺失处已标注，未用假设值填充。</p>
+  </section>
+
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <a class="btn ghost" href="https://pinkling.github.io/dailyReport/" target="_blank" rel="noopener">日报站</a>
+    <button class="btn" id="copyBtn" type="button">复制跨年作战要点</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1900);
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  var COPY_TEXT = [
+    "【风险节点 · 跨年作战要点】",
+    "基调：档 C 冰点修复期，节前两周（12-16~29）总仓向 ≤20% 收缩，先清圣亚/劲旅、华正卖 200，不做新开重仓",
+    "12-21 LPR：基准持平 55%；仅 5Y 下调 ≥5bp 且地产不高开 >2%、成交 ≥1.4 万亿时做地产链低吸（保利 600048 回踩不破前低，首批 ≤1/3）",
+    "12-31 双锚（PMI+过节决策同日）：",
+    "  持股过节档：量能 ≥1.5 万亿 + 情绪 >45 → 总仓 ≤50%，限半导体/机器人回流方向回踩低吸",
+    "  轻仓双锚档：量能 1.3-1.5 万亿 + 情绪 40-45 → 维持 ≤30%",
+    "  持币过节档：量能 <1.3 万亿 + 情绪 <40 → 只留底仓+ETF（511990 停泊）",
+    "  证伪：PMI <49 且创业板破 2,289.03 → 强制持币档",
+    "元旦：休市仅 1/1 一天，1/4 复市；1/3 晚产出竞价预案",
+    "方向锚：半导体（12-15 净流入 +71.9 亿第一）/机器人（+68.6 亿）=资金回流方向；消费=第 5 日退潮不接",
+    "—— 风险节点 2026-12-16 19:55"
+  ].join("\n");
+  var btn = document.getElementById("copyBtn");
+  btn.addEventListener("click", function(){
+    function done(){ btn.textContent = "已复制"; toast("跨年作战要点已复制"); setTimeout(function(){ btn.textContent = "复制跨年作战要点"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(COPY_TEXT).then(done).catch(function(){
+        if (fallbackCopy(COPY_TEXT)) done(); else toast("复制失败，请长按选择文本");
+      });
+    } else {
+      if (fallbackCopy(COPY_TEXT)) done(); else toast("复制失败，请长按选择文本");
+    }
+  });
+})();
+</script>
+</body>
+</html>
