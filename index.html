@@ -65,6 +65,7 @@
   .pill.picks{background:#f472b6;color:#2a0616}
   .pill.scan{background:#10b981;color:#04291a}
   .pill.analysis{background:#f97316;color:#2a1200}
+  .pill.smart{background:#a78bfa;color:#160b2e}
   .pill.kb{background:#818cf8;color:#10132a}
   .pill.ai{background:#38bdf8;color:#04121f}
   .ai-desc{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.6}
@@ -99,6 +100,7 @@
   <div class="tabs">
     <div class="tab active" data-type="home">🏠 首页</div>
     <div class="tab" data-type="strategy">📈 策略</div>
+    <div class="tab" data-type="smart">🧠 智能日报</div>
     <div class="tab" data-type="review">🖥️ 复盘</div>
     <div class="tab" data-type="sector">🧭 板块</div>
     <div class="tab" data-type="scan">🔬 景气</div>
@@ -114,6 +116,7 @@
 
 <script>
 const REPORTS = [
+  {type:"smart", date:"20261221", time:"23:27", gen:"2026-12-19 23:27", target:"1221", title:"AI 智能解读日报 · 20261221（目标 1221）｜防守优先：V3 闸门未过，先处理持仓风险", path:"reports/smart/20261221_pm.html"},
   {type:"analysis", date:"20261219", time:"22:59", gen:"2026-12-19 22:59", title:"AIZ专家选股 · V3 选股逻辑直接回测（2016-2026）", path:"reports/analysis/回测复盘_AIZ专家选股V3直接回测_2016-2026.html"},
   {type:"analysis", date:"20261219", time:"20:18", gen:"2026-12-19 20:18", title:"策略日报 1218 · V6.3 重跑版（12-18 盘前资料 · 博弈论/⑦F ZCode/⑦G AIZ/黑石碑）", path:"reports/analysis/策略日报_20261218_目标1218_v63.html"},
   {type:"analysis", date:"20261219", time:"20:18", gen:"2026-12-19 20:18", title:"AIZ专家选股 · 1221 预览（ZCode V3 趋势突破·深复盘）", path:"reports/analysis/AIZ专家选股_1221_预览.html"},
@@ -398,8 +401,8 @@ const listEl = document.getElementById("list");
 const tabs = document.querySelectorAll(".tab");
 const MAX_HISTORY = 10;
 
-const T_NAME = {strategy:"策略",review:"复盘",sector:"板块",picks:"选股",scan:"景气",analysis:"分析",kb:"知识库"};
-const T_ICON = {strategy:"📈",review:"🖥️",sector:"🧭",picks:"🎯",scan:"🔬",analysis:"📑",kb:"📚"};
+const T_NAME = {strategy:"策略",smart:"智能",review:"复盘",sector:"板块",picks:"选股",scan:"景气",analysis:"分析",kb:"知识库"};
+const T_ICON = {strategy:"📈",smart:"🧠",review:"🖥️",sector:"🧭",picks:"🎯",scan:"🔬",analysis:"📑",kb:"📚"};
 
 // 报告卡片构造器（顶层作用域：render 与 renderAll 共用）
 const card = r => `
@@ -452,15 +455,20 @@ function rowItem(r){
 
 function renderHome(){
   const of = t => REPORTS.filter(r=>r.type===t).sort(byNewest);
-  const st = of("strategy"), rv = of("review");
+  const st = of("strategy"), rv = of("review"), sm = of("smart");
   const sec = of("sector"), pk = of("picks"), sc = of("scan"), an = of("analysis");
   // 「最近」= 非固定产物：排除 日报/复盘/板块/景气/知识库，以及 周报/模拟交易/推荐跟踪
-  const SKIP_TYPE = new Set(["strategy","review","sector","scan","kb"]);
+  const SKIP_TYPE = new Set(["strategy","smart","review","sector","scan","kb"]);
   const SKIP_TITLE = /周报|模拟交易|推荐跟踪/;
   const recent = REPORTS
     .filter(r=>!SKIP_TYPE.has(r.type) && !SKIP_TITLE.test(r.title))
     .sort(byNewest);
   let h = "";
+
+  h += `<div class="hsec">
+    <div class="hsec-h"><b>🧠 AI 智能解读</b><span class="go" data-go="smart">智能日报 ${sm.length} 条 ›</span></div>
+    ${sm[0]?bigCard(sm[0]):'<div class="empty">暂无 AI 智能日报（发「跑智能日报」生成）</div>'}
+  </div>`;
 
   h += `<div class="hsec">
     <div class="hsec-h"><b>📌 今日必看</b><span class="go" data-go="strategy">策略 ${st.length} 条 ›</span></div>
@@ -526,7 +534,7 @@ function render(){
 
 // 🗂 汇总：REPORTS 全量平铺（分类 chips + 标题搜索，纯前端过滤不重排 DOM）
 function renderAll(){
-  const labels={strategy:"策略",review:"复盘",sector:"板块",scan:"景气",picks:"选股",analysis:"分析",kb:"知识库"};
+  const labels={strategy:"策略",smart:"智能",review:"复盘",sector:"板块",scan:"景气",picks:"选股",analysis:"分析",kb:"知识库"};
   const items=REPORTS.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.time||"").localeCompare(a.time||""));
   let html=`<div class="chips"><span class="chip on" data-k="all">全部</span>`
     +Object.keys(labels).map(k=>`<span class="chip" data-k="${k}">${labels[k]}</span>`).join("")+`</div>`;
