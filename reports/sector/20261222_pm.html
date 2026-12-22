@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>景气排查 · 20261222 · 增强板块与四桶结论</title>
+<style>
+:root{
+  --paper:#F3EFE4; --ink:#141414; --red:#E23A2E; --blue:#1D4DB4; --yellow:#F5C400;
+  --gray:#6E6A60; --hair:rgba(20,20,20,.16); --green:#1F8A4C;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:#141414}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.52}
+.wrap{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+@media(max-width:486px){.wrap{border-left:0;border-right:0}}
+.hero{background:var(--ink);color:var(--paper);padding:20px 18px 20px;border-bottom:3px solid var(--ink)}
+.hero-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.22em;font-weight:700;color:#BDB8AC}
+.hero-shapes{display:flex;align-items:flex-end;gap:10px;margin:16px 0 12px}
+.sh-circle{width:42px;height:42px;border-radius:50%;background:var(--red)}
+.sh-square{width:36px;height:36px;background:var(--blue)}
+.sh-tri{width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-bottom:36px solid var(--yellow)}
+.hero h1{font-size:34px;font-weight:900;letter-spacing:3px;line-height:1.12;margin:2px 0 8px}
+.hero-sub{font-size:12px;color:#BDB8AC;letter-spacing:.06em}
+.dist{display:flex;height:10px;margin:14px 0 0;gap:4px}
+.dist i{display:block;height:100%}
+.d1{flex:2;background:var(--red)}.d2{flex:2;background:var(--blue)}.d3{flex:3;background:var(--yellow)}.d4{flex:2;background:#fff}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 4px}
+.lg{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;padding:8px 10px;border:2.5px solid var(--ink);letter-spacing:.03em}
+.lg-red{background:var(--red);color:#fff}
+.lg-blue{background:var(--blue);color:#fff}
+.lg-yel{background:var(--yellow);color:var(--ink)}
+.lg-out{background:#fff;color:var(--ink)}
+.lg small{font-weight:700;opacity:.85;font-size:10.5px}
+.sec-title{display:flex;align-items:center;gap:10px;padding:16px 14px 8px}
+.sec-title .bar{width:26px;height:12px;background:var(--ink)}
+.sec-title h2{font-size:17px;font-weight:900;letter-spacing:.14em}
+.board{padding:0 14px 6px}
+.b-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:2px solid var(--ink);text-decoration:none;color:inherit}
+.b-row:first-of-type{border-top:2px solid var(--ink)}
+.b-num{width:30px;height:30px;flex:0 0 30px;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.b-num.red{background:var(--red);color:#fff}.b-num.blue{background:var(--blue);color:#fff}.b-num.yel{background:var(--yellow);color:var(--ink)}.b-num.out{background:#fff;color:var(--ink)}
+.b-main{flex:1;min-width:0}
+.b-name{font-size:14.5px;font-weight:800}
+.b-lead{display:block;font-size:11.5px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:4px 7px;border:2px solid var(--ink)}
+.b-chip.red{background:var(--red);color:#fff}.b-chip.blue{background:var(--blue);color:#fff}.b-chip.yel{background:var(--yellow);color:var(--ink)}.b-chip.out{background:#fff;color:var(--ink)}
+.cards{padding:14px 14px 6px}
+.card{border:3px solid var(--ink);background:var(--paper);margin-bottom:18px;box-shadow:5px 5px 0 var(--ink);scroll-margin-top:10px}
+.c-head{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:3px solid var(--ink);background:#fff}
+.c-num{width:44px;height:44px;flex:0 0 44px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.c-num.red{background:var(--red);color:#fff}.c-num.blue{background:var(--blue);color:#fff}.c-num.yel{background:var(--yellow);color:var(--ink)}.c-num.out{background:var(--paper);color:var(--ink)}
+.c-title{flex:1;min-width:0}
+.c-title h3{font-size:18px;font-weight:900;letter-spacing:.03em;line-height:1.2}
+.c-title .st{font-size:10.5px;color:var(--gray);margin-top:2px;letter-spacing:.04em}
+.c-verdict{flex:0 0 auto;font-size:11.5px;font-weight:900;padding:6px 8px;border:2.5px solid var(--ink);letter-spacing:.05em}
+.c-verdict.red{background:var(--red);color:#fff}.c-verdict.blue{background:var(--blue);color:#fff}.c-verdict.yel{background:var(--yellow);color:var(--ink)}.c-verdict.out{background:#fff;color:var(--ink)}
+.c-line{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--hair)}
+.c-line b{font-weight:800}
+.t{padding:10px 12px;border-bottom:1px solid var(--hair)}
+.t:last-of-type{border-bottom:0}
+.t-main{display:flex;align-items:baseline;gap:7px}
+.t-name{font-size:15.5px;font-weight:900}
+.t-code{font-size:10.5px;color:var(--gray);letter-spacing:.06em}
+.t-tier{margin-left:auto;font-size:10px;font-weight:800;padding:2px 6px;border:2px solid var(--ink);flex:0 0 auto}
+.t-tier.red{background:var(--red);color:#fff}
+.t-tier.blue{background:var(--blue);color:#fff}
+.t-tier.yel{background:var(--yellow);color:var(--ink)}
+.t-tier.watch{background:transparent;color:var(--ink)}
+.t-act{font-size:12.5px;margin-top:3px;font-weight:700}
+.t-risk{font-weight:500;color:var(--gray)}
+.c-dur{padding:7px 12px;font-size:11.5px;font-weight:800;border-bottom:1px solid var(--hair);background:rgba(245,196,0,.16)}
+.c-foot{background:var(--ink);color:#EDE9DE;padding:10px 12px;font-size:11.5px}
+.c-foot .row{display:flex;gap:6px}
+.c-foot .row+.row{margin-top:5px}
+.c-foot .k{flex:0 0 30px;font-weight:900;letter-spacing:.06em}
+.c-foot .k.g{color:var(--yellow)}
+.c-foot .k.b{color:#FF9A8F}
+.c-foot .v{flex:1}
+.c-foot .v li{list-style:none}
+.c-foot .v li+li{margin-top:2px}
+.c-foot .v li::before{content:"· ";color:#8F8A7E}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 14px 0}
+.mood .mi{border:2.5px solid var(--ink);padding:8px 10px;font-size:12px;font-weight:800;background:#fff}
+.mood .mi small{display:block;font-weight:700;font-size:10.5px;color:var(--gray);margin-top:2px}
+.statebar{margin:8px 14px 0;border:2.5px solid var(--ink);background:#fff;padding:7px 10px;font-size:11.5px;font-weight:800;line-height:1.5}
+.statebar b{color:var(--red);letter-spacing:.08em}
+/* 前十板块景气榜（V3.0h）——热度分+趋势四态+持续期一行一块 */
+.top10{margin:10px 14px 0;border:3px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.top10 .t10-cap{padding:7px 10px;font-size:10px;font-weight:700;color:var(--gray);border-bottom:2px solid var(--ink);background:var(--paper);letter-spacing:.04em}
+.top10 .t10-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--hair);font-size:12px}
+.top10 .t10-row:last-child{border-bottom:0}
+.top10 .t10-rk{flex:0 0 18px;font-weight:900;color:var(--gray);font-size:11px}
+.top10 .t10-name{flex:1;min-width:0;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top10 .t10-heat{flex:0 0 34px;text-align:center;font-weight:900;font-size:12px;border:2px solid var(--ink);padding:1px 0;color:var(--ink)}
+.top10 .t10-trend{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:2px 6px;border:2px solid var(--ink);white-space:nowrap}
+.top10 .t10-trend.up{background:var(--red);color:#fff;border-color:var(--red)}
+.top10 .t10-trend.strong{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+.top10 .t10-trend.down{background:var(--green);color:#fff;border-color:var(--green)}
+.top10 .t10-trend.steady{background:#fff;color:var(--gray)}
+.top10 .t10-dur{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#B8860B;white-space:nowrap}
+.exp{border:3px solid var(--ink);background:#fff;margin:0 14px 18px;box-shadow:5px 5px 0 var(--ink)}
+.exp .ex-h{padding:9px 12px;border-bottom:2px solid var(--ink);font-size:12px;font-weight:900;letter-spacing:.08em;background:var(--paper)}
+.exp .ex-r{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--hair);font-size:11.5px}
+.exp .ex-r:last-child{border-bottom:0}
+.exp .ex-n{flex:0 0 52px;font-weight:900}
+.exp .ex-q{flex:1;color:#3E3B34}
+.exp .ex-q em{font-style:normal;font-weight:800}
+.foot{margin:8px 14px 0;border:3px solid var(--ink);background:#fff;padding:12px 12px 14px}
+.foot .fh{display:flex;gap:8px;align-items:center;font-weight:900;font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+.foot .fh i{display:block;width:18px;height:10px;background:var(--blue)}
+.foot p{font-size:11px;color:#3E3B34;line-height:1.75}
+.foot p+p{margin-top:6px}
+.foot .src{color:var(--gray);font-size:10.5px;margin-top:8px;border-top:1px solid var(--hair);padding-top:8px}
+.copybar{margin:18px 14px 8px;border:2.5px solid var(--ink);background:#fff;padding:12px 12px 10px}
+.cb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13.5px;font-weight:900;letter-spacing:.02em}
+.cb-n{font-size:11.5px;font-weight:800;color:var(--red);letter-spacing:.04em}
+.btn-copy{margin-top:10px;width:100%;border:2.5px solid var(--ink);background:var(--yellow);color:var(--ink);font-size:14px;font-weight:900;letter-spacing:.06em;padding:11px 12px;cursor:pointer;font-family:inherit;box-shadow:4px 4px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.btn-copy:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.cb-codes{margin-top:10px;padding:9px 10px;border:1.5px dashed var(--hair);font-family:Consolas,Menlo,monospace;font-size:11.5px;line-height:1.75;color:var(--gray);word-break:normal;overflow-wrap:anywhere;max-height:96px;overflow:auto;user-select:all;-webkit-user-select:all}
+.cb-tip{margin-top:8px;font-size:11px;color:var(--gray);letter-spacing:.02em}
+@media(max-width:486px){.copybar{margin:14px 10px 8px}}
+
+.endshapes{display:flex;gap:8px;justify-content:center;align-items:flex-end;padding:20px 0 26px}
+/* 长文段落（结论/预案/清单/风险）——V3.0g 新增，承接 conclusion/plan/consider/avoid/risks */
+.prose{margin:8px 14px 0;border:3px solid var(--ink);background:#fff;padding:12px 12px 14px}
+.prose .ph{display:flex;gap:8px;align-items:center;font-weight:900;font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+.prose .ph i{display:block;width:18px;height:10px;background:var(--red)}
+.prose p{font-size:12px;color:#2B2924;line-height:1.78}
+.prose p+p{margin-top:7px}
+.prose .pt{font-weight:900;font-size:12.5px;display:block;margin-bottom:3px}
+.prose ol,.prose ul{margin:0;padding-left:18px}
+.prose li{font-size:12px;line-height:1.72;color:#2B2924;margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 14px 0}
+.two .box{border:3px solid var(--ink);background:#fff;padding:10px 10px 12px}
+.two .box.b2{border-color:var(--blue)}
+.two .bh{font-weight:900;font-size:12px;margin-bottom:6px;padding-bottom:5px;border-bottom:2px solid var(--ink)}
+.two .box.b2 .bh{border-bottom-color:var(--blue);color:var(--blue)}
+.two li{font-size:11.5px;line-height:1.6;margin:4px 0;color:#2B2924}
+.riskbox{margin:8px 14px 0;border:3px solid var(--ink);background:#fff;padding:12px}
+.riskbox .rl{display:flex;gap:8px;font-size:11.5px;line-height:1.65;padding:5px 0;border-bottom:1px dashed var(--hair)}
+.riskbox .rl:last-child{border-bottom:0}
+.riskbox .lv{flex:0 0 30px;font-weight:900}
+.riskbox .lv.h{color:var(--red)}.riskbox .lv.m{color:#B8860B}
+b.up{color:var(--red);font-weight:800}
+b.dn{color:var(--green);font-weight:800}
+b.amt{font-weight:800}
+.endshapes .c{width:20px;height:20px;border-radius:50%;background:var(--red)}
+.endshapes .s{width:16px;height:16px;background:var(--blue)}
+.endshapes .t{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:17px solid var(--yellow)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top"><span>SECTOR SCAN · JINGQI</span><span>2026-12-22 TUE</span></div>
+    <div class="hero-shapes"><span class="sh-circle"></span><span class="sh-square"></span><span class="sh-tri"></span></div>
+    <h1>景气排查</h1>
+    <div class="hero-sub">景气排查 · 1222（10 日矩阵 up 4 / strong 6 / steady 21 / down 19 · 50 板块） · 数据基准 12-22 收盘 · 条件触发式 · T+1 结算口径</div>
+    <div class="dist"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></div>
+  </header>
+
+  <div class="legend">
+    <span class="lg lg-red">桶① 可入主推 <small>×0</small></span>
+    <span class="lg lg-blue">桶② 稳健低吸 <small>×4</small></span>
+    <span class="lg lg-yel">桶③ 谨慎博弈 <small>×5</small></span>
+    <span class="lg lg-out">桶④ 出列 <small>×3</small></span>
+  </div>
+
+  <div class="mood">
+    <span class="mi">情绪 36<small>偏冷 · 涨停 36／跌停 27</small></span>
+    <span class="mi">晋级率 36.4%<small>4/11 · 高度 4 板</small></span>
+    <span class="mi">炸板率 43.8%<small>28 只炸板</small></span>
+    <span class="mi">量能 1.4337 万亿<small>+5.44% 放量下跌</small></span>
+  </div>
+
+  <div class="statebar"><b>STATE</b> 创业板 2284.84（20日 -2.97%）｜量能分位 25.0｜板块扩散 14.1%｜拥挤度 55.0</div>
+
+  <div class="sec-title"><span class="bar" style="background:var(--red)"></span><h2>前十板块景气榜</h2></div>
+  <div class="top10">
+    <div class="t10-cap">近10日板块景气排行 · 今日热度分 0-10（0.6×当日涨幅+0.4×五日动量·量价口径非基本面）· 趋势四态 · ⏳持续期预估（宁短勿长）</div>
+    <div class="t10-row"><span class="t10-rk">1</span><span class="t10-name">钼</span><span class="t10-heat" style="background:var(--red);color:#fff">10.0</span><span class="t10-trend strong">🔥 高位</span></div>
+    <div class="t10-row"><span class="t10-rk">2</span><span class="t10-name">磁性材料</span><span class="t10-heat" style="background:var(--red);color:#fff">9.87</span><span class="t10-trend strong">🔥 高位</span></div>
+    <div class="t10-row"><span class="t10-rk">3</span><span class="t10-name">稀土</span><span class="t10-heat" style="background:var(--red);color:#fff">9.75</span><span class="t10-trend up">📈 增强</span></div>
+    <div class="t10-row"><span class="t10-rk">4</span><span class="t10-name">医疗研发外包</span><span class="t10-heat" style="background:var(--red);color:#fff">9.62</span><span class="t10-trend up">📈 增强</span></div>
+    <div class="t10-row"><span class="t10-rk">5</span><span class="t10-name">房地产服务</span><span class="t10-heat" style="background:var(--red);color:#fff">9.49</span><span class="t10-trend steady">→ 平稳</span></div>
+    <div class="t10-row"><span class="t10-rk">6</span><span class="t10-name">股份制银行</span><span class="t10-heat" style="background:var(--red);color:#fff">9.37</span><span class="t10-trend steady">→ 平稳</span></div>
+    <div class="t10-row"><span class="t10-rk">7</span><span class="t10-name">安防设备</span><span class="t10-heat" style="background:var(--red);color:#fff">9.24</span><span class="t10-trend steady">→ 平稳</span></div>
+    <div class="t10-row"><span class="t10-rk">8</span><span class="t10-name">种子生产</span><span class="t10-heat" style="background:var(--red);color:#fff">9.11</span><span class="t10-trend steady">→ 平稳</span></div>
+    <div class="t10-row"><span class="t10-rk">9</span><span class="t10-name">水产饲料</span><span class="t10-heat" style="background:var(--red);color:#fff">8.99</span><span class="t10-trend steady">→ 平稳</span></div>
+    <div class="t10-row"><span class="t10-rk">10</span><span class="t10-name">食品加工制造</span><span class="t10-heat" style="background:var(--red);color:#fff">8.86</span><span class="t10-trend down">🌊 退潮</span></div>
+  </div>
+
+  <div class="sec-title"><span class="bar"></span><h2>结论总览</h2></div>
+  <nav class="board">
+    <a class="b-row" href="#s1"><span class="b-num blue">01</span><span class="b-main"><span class="b-name">稀土/磁材 · 发酵中 · 桶②2</span><br><span class="b-lead">北方稀土 · 34.98（+4.89%）</span></span><span class="b-chip blue">稳健低吸</span></a>
+    <a class="b-row" href="#s2"><span class="b-num blue">02</span><span class="b-main"><span class="b-name">银行/白酒 · 资金承接 · 桶②2</span><br><span class="b-lead">招商银行 · 42.93（+0.96%）</span></span><span class="b-chip blue">稳健低吸</span></a>
+    <a class="b-row" href="#s3"><span class="b-num yel">03</span><span class="b-main"><span class="b-name">人形机器人 · 题材脉冲 · 桶③2</span><br><span class="b-lead">粤宏远A · 4 板（+10.0%）</span></span><span class="b-chip yel">谨慎博弈</span></a>
+    <a class="b-row" href="#s4"><span class="b-num out">04</span><span class="b-main"><span class="b-name">科技链 · 流出 · 桶④出列</span><br><span class="b-lead">中国软件 · 30.84（-2.31%）</span></span><span class="b-chip out">出列</span></a>
+  </nav>
+
+  <div class="sec-title"><span class="bar" style="background:var(--red)"></span><h2>逐板块四桶</h2></div>
+  <div class="cards">
+    <article class="card" id="s1">
+      <div class="c-head"><div class="c-num blue">01</div><div class="c-title"><h3>稀土/磁材 · 发酵中 · 桶②2</h3><div class="st">strong 磁性材料 streak6/钼 streak4）· 发酵中</div></div><div class="c-verdict blue">稳健低吸</div></div>
+      <div class="c-dur">⏳ 预计延续 <b>1-3 个交易日</b>（证伪=稀土永磁资金转负 或 红盘 &lt;3）</div>
+      <div class="t" data-code="600111"><div class="t-main"><span class="t-name">北方稀土</span><span class="t-tier blue">桶②</span></div><div class="t-act">34.98（+4.89%） <span class="t-risk">｜龙头</span></div></div>
+      <div class="t" data-code="000795"><div class="t-main"><span class="t-name">英洛华</span><span class="t-tier yel">桶③</span></div><div class="t-act">9.17 涨停 <span class="t-risk">｜稀土永磁+机器人</span></div></div>
+      <div class="t" data-code="000831"><div class="t-main"><span class="t-name">中国稀土</span><span class="t-tier blue">桶②</span></div><div class="t-act">44.04（+0.36%） <span class="t-risk">｜资源</span></div></div>
+      <div class="c-foot"><div class="row"><span class="k g">小结</span><ul class="v"><li>桶②2（北方稀土／英洛华）——12-22 稀土永磁 +9.34 亿、小金属 +5.05 亿、10 日矩阵 稀土 up streak3、磁性材料 strong streak6、钼 strong streak4；今日 英洛华 涨停（LHB +0.95 亿），北方稀土 +4.89%；资源涨价+避险双属性。</li></ul></div></div>
+    </article>
+
+    <article class="card" id="s2">
+      <div class="c-head"><div class="c-num blue">02</div><div class="c-title"><h3>银行/白酒 · 资金承接 · 桶②2</h3><div class="st">白酒 +23.17 亿 · 高股息 +90 亿）· 资金承接</div></div><div class="c-verdict blue">稳健低吸</div></div>
+      <div class="c-dur">⏳ 预计兑现中 <b>1-2 个交易日</b>（证伪=银行/高股息 资金转负 或 科技资金转正≥20 亿）</div>
+      <div class="t" data-code="600036"><div class="t-main"><span class="t-name">招商银行</span><span class="t-tier blue">桶②</span></div><div class="t-act">42.93（+0.96%） <span class="t-risk">｜银行龙头</span></div></div>
+      <div class="t" data-code="600519"><div class="t-main"><span class="t-name">贵州茅台</span><span class="t-tier blue">桶②</span></div><div class="t-act">1,530.00（+1.94%） <span class="t-risk">｜白酒龙头</span></div></div>
+      <div class="t" data-code="000858"><div class="t-main"><span class="t-name">五粮液</span><span class="t-tier yel">桶③</span></div><div class="t-act">76.36（+1.65%） <span class="t-risk">｜白酒弹性</span></div></div>
+      <div class="c-foot"><div class="row"><span class="k g">小结</span><ul class="v"><li>桶②2（招商银行／贵州茅台）／桶③1（五粮液）——半导体 -141.66 亿 等科技资金流出，转头抱 银行 +48.35 亿（+1.12%）、白酒 +23.17 亿（+1.73%）、高股息精选 +90 亿、中特估 +37.41 亿、证金持股 +39.77 亿；防御只在 指数暴跌日 有效，追高易一日游。</li></ul></div></div>
+    </article>
+
+    <article class="card" id="s3">
+      <div class="c-head"><div class="c-num yel">03</div><div class="c-title"><h3>人形机器人 · 题材脉冲 · 桶③2</h3><div class="st">今日 10+ 涨停 逆势）· 题材脉冲</div></div><div class="c-verdict yel">谨慎博弈</div></div>
+      <div class="c-dur">⏳ 预计题材脉冲 <b>1-2 个交易日</b>（证伪=机器人概念资金续流出 或 涨停 &lt;5 → 一日游）</div>
+      <div class="t" data-code="000573"><div class="t-main"><span class="t-name">粤宏远A</span><span class="t-tier yel">桶③</span></div><div class="t-act">4 板（+10.0%） <span class="t-risk">｜高度锚</span></div></div>
+      <div class="t" data-code="603178"><div class="t-main"><span class="t-name">圣龙股份</span><span class="t-tier yel">桶③</span></div><div class="t-act">首板（+10.0%） <span class="t-risk">｜机器人关节驱动</span></div></div>
+      <div class="t" data-code="301268"><div class="t-main"><span class="t-name">铭利达</span><span class="t-tier yel">桶③</span></div><div class="t-act">首板 <span class="t-risk">｜人形机器人+液冷</span></div></div>
+      <div class="c-foot"><div class="row"><span class="k g">小结</span><ul class="v"><li>桶③2（粤宏远A／圣龙股份）——机器人 10 涨停（粤宏远A 4 板 ＋2.05 亿、圣龙股份 首板 09:32、铭利达/远东传动/广东鸿图/奇精机械/新疆火炬 2 板）；但 机器人概念 资金 -258.16 亿（价涨钱走）→ 只做分歧回踩/低位首板，不追高。</li></ul></div></div>
+    </article>
+
+    <article class="card" id="s4">
+      <div class="c-head"><div class="c-num out">04</div><div class="c-title"><h3>科技链 · 流出 · 桶④出列</h3><div class="st"></div></div><div class="c-verdict out">出列</div></div>
+      <div class="c-dur">⏳ 流出未止 <b>已证伪</b>（重启=半导体资金转正 ≥20 亿 且 红盘 ≥3）</div>
+      <div class="t" data-code="600536"><div class="t-main"><span class="t-name">中国软件</span><span class="t-tier out">桶④</span></div><div class="t-act">30.84（-2.31%） <span class="t-risk">｜前日 ⑦池</span></div></div>
+      <div class="t" data-code="603232"><div class="t-main"><span class="t-name">格尔软件</span><span class="t-tier out">桶④</span></div><div class="t-act">20.71 跌停（-10.00%） <span class="t-risk">｜前日 ⑦D</span></div></div>
+      <div class="t" data-code="600797"><div class="t-main"><span class="t-name">浙大网新</span><span class="t-tier out">桶④</span></div><div class="t-act">8.51 跌停（-9.95%） <span class="t-risk">｜前日 ⑦池</span></div></div>
+      <div class="c-foot"><div class="row"><span class="k g">小结</span><ul class="v"><li>半导体 -141.66 亿（-4.04%）、通信设备 -105.80 亿（-4.96%）、元件 -95.80 亿（-5.22%）、IT服务 -54.54 亿、软件开发 -38.87 亿、计算机设备 -29.27 亿、消费电子 -25.32 亿——出口管制法案（07:18）+ 高位兑现，全线杀跌；不接。</li></ul></div></div>
+    </article>
+  </div>
+
+  <div class="prose"><div class="ph"><i style="background:var(--ink)"></i>一句话总判</div>
+      <p>科技崩跌日（创业板 <b class="dn">-3.40%</b> 收 2,284.84 破 MA20、涨停 36 / 跌停 27、情绪 36 偏冷、成交 14,<b class="amt">337 亿</b> <b class="up">+5.44%</b>）：&lt;b class="dn"&gt;半导体 -<b class="amt">141.66 亿</b>／通信设备 -<b class="amt">105.80 亿</b>／元件 -<b class="amt">95.80 亿</b> 全线杀跌&lt;/b&gt;＋ &lt;b class="up"&gt;防御回流：银行 +<b class="amt">48.35 亿</b>／白酒 +<b class="amt">23.17 亿</b>／高股息精选 +<b class="amt">90 亿</b>&lt;/b&gt;；出口管制法案（07:18）+ 高位兑现。10 日矩阵：&lt;b class="gold"&gt;up 4（医疗研发外包／旅游综合／稀土／石油加工）&lt;/b&gt;；strong 6（鞋帽及其他／钼／机器人／氟化工／磁性材料／消费电子零部件及组装）；recommended=0。</p>
+  </div>
+
+  <div class="prose"><div class="ph"><i style="background:var(--red)"></i>核心结论与前三板块深度</div>
+      <p>增强板块清单：up 4（医疗研发外包 6.71/streak4、旅游综合、稀土、石油加工）；strong 6（鞋帽及其他 streak7、钼 4、机器人 6、氟化工 4、磁性材料 6、消费电子零部件及组装 4）；&lt;b&gt;recommended=0（防追高过滤全灭）&lt;/b&gt;。</p>
+      <p>资金：银行 +<b class="amt">48.35 亿</b>（<b class="up">+1.12%</b>）第 1／白酒 +<b class="amt">23.17 亿</b>（<b class="up">+1.73%</b>）／小金属 +5.05／保险 +4.84／港口航运 +4.0／游戏 +3.27／石油加工 +2.52；流出 半导体 -<b class="amt">141.66 亿</b>（<b class="dn">-4.04%</b>）／通信设备 -<b class="amt">105.80 亿</b>（<b class="dn">-4.96%</b>）／元件 -<b class="amt">95.80 亿</b>（<b class="dn">-5.22%</b>）／IT服务 -<b class="amt">54.54 亿</b>／软件开发 -<b class="amt">38.87 亿</b>／通用设备 -31.37／文化传媒 -29.83／计算机设备 -29.27；概念 高股息精选 +90.0／证金持股 +39.77／中特估 +37.41；流出 融资融券 -692.59／芯片 -515.73／华为 -394.0／AIDC -361.28／CPO -268.47／机器人 -258.16。</p>
+      <p>情绪环境：情绪 36 偏冷、涨停 36（首板 23／2 板 9／3 板 3／4 板 1）、跌停 27、炸板率 43.8%、晋级 4/11=36.4%、最高 4 板 粤宏远A、成交 <b class="amt">1.4337 万亿</b>（<b class="up">+5.44%</b>）、上涨 1,047／下跌 4,078、上涨行业 45/320=14.1%。</p>
+      <p>前三板块判定：&lt;b&gt;①稀土/磁性材料（up 稀土 streak3 + strong 磁性材料/钼；稀土永磁 +<b class="amt">9.34 亿</b>、小金属 +<b class="amt">5.05 亿</b>）＝涨价+资源避险·发酵中&lt;/b&gt;；&lt;b&gt;②银行/白酒 大消费防御（银行 +<b class="amt">48.35 亿</b>第 1、白酒 +<b class="amt">23.17 亿</b>、高股息 +<b class="amt">90 亿</b>）＝资金承接·第 1 日&lt;/b&gt;；&lt;b&gt;③人形机器人（strong 机器人 streak6；涨停 10+：粤宏远A 4 板／圣龙股份等，逆势）＝题材脉冲·分歧中&lt;/b&gt;。</p>
+  </div>
+
+  <div class="prose"><div class="ph"><i style="background:var(--blue)"></i>操作预案 · 给明日策略日报的输入</div>
+      <p>给 1223 策略日报的输入：</p>
+      <p>① 增强板块清单：up 4（医疗研发外包/旅游综合/稀土/石油加工）；strong 6（鞋帽及其他/钼/机器人/氟化工/磁性材料/消费电子零部件及组装）；recommended=0 → 无可入主推票；</p>
+      <p>② 前三判定：稀土/磁材＝发酵中（回踩低吸）／银行·白酒·高股息＝资金承接第 1 日（只做回踩）／人形机器人＝题材脉冲（只做低位首板/换手，不追高）；</p>
+      <p>③ 可入票 Top5：&lt;b class="dn"&gt;本期无（recommended=0）&lt;/b&gt;；桶②参考：北方稀土 600111／招商银行 600036／贵州茅台 600519／英洛华 000795／粤宏远A 000573；</p>
+      <p>④ 回避：半导体/元件/CPO/存储（出口管制 + 资金 -<b class="amt">141.66 亿</b>）、≥4 板（粤宏远A 4 板/凯撒旅业 3 板）、12-23 解禁 <b class="amt">59.46 亿</b>（江丰电子 <b class="amt">23.59 亿</b>/名家汇 <b class="amt">13.36 亿</b>）、ST。</p>
+  </div>
+
+
+
+  <div class="sec-title"><span class="bar" style="background:var(--yellow)"></span><h2>四专家推演</h2></div>
+  <div class="exp">
+    <div class="ex-h">四专家推演 · KB 原话（前三板块共用）</div>
+    <div class="ex-r"><span class="ex-n">撑伞猫</span><span class="ex-q"><em>1222 强势（picks 5：凯撒旅业/三六零/峨眉山A/启明星辰/格尔软件）→ T+1 3/5 hit，组均 +0.92%</em> — （框架）环境规则通过：spm-003 情绪 73 非冰点 ✓、spm-005 量能环比 +1.0% 非缩量 ✓<br>框架</span></div>
+    <div class="ex-r"><span class="ex-n">白河愁</span><span class="ex-q"><em>1222 避险·降险 4-5 成（情景失败）→ 配置组合均 -3.92% vs 创业板 -3.40% 跑输</em> — （框架）bhc-001 成交 13,597 亿（0.84 倍）&lt;1.75 万亿确认线；bhc-003 炸板率 24.6% &lt;25%<br>配置</span></div>
+    <div class="ex-r"><span class="ex-n">月月看玉玉</span><span class="ex-q"><em>1222 观望·转折观察等确认 → 创业板 -3.40% 躲对</em> — （框架）yy-002 昨日跌停股今日均值 -1.51%（亏钱效应未止跌）<br>状态</span></div>
+    <div class="ex-r"><span class="ex-n">惑惑</span><span class="ex-q"><em>1222 避险·观望纪律（情绪 73 亢奋 → 不强不花钱）→ 躲对</em> — （框架）hh-001 情绪分 73（亢奋）非冰点 → 观望纪律；避险 银行 100%<br>纪律</span></div>
+  </div>
+
+
+  <div class="sec-title"><span class="bar" style="background:var(--blue)"></span><h2>需要考虑 / 需要避免</h2></div>
+  <div class="two">
+    <div class="box"><div class="bh">需要考虑</div><ul><li>北方稀土 600111（<b class="up">+4.89%</b> · 稀土龙头 · 资金 +<b class="amt">5.05 亿</b> 小金属）</li><li>英洛华 000795（涨停 · 稀土永磁 · LHB +<b class="amt">0.95 亿</b>）</li><li>招商银行 600036（<b class="up">+0.96%</b> · 银行 +<b class="amt">48.35 亿</b> 第 1）</li><li>粤宏远A 000573（4 板 · 人形机器人 高度锚 · 封 <b class="amt">2.05 亿</b>）</li></ul></div>
+    <div class="box b2"><div class="bh">需要避免</div><ul><li>半导体/元件/CPO/存储（-141.66/-<b class="amt">95.80 亿</b>，出口管制法案未解）</li><li>≥4 板（粤宏远A 4 板/凯撒旅业 3 板/国光电器 4 板→跌停）</li><li>12-23 解禁 <b class="amt">59.46 亿</b>（江丰电子 <b class="amt">23.59 亿</b>/名家汇 <b class="amt">13.36 亿</b>/纳百川 <b class="amt">6.52 亿</b>）</li><li>银行/白酒/高股息 单日高潮不追（+<b class="amt">90 亿</b> 高股息精选 一日冲击）</li></ul></div>
+  </div>
+  <div class="riskbox"><div class="bh" style="font-weight:900;font-size:12px;margin-bottom:6px">风险提示</div>
+    <div class="rl"><span class="lv h">高</span><span>情绪 73→36 偏冷、涨停 92→36、炸板率 43.8% → 弱势延续；创业板 收在全天最低 2,284.84（位置 0%）</span></div>
+    <div class="rl"><span class="lv h">高</span><span>出口管制法案（美众议院 07:18）+ 商务部/外交部回应 → 半导体/CPO/算力/信创 链式风险未出清（半导体 -<b class="amt">141.66 亿</b>）</span></div>
+    <div class="rl"><span class="lv m">中</span><span>10 日矩阵 up 4、recommended=0：无「可入主推」票；strong 6 高位只兑现</span></div>
+    <div class="rl"><span class="lv m">中</span><span>12-23 解禁 <b class="amt">59.46 亿</b>（江丰电子 <b class="amt">23.59 亿</b>/名家汇 <b class="amt">13.36 亿</b>）；英伟达盘前 <b class="dn">-5%</b>、纳指期货 <b class="dn">-1.17%</b></span></div>
+    <div class="rl"><span class="lv m">中</span><span>账户仓位 94.8%（超 ≤5 成）+ 众生药业 53.9% 单票超配 10.8 倍 → 执行风险 &gt; 市场风险</span></div>
+  </div>
+
+
+  <div class="copybar" id="copybar">
+    <div class="cb-h">📋 一键复制全部个股编码<span class="cb-n">12 只（已去重）</span></div>
+    <button class="btn-copy" type="button" id="copyAllBtn">复制全部编码</button>
+    <div class="cb-codes" id="copyCodes">600111 000795 000831 600036 600519 000858 000573 603178 301268 600536 603232 600797</div>
+    <div class="cb-tip">复制后粘进行情软件即可建自选股；若浏览器拦截剪贴板，可直接点上面这行文本全选复制。</div>
+  </div>
+
+  <footer class="foot">
+    <div class="fh"><i></i>口径声明</div>
+    <p>① 景气分=量价口径（0.6×当日涨幅+0.4×五日动量日内排名百分位），<b>非基本面景气</b>；全部价位为<b>条件触发</b>（回踩带/低吸带/右侧确认），非现价指令——条件不成立即放弃，禁止带外追价。</p>
+    <p>② 数据基准 = 20261222 收盘（sector-strength-10d refresh=1）；T+1 结算口径 · daily low 硬核验。</p>
+    <p>③ 四桶分级：可入主推（红）＞稳健低吸（蓝）＞谨慎博弈（黄）＞出列（白）；⏳ 持续期=资金×题材×叙事三合评估，禁超档包装。仅供个人复盘参考，非投资建议。</p>
+    <div class="src">['state_review_1222.md', 'sector_flow_ths_daily 2026-12-22', 'sector-strength-10d refresh 19:55', 'sa20261221-scan'] · 生成 2026-12-22 20:06 · 景气排查标准 UI（V3.0d）</div>
+  </footer>
+
+  <div class="endshapes"><span class="c"></span><span class="s"></span><span class="t"></span></div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('copyCodes');
+  var btn = document.getElementById('copyAllBtn');
+  if (!box || !btn) return;
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener('click', function () {
+    var text = (box.textContent || '').trim();
+    if (!text || text === '（未识别到个股代码）') return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = '✅ 已复制 ' + text.split(/\s+/).length + ' 只'; })
+        .catch(function () { fallback(text); btn.textContent = '✅ 已复制（备用方式）'; });
+    } else { fallback(text); btn.textContent = '✅ 已复制（备用方式）'; }
+  });
+})();
+</script>
+</body>
+</html>
