@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>军工订单基本面与个股分层 · 1224：点状兑现、总量磨底</title>
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#11151f; --card:#151a26; --card2:#1a2030;
+    --line:#242c3d; --text:#e8ebf2; --muted:#9aa3b5; --dim:#6b7488;
+    --up:#ff5a5f; --down:#22c55e; --blue:#4f8cff; --amber:#f5a524;
+    --purple:#a78bfa; --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:9px 0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#4f8cff,#a78bfa);display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff}
+  .brand b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .brand span{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+  .top .date{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+  .hero{padding:22px 0 8px}
+  .kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2)}
+  .chip.hot{color:var(--amber);border-color:rgba(245,165,36,.35);background:rgba(245,165,36,.08)}
+  .chip.blue{color:var(--blue);border-color:rgba(79,140,255,.35);background:rgba(79,140,255,.08)}
+  .chip.up{color:var(--up);border-color:rgba(255,90,95,.35);background:rgba(255,90,95,.08)}
+  h1{font-size:26px;line-height:1.28;margin:0 0 10px;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .lead b{color:var(--text)}
+  .callout{border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,rgba(245,165,36,.09),rgba(245,165,36,.02));
+    border-radius:var(--radius);padding:14px 14px 12px;margin:12px 0 4px}
+  .callout .tag{font-size:11px;color:var(--amber);letter-spacing:.6px;font-weight:700}
+  .callout p{margin:5px 0 0;font-size:14px;color:#f3e7cf}
+  .callout p b{color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+  .stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:10px;color:var(--dim);margin-top:1px}
+  section{margin-top:28px}
+  .sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+  .sec-h .no{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:-.2px;min-width:0}
+  .sec-h .sub{font-size:11px;color:var(--dim);margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:10px 0}
+  .card.amber{border-color:rgba(245,165,36,.32)}
+  .card.blue{border-color:rgba(79,140,255,.3)}
+  .card-h{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .card-h .name{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .card-h .code{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:5px}
+  .badge{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:var(--bg2);font-weight:600;white-space:nowrap}
+  .badge.hot{color:var(--amber);border-color:rgba(245,165,36,.4);background:rgba(245,165,36,.1)}
+  .badge.ok{color:var(--blue);border-color:rgba(79,140,255,.4);background:rgba(79,140,255,.1)}
+  .badge.bad{color:var(--up);border-color:rgba(255,90,95,.45);background:rgba(255,90,95,.1)}
+  .meta{font-size:12px;color:var(--muted);margin-top:6px}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .kv div{background:var(--card2);border-radius:10px;padding:8px 9px}
+  .kv b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+  .kv span{display:block;font-size:10px;color:var(--dim)}
+  .why{font-size:13px;color:var(--muted);margin:10px 0 0}
+  .why b{color:var(--text)}
+  .t1{color:var(--up);font-variant-numeric:tabular-nums;font-weight:700}
+  .up{color:var(--up);font-variant-numeric:tabular-nums}
+  .down{color:var(--down);font-variant-numeric:tabular-nums}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px;font-variant-numeric:tabular-nums}
+  thead th{background:var(--card2);color:var(--dim);font-weight:600;font-size:11px;text-align:right;padding:9px 10px;white-space:nowrap}
+  thead th:first-child{text-align:left}
+  tbody td{padding:10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+  tbody td:first-child{text-align:left}
+  tbody td .nm{font-weight:700;font-size:13px}
+  tbody td .cd{display:block;font-size:10px;color:var(--dim)}
+  tbody .sub{display:block;font-size:10px;color:var(--dim)}
+  .step{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed rgba(36,44,61,.7)}
+  .step:last-child{border-bottom:0;padding-bottom:2px}
+  .step .t{flex:none;width:44px;font-size:11px;color:var(--amber);font-variant-numeric:tabular-nums;font-weight:700;padding-top:2px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .step p b{color:var(--text)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+  details summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+  details summary::-webkit-details-marker{display:none}
+  details summary .arrow{margin-left:auto;color:var(--dim);font-size:11px;transition:transform .2s}
+  details[open] summary .arrow{transform:rotate(90deg)}
+  .detail{padding:0 13px 13px;border-top:1px solid rgba(36,44,61,.6)}
+  .item{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(36,44,61,.65)}
+  .item:last-child{border-bottom:0;padding-bottom:0}
+  .item .n{flex:none;width:18px;height:18px;border-radius:6px;background:var(--bg2);color:var(--dim);
+    font-size:10px;display:grid;place-items:center;margin-top:2px}
+  .item p{margin:0;font-size:13px;color:var(--muted)}
+  .item p b{color:var(--text)}
+  .note{font-size:12px;color:var(--dim);margin-top:8px}
+  .gap{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .gap b{color:var(--text)}
+  .disclaimer{font-size:11px;color:var(--dim);line-height:1.7;margin:22px 0 10px}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,14,20,.94);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;gap:8px}
+  .btn{flex:1;border:0;border-radius:12px;padding:12px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;
+    color:#0b0e14;background:linear-gradient(135deg,#f5a524,#ff8a3d);cursor:pointer;text-align:center;text-decoration:none;
+    box-shadow:0 6px 18px rgba(245,165,36,.22);white-space:nowrap}
+  .btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line);box-shadow:none;flex:.72}
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+    background:#1d2537;color:var(--text);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:720px){h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">军</div>
+      <div><b>军工 · 订单与个股</b><span>基本面变化 · 短长线分层</span></div>
+    </div>
+    <div class="date">2026-12-24<br>收盘后</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">
+      <span class="chip">数据截至 2026-12-24 收盘</span>
+      <span class="chip blue">军贸 / 航发 / 船舶 / 红外先动</span>
+      <span class="chip hot">Q3 单季归母中位 -44.4%</span>
+      <span class="chip">PE 49.4x · 2014 年来 5.33% 分位</span>
+    </div>
+    <h1>军工订单：<em>点状兑现</em><br>总量仍在磨底</h1>
+    <p class="lead">2026Q3 仍是业绩底；订单先落到 <b>军贸、航发/大飞机、船舶、红外/连接器</b>。传统内需主机厂合同负债仍同比下滑、2027 年关联采购预计普遍下调。长线只拿“订单+Q3 业绩双验证、估值可接受”的少数标的；短线跟资金做商业航天/无人机/大飞机/航发轮动，不追纯主题高位票。</p>
+
+    <div class="callout">
+      <div class="tag">结论先行</div>
+      <p>军工板块 2026 年至今约 <b>-28%~-30%</b>、PE 49.4x（2014 年来 <b>5.33% 分位</b>），已在底部区域；但“订单→收入”的验证只在少数公司发生。跟踪三条锚：<b>军贸实单</b>（中无人机 37 亿、孟加拉歼-10CE 23 亿美元）、<b>2027 关联交易</b>（成飞关联销售 104.1 亿大增 vs 4 家主机厂关联采购普降）、<b>Q3 合同负债/存货拐头</b>（中航沈飞/中航成飞 QoQ +48%/+63%）。长线首选 <b>中航光电、中航沈飞、睿创微纳、中国船舶/中国动力、图南股份</b>；中航成飞做军贸弹性；短线看 <b>中航高科、派克新材、国科天成、航亚科技、国科军工</b>，回避智明达/七一二/奥普光电等高位主题票。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b class="down">-17.5%</b><span>Q3 累计归母中位</span></div>
+      <div class="stat"><b class="down">-44.4%</b><span>Q3 单季归母中位</span></div>
+      <div class="stat"><b class="up">+24.6 亿</b><span>12-24 商业航天资金</span></div>
+      <div class="stat"><b>5.33%</b><span>估值分位（2014 来）</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-h"><span class="no">01</span><h2>总量：2026Q3 仍是“业绩底”</h2><span class="sub">148 只样本 · 中位数 · 2026 三季报</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>细分（2026Q3）</th><th>累计营收同比</th><th>累计归母同比</th><th>Q3 单季营收同比</th><th>Q3 单季归母同比</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nm">军工电子</span><span class="cd">60 只</span></td><td class="down">-2.7%</td><td class="down">-9.3%</td><td class="down">-8.9%</td><td class="down">-26.6%</td></tr>
+          <tr><td><span class="nm">军工装备</span><span class="cd">80 只</span></td><td class="down">-2.3%</td><td class="down">-21.5%</td><td class="down">-8.3%</td><td class="down">-58.0%</td></tr>
+          <tr><td><span class="nm">航空装备</span><span class="cd">48 只</span></td><td class="down">-2.3%</td><td class="down">-21.2%</td><td class="down">-11.4%</td><td class="down">-65.9%</td></tr>
+          <tr><td><span class="nm">航天装备</span><span class="cd">10 只</span></td><td class="down">-13.3%</td><td class="down">-39.2%</td><td class="down">-14.3%</td><td class="down">-55.1%</td></tr>
+          <tr><td><span class="nm">地面兵装</span><span class="cd">12 只</span></td><td class="down">-17.1%</td><td class="down">-43.0%</td><td class="down">-32.5%</td><td class="down">-163.7%</td></tr>
+          <tr><td><span class="nm">航海装备</span><span class="cd">10 只</span></td><td class="up">+6.9%</td><td class="up">+10.3%</td><td class="up">+12.9%</td><td class="up">+7.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="meta"><b>口径：</b>样本 = 同花顺军工六大行业（军工电子 62 / 军工装备 82 / 地面兵装 12 / 航天装备 10 / 航空装备 50 / 航海装备 10，去重 144 只、140 只有效行情）+ 补充 8 只（中国动力、紫光国微、睿创微纳、锐科激光、四川九洲、广东宏大、图南股份、昆船智能）。财务为 fuyao/东财 2026 三季报，中位数。</div>
+      <div class="meta"><b>中航证券 12-23 军工电子口径：</b>2026 前三季合计收入 1583.53 亿元（-0.40%）、归母 97.55 亿元（-13.53%）；电子元器件 +20.05%、军工电源 +25.2%、红外及光电 +60.2%（归母 +303.9%）、检测 +10.05%（归母 +158.98%）；特种集成电路 -4.87%（归母 -48.51%）。</div>
+      <div class="meta"><b>位置：</b>申万国防军工 2026 年至今年至今约 -28%~-30%，跑输沪深 300 约 16pct（国金证券 12-06）；PE 49.39x（截至 12-18）处 2014 年来 5.33% 分位（中航证券 12-23）。20 日反弹中位 +7.5%，但仅 22% 个股站上 MA20；12-24 军工整体资金 -1.44 亿、5 日 -214.4 亿（同花顺总口径）。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">02</span><h2>订单→报表的三条线索</h2><span class="sub">12 月公告 / 2026Q3 报表</span></div>
+
+    <div class="card blue">
+      <div class="card-h"><span class="name">A. 军贸实单（12 月最密集）</span><span class="badge ok">已签约</span></div>
+      <div class="step"><div class="t">12-02</div><p><b>国科军工</b>：子公司与某军工单位签某型军贸产品发动机装药年度订货 <b>5.86 亿元</b>（含税，约 2025 年营收 14.1 亿的 41.6%）。</p></div>
+      <div class="step"><div class="t">12-09</div><p><b>中无人机</b>：与中航技签翼龙-X 销售合同 <b>37 亿元</b>（含税），占最近年度营收 <b>108.57%</b>。</p></div>
+      <div class="step"><div class="t">12-13</div><p><b>珠海航展</b>闭幕：签约总值约 <b>2980 亿元</b>；中国商飞航展首日获 250 架订单（12-07）。</p></div>
+      <div class="step"><div class="t">12-17</div><p><b>华秦科技</b>：签 1.56 亿元航发用特种功能材料合同；12-23 再签 2.45 亿元，两单合计 <b>4.01 亿元</b>。</p></div>
+      <div class="step"><div class="t">12-24</div><p><b>孟加拉</b>：签 20 架歼-10CE 采购协议，预算约 <b>23.02 亿美元</b>（≈154.5 亿元），中航技签署。</p></div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-h"><span class="name">B. 2027 年度日常关联交易预计</span><span class="badge hot">分化</span></div>
+      <div class="meta">中航证券 12-23 统计：中航成飞、中航西飞、中航沈飞、中直股份 4 家航空主机厂 <b>2027 年预计关联采购额度均较 2026 年下调</b>——内需订单尚未全面反转。</div>
+      <div class="meta">但 4 家 2027 年预计关联<b>销售及劳务</b>合计约 <b>183.6 亿元</b>，其中 <b>中航成飞约 104.1 亿元、大幅增长</b>（对应成飞/军贸链）；中航机载预计 -10.0%。</div>
+      <div class="meta">12 月披露 2027 年度日常关联交易预计的公司还包括：中国动力（12-09）、中兵红箭（12-11）、中航高科（12-07 调增 2026 额度）、中国船舶（12-18）等。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><span class="name">C. 合同负债 / 存货 / 预付款</span><span class="badge">2026-09-30</span></div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>公司</th><th>合同负债（亿）</th><th>YoY</th><th>QoQ</th><th>存货 YoY</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">中国船舶</span><span class="cd">含民船</span></td><td>1613.5</td><td class="up">+15.9%</td><td class="up">+7.7%</td><td class="up">+8.0%</td></tr>
+            <tr><td><span class="nm">中国动力</span><span class="cd">含民船</span></td><td>297.0</td><td class="up">+24.0%</td><td class="up">+8.4%</td><td class="up">+1.8%</td></tr>
+            <tr><td><span class="nm">中船防务</span></td><td>186.4</td><td class="up">+25.3%</td><td class="up">+2.0%</td><td class="up">+16.4%</td></tr>
+            <tr><td><span class="nm">中航成飞</span></td><td>48.8</td><td class="down">-39.3%</td><td class="up">+62.7%</td><td class="up">+18.1%</td></tr>
+            <tr><td><span class="nm">中航沈飞</span></td><td>44.0</td><td class="down">-22.2%</td><td class="up">+48.0%</td><td class="up">+31.9%</td></tr>
+            <tr><td><span class="nm">内蒙一机</span></td><td>13.4</td><td class="up">+257.1%</td><td class="down">-1.4%</td><td class="down">-21.5%</td></tr>
+            <tr><td><span class="nm">四川九洲</span></td><td>7.3</td><td class="up">+867.7%</td><td class="down">-2.6%</td><td class="up">+145.8%</td></tr>
+            <tr><td><span class="nm">睿创微纳</span></td><td>4.9</td><td class="up">+54.0%</td><td class="up">+21.0%</td><td class="up">+32.3%</td></tr>
+            <tr><td><span class="nm">海格通信</span></td><td>3.3</td><td class="up">+51.2%</td><td class="up">+72.1%</td><td class="down">-18.3%</td></tr>
+            <tr><td><span class="nm">锐科激光</span></td><td>1.6</td><td class="up">+171.4%</td><td class="up">+86.4%</td><td class="down">-14.4%</td></tr>
+            <tr><td><span class="nm">航天彩虹</span></td><td>1.6</td><td class="up">+84.8%</td><td class="up">+2.0%</td><td class="up">+77.8%</td></tr>
+            <tr><td><span class="nm">图南股份</span></td><td>—</td><td class="up">+591.6%</td><td class="up">+85.3%</td><td class="up">+106.8%</td></tr>
+            <tr><td><span class="nm">航宇科技</span></td><td>—</td><td class="up">+187.9%</td><td class="down">-1.2%</td><td class="up">+19.0%</td></tr>
+            <tr><td><span class="nm">国博电子</span></td><td>—</td><td class="up">+77.2%</td><td class="down">-5.8%</td><td class="up">+64.2%</td></tr>
+            <tr><td><span class="nm">光威复材</span></td><td>—</td><td class="up">+67.9%</td><td class="up">+56.3%</td><td class="up">+40.0%</td></tr>
+            <tr><td><span class="nm">华丰科技</span></td><td>—</td><td class="up">+57.7%</td><td class="up">+8.1%</td><td class="up">+46.3%</td></tr>
+            <tr><td><span class="nm">航天电器</span></td><td>1.7</td><td class="up">+26.6%</td><td class="down">-7.5%</td><td class="up">+16.8%</td></tr>
+            <tr><td><span class="nm">菲利华</span></td><td>—</td><td class="up">+32.9%</td><td class="up">+95.0%</td><td class="up">+30.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">合同负债为 61 家重点公司 2026-09-30 时点（东财 akshare）；YoY 对比 2025-09-30，QoQ 对比 2026-06-30；“—”为未单列/体量过小。中航光电存货 71.5 亿（+25.5%）、预付款 +108.9%；国睿科技存货 +30.6%、预付款 +207.7%。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">03</span><h2>订单→收入已在 Q3 单季兑现的公司</h2><span class="sub">点状 · 非全面</span></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>股票</th><th>Q3 单季营收/归母</th><th>2026Q3 累计营收/归母</th><th>订单侧证据</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nm">中航沈飞</span><span class="cd">600760</span></td><td class="up">+23.3% / +137.4%</td><td class="down">-34.2% / -26.0%</td><td>CL QoQ +48%，存货 +31.9%</td></tr>
+          <tr><td><span class="nm">中航光电</span><span class="cd">002179</span></td><td class="up">+47.9% / +172.1%</td><td class="up">+14.4% / +11.4%</td><td>存货 +25.5%，预付 +108.9%</td></tr>
+          <tr><td><span class="nm">睿创微纳</span><span class="cd">688002</span></td><td class="up">+97.7% / +192.4%</td><td class="up">+82.2% / +225.4%</td><td>CL +54%，存货 +32.3%</td></tr>
+          <tr><td><span class="nm">图南股份</span><span class="cd">300855</span></td><td class="up">+100.7% / +362.5%</td><td class="up">+79.9% / +215.9%</td><td>CL +591.6%，存货 +106.8%</td></tr>
+          <tr><td><span class="nm">菲利华</span><span class="cd">300395</span></td><td class="up">+63.4% / +62.3%</td><td class="up">+50.7% / +42.8%</td><td>CL +32.9%，QoQ +95%</td></tr>
+          <tr><td><span class="nm">中国动力</span><span class="cd">600482</span></td><td class="up">+16.2% / +147.3%</td><td class="up">+13.0% / +67.7%</td><td>CL 297 亿（+24%）</td></tr>
+          <tr><td><span class="nm">中国船舶</span><span class="cd">600150</span></td><td class="up">+13.9% / +68.1%</td><td class="up">+22.1% / +129.7%</td><td>CL 1613 亿（+15.9%）</td></tr>
+          <tr><td><span class="nm">航天电器</span><span class="cd">002025</span></td><td class="up">+28.0% / +10.9%</td><td class="up">+16.8% / +32.8%</td><td>CL +26.6%，存货 +16.8%</td></tr>
+          <tr><td><span class="nm">中航高科</span><span class="cd">600862</span></td><td class="up">+21.7% / +43.1%</td><td class="down">-4.4% / -9.8%</td><td>2026 关联额度调增</td></tr>
+          <tr><td><span class="nm">派克新材</span><span class="cd">605123</span></td><td class="up">+22.3% / +24.4%</td><td class="up">+24.6% / +16.3%</td><td>存货 +31%，CL QoQ +16.1%</td></tr>
+          <tr><td><span class="nm">航亚科技</span><span class="cd">688510</span></td><td class="up">+19.1% / +34.3%</td><td class="up">+6.6% / -5.4%</td><td>CL +42.6%</td></tr>
+          <tr><td><span class="nm">华秦科技</span><span class="cd">688281</span></td><td class="up">+38.8% / +1.5%</td><td class="up">+40.9% / +11.1%</td><td>12 月新单 4.01 亿元</td></tr>
+          <tr><td><span class="nm">高德红外</span><span class="cd">002414</span></td><td class="up">+46.5% / +23.2%</td><td class="up">+91.5% / +217.1%</td><td>CL -57.7%，存货 -9.0%</td></tr>
+          <tr><td><span class="nm">锐科激光</span><span class="cd">300747</span></td><td class="up">+21.8% / +96.6%</td><td class="up">+17.1% / +109.1%</td><td>CL +171.4%，QoQ +86%</td></tr>
+          <tr><td><span class="nm">广东宏大</span><span class="cd">002683</span></td><td class="up">+6.9% / +17.0%</td><td class="up">+9.3% / +6.4%</td><td>CL +13.3%，QoQ +19.3%</td></tr>
+          <tr><td><span class="nm">奥普光电</span><span class="cd">002338</span></td><td class="up">+6.2% / +347.7%</td><td class="up">+17.1% / +143.3%</td><td>CL +59.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="meta"><b>还没转的：</b>传统主机厂仍探底——中航成飞 Q3 单季 -70.0%/-86.8%（累计 -51.5%/-59.7%）、中航西飞 -59.1%/-48.9%、中直股份 -43.6%/-129.7%；航发动力累计 +28.4%/+41.6%、但 Q3 单季 -1.7%/-59.2%、CL -27.8%。特种 IC：紫光国微 Q3 -23.9%/-56.6%、振华科技 -16.7%/-43.1%。地面兵装：北方导航 Q3 -53.2%/-391.8%、中兵红箭单季归母 -163.3%、长城军工 -327.5%。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">04</span><h2>哪些值得拿</h2><span class="sub">长线底仓 · 短线纪律</span></div>
+
+    <div class="card amber">
+      <div class="card-h"><span class="name">长线：订单+业绩双验证、估值可接受</span><span class="badge hot">底仓 / 回调分批</span></div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>股票</th><th>核心逻辑</th><th>关键证据</th><th>估值 / 位置（12-24）</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">中航光电</span><span class="cd">002179</span></td><td>军工连接器 + AI 光互连</td><td>Q3 +47.9%/+172.1%，存货 +25.5%，预付 +108.9%</td><td>PE 30x，33.70，距 60 日高 -6.9%，MA20 35.0 下</td></tr>
+            <tr><td><span class="nm">中航沈飞</span><span class="cd">600760</span></td><td>战机主机厂 + 军贸（歼-35 预期）</td><td>Q3 +23.3%/+137.4%，CL QoQ +48%，存货 +31.9%</td><td>PE 38x，42.43，距 60 日高 -14.3%</td></tr>
+            <tr><td><span class="nm">睿创微纳</span><span class="cd">688002</span></td><td>红外/光电 + 军贸</td><td>Q3 +97.7%/+192.4%，CL +54%，存货 +32.3%</td><td>PE 21x，122.86，距 60 日高 -31.3%</td></tr>
+            <tr><td><span class="nm">图南股份</span><span class="cd">300855</span></td><td>高温合金（航发/燃机）</td><td>Q3 +100.7%/+362.5%，CL +592%，存货 +107%</td><td>PE 25x，27.10，20 日 +16%</td></tr>
+            <tr><td><span class="nm">菲利华</span><span class="cd">300395</span></td><td>石英材料（半导体+军工）</td><td>Q3 +63.4%/+62.3%，CL QoQ +95%</td><td>PE 55x，61.30，距 60 日高 -35.9%</td></tr>
+            <tr><td><span class="nm">中国船舶 / 中国动力</span><span class="cd">600150 / 600482</span></td><td>船舶周期 + 军品（含民船）</td><td>CL 1613 亿/+15.9%、297 亿/+24%；Q3 +13.9%/+68.1%、+16.2%/+147%</td><td>PE 17.7x / 30.5x，均在 MA20 附近</td></tr>
+            <tr><td><span class="nm">中航成飞</span><span class="cd">302132</span></td><td>歼-10CE 军贸最大期权</td><td>2027 关联销售 104.1 亿大增；CL QoQ +62.7%；Q3 仍 -70%/-86.8%</td><td>PE 66x，52.80，距 60 日高 -25.2%</td></tr>
+            <tr><td><span class="nm">华秦科技</span><span class="cd">688281</span></td><td>航发隐身材料</td><td>Q3 +38.8%/+1.5%，12 月两单 4.01 亿</td><td>PE 46x，40.52，MA20 上方</td></tr>
+            <tr><td><span class="nm">广东宏大</span><span class="cd">002683</span></td><td>军贸导弹 0→1 + 民爆</td><td>Q3 +6.9%/+17.0%，CL +13.3%，QoQ +19.3%</td><td>PE 20.8x，27.33</td></tr>
+            <tr><td><span class="nm">派克新材 / 航宇科技 / 航亚科技</span><span class="cd">605123 / 688239 / 688510</span></td><td>航发/燃机锻件、叶片</td><td>Q3 +22.3%/+24.4%、+6.3%/+20.3%、+19.1%/+34.3%；CL +16%/+188%/+43%</td><td>PE 29x/32x/48x，20 日 +18%/+15%/+23%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">长线纪律：中航光电等站回 MA20 或回踩 31-32 分批；中航成飞只做长线弹性/事件仓，不重仓追；派克/航宇/航亚短线涨幅已大，长线跟踪、短线不追。</div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-h"><span class="name">短线：跟资金、讲纪律</span><span class="badge ok">12-24 资金：商业航天/无人机/大飞机/航发</span></div>
+      <div class="meta">12-24 同花顺总口径：商业航天 <b>+24.6 亿</b>、无人机 <b>+19.5 亿</b>、低空 <b>+9.2 亿</b>、大飞机 <b>+8.6 亿</b>、航发 <b>+6.1 亿</b>；军工整体 <b>-1.44 亿</b>。短线只在上述分支做，优先“有业绩 + 在 MA20 上方/近 60 日高”。</div>
+      <div class="tbl-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>股票</th><th>短线催化</th><th>技术 / 量能</th><th>纪律</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nm">中航高科</span><span class="cd">600862</span></td><td>Q3 +21.7%/+43.1%，PE 26.6x</td><td>18.19，MA20 17.86 上，距 60 日高 -3.5%，20 日 +13.8%</td><td>回踩 MA20 不破可持，破位走</td></tr>
+            <tr><td><span class="nm">派克新材</span><span class="cd">605123</span></td><td>Q3 +22.3%/+24.4%，CL QoQ +16%</td><td>69.28，MA20 64.66 上，12-24 +4.35%</td><td>跌破 MA10（65.4）减</td></tr>
+            <tr><td><span class="nm">国科天成</span><span class="cd">301571</span></td><td>Q3 +95.9%/+79.7%，PE 45x</td><td>71.70，距 60 日高 -0.6%，20 日 +28.9%</td><td>强势但追高风险，5 日线持有</td></tr>
+            <tr><td><span class="nm">航亚科技</span><span class="cd">688510</span></td><td>Q3 +19.1%/+34.3%，CL +42.6%</td><td>18.08，MA20 17.59 上，20 日 +22.6%</td><td>小市值 47 亿，快进快出</td></tr>
+            <tr><td><span class="nm">国科军工</span><span class="cd">688543</span></td><td>12-02 5.86 亿军贸订单</td><td>42.52，MA20 40.51 上，20 日 +15.8%</td><td>事件驱动，破 MA20 走</td></tr>
+            <tr><td><span class="nm">航天南湖</span><span class="cd">688552</span></td><td>Q3 单季营收 +244.8%，军贸雷达</td><td>25.99，MA20 27.43 下，20 日 +8.3%</td><td>亏损股，只做反弹</td></tr>
+            <tr><td><span class="nm">锐科激光</span><span class="cd">300747</span></td><td>反无激光，CL +171%，Q3 +21.8%/+96.6%</td><td>32.11，20 日 +4.8%，5 日 -7.9%，MA20 35.2 下</td><td>回调低吸，等放量</td></tr>
+            <tr><td><span class="nm">中航成飞</span><span class="cd">302132</span></td><td>孟加拉 20 架歼-10CE（12-24）</td><td>52.80，+1.83%，MA20 54.8 下</td><td>事件刺激不追高，回踩 50-51 看承接</td></tr>
+            <tr><td><span class="nm">中无人机</span><span class="cd">688297</span></td><td>37 亿翼龙-X 合同（12-09）</td><td>33.05，MA20 33.7 下，20 日 +4.8%</td><td>等 Q4 合同负债/交付确认</td></tr>
+            <tr><td><span class="nm">航天彩虹</span><span class="cd">002389</span></td><td>无人机军贸，CL +84.8%，存货 +77.8%</td><td>20 日 +12.9%，MA20 上方</td><td>亏损，纯弹性</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <details>
+      <summary><b>回避 / 不拿清单</b><span class="badge bad">高位主题 · 基本面未验证</span><span class="arrow">›</span></summary>
+      <div class="detail">
+        <div class="item"><span class="n">1</span><p><b>智明达 688636</b>：20 日 +54.6%，但 12-01 公告“特种领域获取订单受限、未来业绩存在明显不确定性”，2026 前三季营收 -11.7%——纯资金票，不追。</p></div>
+        <div class="item"><span class="n">2</span><p><b>七一二 603712</b>：20 日 +37.4%，Q3 -12.4%/-68.0%，PE 为负（亏损），换手 8.87%——高位亏损票。</p></div>
+        <div class="item"><span class="n">3</span><p><b>奥普光电 002338</b>：20 日 +44.1%，PE 83x，Q3 利润高增但估值已高。</p></div>
+        <div class="item"><span class="n">4</span><p><b>盟升电子 688311</b>：12-16 起停牌（发行股份购天箭惯性控股权），等方案。</p></div>
+        <div class="item"><span class="n">5</span><p><b>北方导航、长城军工、中兵红箭、中直股份、中航西飞</b>：Q3 仍大幅下滑或合同负债大降，等订单确认。</p></div>
+        <div class="item"><span class="n">6</span><p><b>航发动力 600893</b>：长线航发/商发核心，但 PE 129x、Q3 单季归母 -59.2%、CL -27.8%，现价性价比不足。</p></div>
+        <div class="item"><span class="n">7</span><p><b>昆船智能 301311（持仓）</b>：成本 22.64、12-24 收 21.41（-5.48%）。走的是 HNB/烟草机械 + 中船系股权划转，不是军工订单逻辑：2026Q3 营收 9.45 亿（-31.5%）、归母 -0.82 亿（亏损扩大），20 日 +62.6%、12-24 换手 7.69%。按题材股纪律：反抽 22.3-22.6 成本区分批减，跌破 20.4（MA10）止损，不用军工长线逻辑扛。</p></div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="no">05</span><h2>风险与跟踪</h2><span class="sub">验证条件</span></div>
+    <div class="card amber">
+      <div class="step"><div class="t">风险</div><p>①内需订单不及预期——2027 年 4 家航空主机厂关联采购预计普降；②军贸集中/交付风险——中国军贸出口 2021-25 全球占比 5.6%、巴基斯坦占 61%（国信证券 12-21），签约≠收入；③2026 年报仍有降价/减值压力（Q3 累计归母中位 -17.5%、单季 -44.4%）；④高位主题回撤——12-24 情绪 44 偏冷、涨停 65 家、晋级率 33.3%、炸板率 25.3%。</p></div>
+      <div class="step"><div class="t">跟踪</div><p>2027 年国防预算（2026 年 1.94 万亿/+6.9%，国信证券口径）3 月披露；主机厂 2027 关联交易/新签订单公告；2026 年报（4 月）合同负债/存货/收入确认；中航技/成飞/无人机军贸合同落地；2027-08-01 建军百年节点。</p></div>
+      <div class="step"><div class="t">研报</div><p>中航证券 12-23（军工周报/军工电子月报/材料月报）、国盛证券 12-21、国金证券 12-06、国信证券 12-21/12-13、广发证券 12-21。仅作观点引用，不作预测依据。</p></div>
+    </div>
+    <div class="gap">
+      <b>口径与缺口：</b>行情截至 2026-12-24 收盘（本地 kline_cache，前复权）；财务为 2026Q3（fuyao / 东财）；合同负债/存货/预付款为 61 家重点公司 2026-09-30 vs 2025-09-30（东财 akshare）；板块资金为同花顺总口径（12-24 收盘后）。未逐家核对 2027 关联交易明细（仅券商统计口径）；三季报后尚无年报/一季报；军工概念样本以同花顺六大行业 + 8 只补充池为准。PE_TTM 来自 fuyao 快照；市值按 PE×TTM 归母估算，仅供参考。
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    数据来源：本地 kline_cache（日线 / 前复权，2026-12-24 收盘）；2026 年三季报（fuyao / akshare 东财）；板块资金流（同花顺总口径，2026-12-24）；公告与快讯（财联社 / 金十 / 公司公告 2026-12-02~12-24）；研报（中航证券 2026-12-23、国盛证券 2026-12-21、国金证券 2026-12-06、国信证券 2026-12-21/12-13、广发证券 2026-12-21）。单家券商预测不作关键输入，仅作逻辑参考。历史业绩与订单不代表未来；ST/*ST、停牌、亏损标的波动与退市风险另行评估。仅供研究参考，不构成投资建议。
+  </p>
+
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <button class="btn" id="copyBtn">复制军工观察清单</button>
+    <a class="btn ghost" href="https://pinkling.github.io/dailyReport/">返回站点</a>
+  </div>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const TEXT = [
+  "军工订单 · 2026-12-24 观察清单（点状兑现、总量磨底）",
+  "总量：2026Q3 累计营收中位 -2.3%、归母 -17.5%；Q3单季 -8.3%/-44.4%",
+  "位置：申万国防军工 2026 年至今 -28%~-30%，PE 49.4x（2014年来 5.33% 分位）",
+  "订单线索：中无人机 37 亿翼龙-X；国科军工 5.86 亿军贸；孟加拉 20 架歼-10CE 23.02 亿美元；航展 2980 亿",
+  "关联交易：4 家主机厂 2027 关联采购预计普降；成飞 2027 关联销售 104.1 亿大增；机载 -10%",
+  "长线首选：中航光电 33.70（PE30x，Q3 +47.9%/+172.1%，存货+25.5%）",
+  "长线：中航沈飞 42.43（PE38x，Q3 +23.3%/+137.4%，CL QoQ+48%，存货+31.9%）",
+  "长线：睿创微纳 122.86（PE21x，Q3 +97.7%/+192.4%，CL+54%）",
+  "长线：图南股份 27.10（PE25x，Q3 +100.7%/+362.5%，CL+592%）",
+  "长线：中国船舶 36.28 / 中国动力 28.45（PE17.7x/30.5x，CL +15.9%/+24%）",
+  "军贸弹性：中航成飞 52.80（2027 关联销售 104.1 亿，Q3 仍探底）",
+  "短线：中航高科 18.19（MA20 17.86 上，距60日高 -3.5%）",
+  "短线：派克新材 69.28（MA20 64.66 上，12-24 +4.35%）",
+  "短线：国科天成 71.70（距60日高 -0.6%，20日 +28.9%）",
+  "短线：航亚科技 18.08（20日 +22.6%）/ 国科军工 42.52（5.86亿订单）",
+  "回避：智明达（订单受限公告）、七一二（Q3 -68%）、奥普光电（PE83x）、航发动力（PE129x）",
+  "持仓昆船智能 21.41：HNB题材非军工订单，Q3 营收 -31.5%、亏损扩大；反抽 22.3-22.6 减，破 20.4 止损"
+].join("\n");
+const btn = document.getElementById("copyBtn");
+const toast = document.getElementById("toast");
+btn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(TEXT);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = TEXT; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  btn.textContent = "已复制 ✓";
+  toast.classList.add("show");
+  setTimeout(() => { toast.classList.remove("show"); btn.textContent = "复制军工观察清单"; }, 1600);
+});
+</script>
+</body>
+</html>
