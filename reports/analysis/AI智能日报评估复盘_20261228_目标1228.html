@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI智能日报评估复盘 20261228_目标1228</title>
+<style>
+
+/* ═══ 玻璃拟态基线 · 策略日报（2026-10-09 V1，B2 改版；移动端 640px 单列形态不变） ═══
+   铁律保留：.kv 标签列固定 88px + b min-width:0 + .v line-break:anywhere（三处缺一即溢出复发）；
+   红涨绿跌（.up=红/.dn=绿）；正文对比度 ≥4.5:1；@supports 回退实色。 */
+:root{--bg:#0a0e1a;--card:rgba(255,255,255,.09);--card2:rgba(255,255,255,.035);--card-solid:#141b31;--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.16);--tx:#e9eef7;--sub:#96a2c0;--green:#39e58c;--red:#ff5d5d;--gold:#ffc53d;--blue:#5aa7ff;--purple:#b18cff;--blur:18px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+html{scrollbar-color:#39e58c #141b31;scrollbar-width:thin}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.65;padding-bottom:40px;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(560px 420px at 14% 6%,rgba(64,120,220,.17),transparent 70%),
+ radial-gradient(620px 480px at 90% 92%,rgba(35,200,120,.11),transparent 70%),
+ radial-gradient(460px 360px at 72% 22%,rgba(150,110,255,.09),transparent 70%)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(57,229,140,.7);border-radius:3px}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:19px;line-height:1.45;margin:6px 0 4px;color:#fff;text-shadow:0 2px 16px rgba(64,120,220,.35)}
+h2{font-size:15px;margin:20px 0 10px;padding:7px 10px;background:linear-gradient(90deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-left:3px solid var(--green);border-radius:9px;color:#fff}
+h3{font-size:14px;margin:13px 0 6px;color:var(--gold)}
+.meta{color:var(--sub);font-size:12px;margin:2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%);box-shadow:0 8px 28px rgba(0,0,0,.26);transition:border-color .2s}
+.card:hover{border-color:var(--line2)}
+.card.hl{border-color:rgba(57,229,140,.45);box-shadow:0 0 0 1px rgba(57,229,140,.18),0 8px 28px rgba(0,0,0,.26)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;margin:1px 3px 1px 0;max-width:100%;overflow-wrap:anywhere}
+.tg{background:rgba(57,229,140,.15);color:var(--green);border:1px solid rgba(57,229,140,.42)}
+.tr{background:rgba(255,93,93,.15);color:var(--red);border:1px solid rgba(255,93,93,.42)}
+.ty{background:rgba(255,197,61,.15);color:var(--gold);border:1px solid rgba(255,197,61,.42)}
+.tb{background:rgba(90,167,255,.15);color:var(--blue);border:1px solid rgba(90,167,255,.42)}
+.tp{background:rgba(177,140,255,.15);color:var(--purple);border:1px solid rgba(177,140,255,.42)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top;word-break:break-all}
+th{background:rgba(255,255,255,.055);color:#d5e2f5;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.up{color:var(--red)}.dn{color:var(--green)}/*红涨绿跌·用户 0928 指示*/.warn{color:var(--gold)}
+.num{font-variant-numeric:tabular-nums}
+.small{font-size:11px;color:var(--sub)}
+.bsp{background:rgba(57,229,140,.08);border-left:3px solid var(--green);padding:6px 9px;border-radius:0 9px 9px 0;margin:7px 0;font-size:12px}
+.risk{background:rgba(255,93,93,.08);border-left:3px solid var(--red);padding:6px 9px;border-radius:0 9px 9px 0;margin:7px 0;font-size:12px}
+.note{background:rgba(255,197,61,.08);border-left:3px solid var(--gold);padding:6px 9px;border-radius:0 9px 9px 0;margin:7px 0;font-size:12px}
+.ignite{background:rgba(57,229,140,.09);border:1px dashed rgba(57,229,140,.55);border-radius:9px;padding:6px 9px;margin:6px 0;font-size:12px}
+.divider{height:1px;background:var(--line);margin:13px 0}
+.big{font-size:16px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}}
+.stock{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin:10px 0;backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%);transition:border-color .2s}
+.stock:hover{border-color:var(--line2)}
+.stock.hl{border-color:rgba(57,229,140,.45);box-shadow:0 0 0 1px rgba(57,229,140,.18)}
+.stock .hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.stock .nm{font-size:15px;font-weight:700;color:#fff}
+.stock .cd{color:var(--sub);font-size:12px;margin-right:4px}
+.stock .hd .clickable{cursor:pointer}
+.stock .hd .clickable:active .nm{color:var(--green)}
+.kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:2px 10px;font-size:12px;margin-top:7px;align-items:start}
+.kv>b{color:var(--sub);font-weight:400;white-space:nowrap;min-width:0;width:88px;max-width:88px;overflow:hidden;text-overflow:ellipsis}
+.kv .v{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;line-break:anywhere}
+@media (max-width:400px){.kv{grid-template-columns:1fr;gap:0 0}.kv b{white-space:normal;margin-top:4px}}
+.must{background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700;letter-spacing:1px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.must{animation:none}}
+.tldr{background:linear-gradient(135deg,rgba(58,110,200,.16),rgba(255,255,255,.04));border:1px solid rgba(90,167,255,.4);border-radius:14px;padding:12px;margin:12px 0;backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%)}
+.tldr li{margin:6px 0 6px 18px;font-size:13px}
+.footer{margin-top:24px;padding:12px;background:var(--card2);border-radius:10px;font-size:11px;color:var(--sub)}
+b.gold{color:#ffc857}
+b.cy{color:#4dd6b8}
+b.exp{color:#7fb3ff}
+.card ul,.card ol{margin:6px 0;padding-left:20px}
+.card li{margin:4px 0}
+.tldr ol{padding-left:20px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.card,.stock,.tldr{background:var(--card-solid)}
+th{background:#1a2340}
+}
+@media print{body{background:#fff;color:#111}body::before{display:none}
+.card,.stock,.tldr{background:#fff;border-color:#ccc;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+h2{background:#f0f2f6;color:#111;border-color:#ccc}h1{color:#111;text-shadow:none}
+th,td{color:#111;border-color:#ddd}th{background:#f0f0f0}
+.must{animation:none}
+}
+/* 次日预测（V5.9g）与空仓池变体 */
+.forecast{background:linear-gradient(135deg,rgba(255,197,61,.13),rgba(255,255,255,.045));border:1px solid rgba(255,197,61,.45);border-radius:14px;padding:10px 12px;margin:9px 0}
+.fc-hd{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.fc-badge{background:var(--gold);color:#14181f;font-size:11px;font-weight:800;padding:1px 9px;border-radius:9px;letter-spacing:1px}
+.fc-sub{font-size:11px;color:var(--sub)}
+.fc-main{font-size:13.5px;line-height:1.6;color:var(--tx);font-weight:600}
+.fc-basis{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub)}
+.empty-pool{text-align:left;border-style:dashed;border-color:rgba(255,93,93,.5)}
+.ep-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:9px;letter-spacing:1px;margin-bottom:6px}
+.ep-main{font-size:13px;line-height:1.7;font-weight:600}
+.ep-cond{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub)}
+
+/* ═══ V5.10：⑥ 板块策略四分组（板块级判断·禁个股） ═══ */
+.sec-grp{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;margin:16px 0 5px;padding:3px 0 3px 9px;border-left:4px solid var(--line2);color:var(--tx,#e9eef7)}
+.sec-grp .sg-n{font-size:11px;font-weight:600;color:var(--sub);margin-left:auto;white-space:nowrap}
+.sec-grp.trend{border-left-color:var(--red)}
+.sec-grp.pullback{border-left-color:var(--gold)}
+.sec-grp.ignition{border-left-color:var(--blue)}
+.sec-grp.avoid{border-left-color:var(--sub)}
+.sec-grp-hint{font-size:11.5px;color:var(--tx);opacity:.72;margin:-1px 0 6px 13px;line-height:1.6}
+.sec-note-top{font-size:11.5px;color:var(--tx);opacity:.75;margin:2px 0 8px;line-height:1.65}
+.sector{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:8px 0}
+.sector:hover{border-color:var(--line2)}
+.sector .sc-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--tx,#e9eef7);line-height:1.55}
+.sector .sc-hd>span:first-child{min-width:0;overflow-wrap:anywhere;line-break:anywhere}
+.sector .sc-stage{flex:0 0 auto;font-size:10.5px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.sector .sc-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 9px;font-size:12px;margin-top:5px;line-height:1.62}
+.sector .sc-row>b{color:var(--sub);font-weight:400;white-space:nowrap}
+.sector .sc-row .v{min-width:0;overflow-wrap:anywhere;line-break:anywhere}
+.sector.avoid{border-style:dashed;border-color:rgba(255,93,93,.38);background:rgba(255,93,93,.05)}
+.sector.avoid .sc-hd{color:var(--tx)}
+@media (max-width:400px){.sector .sc-row{grid-template-columns:1fr;gap:0}.sector .sc-row>b{margin-top:3px}}
+
+/* ═══ V5.10：卡片分析/建议 + 详情弹窗 ═══ */
+.hd-r{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.ana,.adv{font-size:12px;margin-top:7px;padding:6px 9px;border-radius:0 9px 9px 0;line-height:1.68;overflow-wrap:anywhere;line-break:anywhere}
+.ana{background:rgba(90,167,255,.09);border-left:3px solid var(--blue)}
+.adv{background:rgba(255,197,61,.1);border-left:3px solid var(--gold)}
+.ana>b,.adv>b{display:inline-block;min-width:32px;margin-right:5px;font-weight:700}
+.ana>b{color:var(--blue)}.adv>b{color:var(--gold)}
+.dt-btn{margin-left:3px;font-size:10.5px;line-height:1.5;padding:1px 9px;border-radius:999px;border:1px solid var(--line2);background:rgba(127,127,127,.1);color:var(--sub);cursor:pointer;font-family:inherit;vertical-align:middle}
+.dt-btn:hover{color:var(--tx,#e9eef7);border-color:var(--green)}
+.dt-btn:active{transform:translateY(1px)}
+.dt-src{display:none!important}
+.dt-modal{position:fixed;inset:0;z-index:96;background:rgba(6,9,16,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px}
+.dt-modal[hidden]{display:none}
+.dt-panel{position:relative;background:var(--card-solid,#141b31);border:1px solid var(--line2);border-radius:16px;max-width:680px;width:100%;max-height:86vh;overflow:auto;padding:16px 18px 20px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.dt-close{position:sticky;top:0;float:right;z-index:2;background:var(--card-solid,#141b31);border:1px solid var(--line);color:var(--sub);font-size:14px;line-height:1;padding:6px 8px;border-radius:10px;cursor:pointer;font-family:inherit}
+.dt-close:hover{color:var(--tx,#e9eef7);border-color:var(--red)}
+.dt-content{clear:both}
+.dt-h{font-size:16px;font-weight:700;color:var(--tx,#e9eef7);line-height:1.5;padding-right:34px}
+.dt-tag{margin:5px 0 2px}
+.dt-sec{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.dt-k{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:2px}
+.dt-v{font-size:12.5px;line-height:1.75;overflow-wrap:anywhere;line-break:anywhere}
+.dt-basic{display:grid;grid-template-columns:64px minmax(0,1fr) 64px minmax(0,1fr);gap:3px 9px;font-size:12px;line-height:1.65}
+.dt-bk{color:var(--sub);white-space:nowrap}
+.dt-bv{min-width:0;overflow-wrap:anywhere;line-break:anywhere}
+.dt-type{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:rgba(255,197,61,.16);border:1px solid rgba(255,197,61,.5);color:var(--gold);font-size:11px;font-weight:700;white-space:nowrap}
+.dt-type2{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.1);border:1px solid var(--line2);color:var(--sub);font-size:11px;white-space:nowrap}
+.dt-type2.off{background:rgba(255,93,93,.12);border-color:rgba(255,93,93,.5);color:var(--red)}
+.dt-sig{margin:4px 0;padding-left:8px;border-left:2px solid var(--line2);line-height:1.7}
+.dt-sig b{display:inline-block;min-width:58px;margin-right:5px;color:var(--gold);font-weight:600}
+@media (max-width:480px){.dt-basic{grid-template-columns:60px minmax(0,1fr)}}
+
+/* ═══ V5.10e：资讯/板块/次要章节折叠（先给一句人话，展开再看细节） ═══ */
+details.fold{margin:8px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:9px 12px;font-size:12.5px;line-height:1.65}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::marker{content:''}
+details.fold .fold-b{flex:1;min-width:0;color:var(--tx);opacity:.88;overflow-wrap:anywhere;line-break:anywhere}
+details.fold .fold-x{flex:0 0 auto;font-size:11px;color:var(--gold);white-space:nowrap}
+details.fold .fx-close{display:none}
+details.fold[open] .fx-open{display:none}
+details.fold[open] .fx-close{display:inline}
+details.fold>.fold-body{padding:0 12px 10px}
+details.fold[open]>summary{border-bottom:1px dashed var(--line)}
+details.fold.fold-more{background:transparent;border-style:dashed}
+details.fold>summary:hover .fold-x{color:var(--tx)}
+@media print{details.fold{break-inside:auto}details.fold>.fold-body{display:block!important}}
+@media (max-width:560px){.dt-panel{padding:13px 13px 16px;max-height:90vh}.dt-h{font-size:15px}}
+@media print{.dt-btn,.dt-modal{display:none!important}.sector{break-inside:avoid}}
+
+/* ═══ 风格皮肤：拟物化设计（skeuomorphism · 引擎 skeuo）═══ */
+:root{
+  --bg:#e9e3d5;
+  --card:rgba(244,239,227,0.78);
+  --card2:rgba(244,239,227,0.55);
+  --card-solid:#f4efe3;
+  --line:#c4b89e;
+  --line2:#c4b89e;
+  --tx:#3b3427;
+  --sub:#6f6650;
+  --green:#39e58c;
+  --red:#ff5d5d;
+  --gold:#8a5a2b;
+  --blue:#3b6ea5;
+  --purple:#3b6ea5;
+  --blur:6px;
+}
+h1{color:var(--tx);text-shadow:none}
+h2{color:var(--tx)}
+th{color:var(--tx)}
+.stock .nm{color:var(--tx)}
+.stock .hd .clickable:active .nm{color:var(--green)}
+b.gold{color:var(--gold)}
+html{scrollbar-color:var(--sub) var(--card-solid)}
+::-webkit-scrollbar-thumb{background:var(--sub)}
+.tldr{background:linear-gradient(135deg,rgba(58,110,200,.10),rgba(255,255,255,.30))}
+:root{--sk-r:10px;--sk-r2:8px}
+.card,.tldr,.stock,table,.kv,.risk,.sec{border-radius:var(--sk-r)!important}
+.badge,.tag,button{border-radius:var(--sk-r2)!important}
+h1{font-weight:800!important;letter-spacing:-.02em}
+h2{font-weight:800!important;border-left:5px solid var(--blue);padding-left:10px}
+h1,h2{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif!important}
+body{background-image:radial-gradient(120% 80% at 100% 0%,rgba(222,214,196,0.6) 0%,transparent 58%)!important}
+th{background:rgba(0,0,0,.045)!important}
+/* ═══ AI 智能解读日报 · 移动端（主题变量化 · 与策略日报共用风格库） ═══ */
+html{scroll-behavior:smooth}
+.ai-wrap{padding-bottom:78px}
+[data-toc]{scroll-margin-top:14px}
+/* 浮动目录 / 回到顶部（同策略日报骨架语言） */
+.fab{position:fixed;right:16px;z-index:90;border:1px solid var(--line);background:var(--card-solid);color:var(--tx);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-family:inherit}
+.fab-dir{bottom:calc(20px + env(safe-area-inset-bottom,0px));letter-spacing:.2px}
+.fab-top{bottom:calc(64px + env(safe-area-inset-bottom,0px));width:40px;height:40px;padding:0;border-radius:50%;font-size:16px}
+.fab:hover{border-color:var(--gold);color:var(--gold)}
+.fab:active{transform:translateY(1px)}
+.toc-mask{display:none;position:fixed;inset:0;background:rgba(6,9,16,.5);z-index:98;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.toc-mask.show{display:block}
+.toc-panel{visibility:hidden;pointer-events:none;position:fixed;top:0;right:-320px;width:300px;max-width:82vw;height:100vh;background:var(--card-solid);color:var(--tx);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-left:1px solid var(--line);z-index:99;transition:right .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,.22)}
+.toc-panel.open{right:0;visibility:visible;pointer-events:auto}
+.toc-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--tx)}
+.toc-close{background:none;border:1px solid var(--line);border-radius:8px;color:var(--tx);font-size:13px;cursor:pointer;padding:3px 9px;font-family:inherit}
+.toc-close:hover{border-color:var(--red);color:var(--red)}
+.toc-body{overflow-y:auto;flex:1;padding:8px 0}
+.toc-list{margin:0;padding:0 8px;list-style:none}
+.toc-list li{border-bottom:1px dashed var(--line)}
+.toc-list a{display:flex;align-items:center;gap:6px;padding:10px 10px;color:var(--tx);text-decoration:none;font-size:13px;line-height:1.5;border-radius:8px}
+.toc-list a.toc-sub{padding:8px 10px 8px 24px;font-size:12px;color:var(--sub)}
+.toc-list a:hover,.toc-list a:active{color:var(--gold);background:rgba(127,127,127,.09)}
+.toc-list a .toc-dot{width:5px;height:5px;border-radius:50%;background:var(--line2);flex:0 0 auto}
+.toc-list a.toc-sub .toc-dot{width:4px;height:4px;opacity:.65}
+/* 页头 */
+.ai-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.ai-brand{font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--gold);border:1px solid rgba(255,197,61,.48);background:rgba(255,197,61,.12);padding:2px 9px;border-radius:999px}
+.ai-ver{font-size:10.5px;color:var(--sub);border:1px solid var(--line);background:var(--card2);padding:1px 7px;border-radius:999px}
+.ai-sub{font-size:12px;color:var(--sub);line-height:1.65;margin:4px 0 2px}
+.ai-sub b{color:var(--gold)}
+.tagrow{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}
+.tagrow .tag{font-size:10.5px;margin:0}
+/* 次日预测 */
+.ai-forecast{background:linear-gradient(135deg,rgba(255,197,61,.14),var(--card) 68%);border:1px solid rgba(255,197,61,.42);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.ai-forecast .fc-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.ai-forecast .fc-badge{background:var(--gold);color:#14181f;font-size:11px;font-weight:800;padding:1px 9px;border-radius:9px;letter-spacing:.5px}
+.ai-forecast .stance{font-size:11px;font-weight:800;padding:1px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--tx)}
+.ai-forecast .stance.risk{background:rgba(255,93,93,.15);border-color:rgba(255,93,93,.5);color:var(--red)}
+.ai-forecast .stance.warn{background:rgba(255,197,61,.15);border-color:rgba(255,197,61,.5);color:var(--gold)}
+.ai-forecast .stance.ok{background:rgba(57,229,140,.14);border-color:rgba(57,229,140,.45);color:var(--green)}
+.ai-forecast .conf{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+.ai-forecast .fc-main{font-size:15px;font-weight:800;line-height:1.55;color:var(--tx)}
+.ai-forecast .fc-sum{font-size:12.5px;line-height:1.7;color:var(--tx);margin-top:6px}
+.scenarios{display:grid;gap:7px;margin-top:10px}
+.scenario{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+.scenario .sc-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--tx)}
+.scenario .sc-rank{flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;background:rgba(255,197,61,.16);border:1px solid rgba(255,197,61,.45);color:var(--gold)}
+.scenario.main .sc-rank{background:rgba(57,229,140,.15);border-color:rgba(57,229,140,.45);color:var(--green)}
+.scenario .sc-range{margin-left:auto;font-size:11px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.scenario .sc-t{font-size:12px;line-height:1.65;margin-top:4px;color:var(--tx)}
+.scenario .sc-t b{color:var(--gold);font-weight:700}
+.fc-list{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:var(--tx)}
+.fc-list li{margin:3px 0}
+.fc-list li b{color:var(--gold)}
+/* 通用分析块 */
+.ai-kicker{font-size:11.5px;color:var(--sub);margin:-5px 0 8px;line-height:1.65}
+.iview{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:8px 0}
+.iview .iv-h{display:flex;align-items:flex-start;gap:7px;font-size:13px;font-weight:800;line-height:1.5;color:var(--tx)}
+.iview .iv-tag{flex:0 0 auto;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;margin-top:2px;border:1px solid var(--line2);color:var(--sub);background:var(--card2)}
+.iview .iv-tag.warn{color:var(--gold);border-color:rgba(255,197,61,.45);background:rgba(255,197,61,.1)}
+.iview .iv-tag.dn{color:var(--green);border-color:rgba(57,229,140,.4);background:rgba(57,229,140,.08)}
+.iview .iv-tag.up{color:var(--red);border-color:rgba(255,93,93,.4);background:rgba(255,93,93,.08)}
+.iview .iv-t{font-size:12px;line-height:1.7;margin-top:5px;color:var(--tx)}
+.iview .iv-t b{color:var(--gold)}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 9px;min-width:0}
+.stat .sk{font-size:10.5px;color:var(--sub);line-height:1.4}
+.stat .sv{font-size:14px;font-weight:800;color:var(--tx);line-height:1.45;margin-top:1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .sn{font-size:10.5px;color:var(--sub);line-height:1.5;margin-top:1px;overflow-wrap:anywhere}
+.sentbar{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sentchip{font-size:10.5px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:2px 7px;color:var(--sub);line-height:1.4}
+.sentchip b{color:var(--tx);font-weight:700}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.itable{width:100%;border-collapse:collapse;font-size:11.5px;margin:7px 0;table-layout:auto}
+.itable th,.itable td{border:1px solid var(--line);padding:5px 5px;text-align:left;vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+.itable th{background:var(--card2);color:var(--tx);font-weight:700;white-space:nowrap}
+.itable td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.itable td.r{text-align:right}
+.itable .name{font-weight:700;color:var(--tx)}
+.itable .in{color:var(--red)}
+.itable .out{color:var(--green)}
+.flowtbl th:nth-child(1),.flowtbl td:nth-child(1){width:40px;text-align:center}
+.flowtbl th:nth-child(3),.flowtbl td:nth-child(3),.flowtbl th:nth-child(4),.flowtbl td:nth-child(4){text-align:right;white-space:nowrap}
+.catlist{display:grid;gap:6px;margin-top:7px}
+.cat{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.cat .cat-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--sub)}
+.cat .cat-src{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 6px}
+.cat .cat-t{font-size:12.5px;font-weight:700;line-height:1.55;color:var(--tx);margin-top:2px}
+.cat .cat-k{font-size:12px;line-height:1.65;color:var(--tx);margin-top:3px}
+.cat .cat-k b{color:var(--gold)}
+/* 持仓 */
+.acctgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0}
+.acct{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.acct .ak{font-size:10.5px;color:var(--sub)}
+.acct .av{font-size:13.5px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}
+.hcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:9px 0}
+.hcard.act-clear{border-left:3px solid var(--red)}
+.hcard.act-hold{border-left:3px solid var(--green)}
+.hcard.act-watch{border-left:3px solid var(--gold)}
+.hcard .hh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.hcard .hname{font-size:14.5px;font-weight:800;color:var(--tx)}
+.hcard .hcode{font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.hcard .hact{margin-left:auto;font-size:10.5px;font-weight:800;padding:1px 9px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.hcard.act-clear .hact{color:var(--red);border-color:rgba(255,93,93,.5);background:rgba(255,93,93,.1)}
+.hcard.act-hold .hact{color:var(--green);border-color:rgba(57,229,140,.45);background:rgba(57,229,140,.1)}
+.hcard.act-watch .hact{color:var(--gold);border-color:rgba(255,197,61,.45);background:rgba(255,197,61,.1)}
+.hcard .hpx{font-size:11.5px;color:var(--sub);line-height:1.65;margin-top:4px;font-variant-numeric:tabular-nums}
+.hcard .hpx b{color:var(--tx);font-weight:700}
+.hcard .hnote{font-size:12px;line-height:1.7;margin-top:5px;padding:6px 8px;border-radius:0 8px 8px 0;background:rgba(255,197,61,.08);border-left:2px solid var(--gold);color:var(--tx)}
+.hcard.act-clear .hnote{background:rgba(255,93,93,.07);border-left-color:var(--red)}
+.hcard.act-hold .hnote{background:rgba(57,229,140,.07);border-left-color:var(--green)}
+.hcard .hwhy{font-size:11.5px;line-height:1.65;color:var(--tx);margin-top:5px}
+.hcard .htrig{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 7px;font-size:11.5px;line-height:1.65;margin-top:5px}
+.hcard .htrig b{color:var(--sub);font-weight:400;white-space:nowrap}
+.hcard .htrig span{min-width:0;overflow-wrap:anywhere}
+.hcard .hw{font-size:10.5px;color:var(--sub);margin-left:2px}
+/* 板块 */
+.sector-group{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0;background:var(--card2)}
+.sector-group.g-defense{border-left:3px solid var(--gold)}
+.sector-group.g-avoid{border-left:3px solid var(--red)}
+.sector-group.g-pulse{border-left:3px solid var(--blue)}
+.sector-group .sg-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sector-group .sg-name{font-size:13px;font-weight:800;color:var(--tx)}
+.sector-group .sg-badge{font-size:10px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:0 7px;color:var(--sub)}
+.sector-group .sg-sum{font-size:11.5px;line-height:1.65;color:var(--sub);margin-top:4px}
+.sector-group .srow{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:2px 8px;font-size:11.5px;line-height:1.6;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(127,127,127,.22)}
+.sector-group .srow:first-of-type{border-top:0}
+.sector-group .srow .sn{font-weight:700;color:var(--tx)}
+.sector-group .srow .snum{font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sector-group .srow .stake{grid-column:2;color:var(--tx)}
+.sector-group .srow .snum b.in{color:var(--red)}
+.sector-group .srow .snum b.out{color:var(--green)}
+.theme-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.theme-chip{font-size:10.5px;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:2px 7px;line-height:1.45;color:var(--sub)}
+.theme-chip b{color:var(--tx)}
+/* 纪律 / 反方 / footer */
+.rulebox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:8px 0}
+.rulebox .rb-h{font-size:12.5px;font-weight:800;color:var(--tx);margin-bottom:3px}
+.rulebox ul{margin:4px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:var(--tx)}
+.rulebox li{margin:3px 0}
+.rulebox li b{color:var(--gold)}
+.counter{background:rgba(255,197,61,.08);border:1px solid rgba(255,197,61,.32);border-radius:11px;padding:9px 10px;font-size:12px;line-height:1.7;color:var(--tx);margin:8px 0}
+.counter b{color:var(--gold)}
+.ai-note{font-size:10.5px;color:var(--sub);line-height:1.65;margin:5px 0}
+.ai-note b{color:var(--tx)}
+.ai-more{margin-top:7px;border:1px solid var(--line);border-radius:9px;background:var(--card2);overflow:hidden}
+.ai-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 9px;font-size:11.5px;color:var(--sub)}
+.ai-more>summary::-webkit-details-marker{display:none}
+.ai-more>summary::before{content:'▸';color:var(--gold);font-size:11px}
+.ai-more[open]>summary::before{content:'▾'}
+.ai-more .am-b{padding:0 9px 8px}
+.ai-more .am-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:3px 8px;font-size:11.5px;line-height:1.65;padding:5px 0;border-top:1px dashed rgba(127,127,127,.22);color:var(--tx)}
+.ai-more .am-row b{color:var(--gold);font-weight:600;min-width:0}
+.ai-more .am-row span{min-width:0;overflow-wrap:anywhere;color:var(--tx)}
+.ai-cards .stock .tagrow{margin-top:4px}
+.ai-cards .stock .hd .clickable{cursor:pointer}
+.copy-hint{font-size:10.5px;color:var(--sub);margin-top:4px}
+.ai-footer{margin-top:20px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:11px;color:var(--sub);line-height:1.7}
+.ai-footer b{color:var(--tx)}
+.ai-footer ul{margin:4px 0 0;padding-left:17px}
+.ai-footer li{margin:2px 0;overflow-wrap:anywhere}
+@media (max-width:420px){
+ .statgrid,.acctgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scenario .sc-range{margin-left:0;width:100%}
+ .sector-group .srow{grid-template-columns:minmax(68px,auto) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* 末尾一键复制全部个股编码（与策略日报同功能·变量化适配浅/深皮肤） */
+.copylist{margin:12px 0 0}
+.copylist .copyall{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:8px}
+.copylist .cap{flex:1 1 220px;font-size:12px;color:var(--sub);line-height:1.65}
+.copylist .cap b{color:var(--tx);font-weight:600}
+.btn-copy{border:1px solid rgba(255,197,61,.55);background:linear-gradient(180deg,rgba(255,197,61,.16),rgba(255,197,61,.06));color:var(--gold);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;transition:border-color .2s,transform .05s}
+.btn-copy:hover{border-color:var(--gold)}
+.btn-copy:active{transform:translateY(1px)}
+.copy-preview{flex:1 1 100%;margin-top:2px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--card2);font-family:Consolas,Menlo,monospace;font-size:11.5px;color:var(--sub);word-break:normal;overflow-wrap:anywhere;line-height:1.75;max-height:92px;overflow:auto;-webkit-user-select:all;user-select:all}
+.copylist .bsp b{color:var(--tx)}
+@media print{.fab,.toc-panel,.toc-mask,.copylist{display:none!important}.ai-wrap{padding-bottom:0}}
+/* 通用版 · 完整预测块（卡片式，移动端优先） */
+.pred-wrap{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:8px 0}
+.pred-wrap .pw-h{font-size:13px;font-weight:800;color:var(--tx);display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.pred-wrap .pw-h::before{content:'';width:3px;height:13px;border-radius:2px;background:var(--gold);display:inline-block}
+.pred-note{font-size:10.5px;color:var(--sub);line-height:1.6;margin-top:6px}
+.pred-cards{display:grid;gap:6px}
+.pred-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.pred-card .pc-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--tx);margin-bottom:3px}
+.pred-card .pc-name{font-weight:800}
+.pred-card .pc-bias{font-size:10px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:0 7px;color:var(--sub);background:var(--card2)}
+.pred-card .pc-bias.warn{color:var(--gold);border-color:rgba(255,197,61,.45)}
+.pred-card .pc-bias.dn{color:var(--green);border-color:rgba(57,229,140,.4)}
+.pred-card .pc-range{margin-left:auto;font-size:11px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.pred-card .pc-time{font-size:12px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.pred-card .pc-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 8px;font-size:11.5px;line-height:1.65;margin-top:3px;color:var(--tx)}
+.pred-card .pc-row b{color:var(--sub);font-weight:500;white-space:nowrap}
+.pred-card .pc-row span{min-width:0;overflow-wrap:anywhere}
+.pathbox{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin:7px 0}
+.pathbox .pb-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--tx)}
+.pathbox .pb-badge{font-size:10px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:0 7px;color:var(--gold);background:rgba(255,197,61,.1)}
+.pathbox .pb-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 8px;font-size:11.5px;line-height:1.65;margin-top:4px;color:var(--tx)}
+.pathbox .pb-row b{color:var(--sub);font-weight:500;white-space:nowrap}
+.pathbox .pb-row span{min-width:0;overflow-wrap:anywhere}
+</style>
+<style>
+/* ═══ AI 智能日报个股深析 · 一次性移动端专题 ═══ */
+.h2-code{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px;font-variant-numeric:tabular-nums}
+.ov-card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:8px 0}
+.ov-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ov-rank{font-size:11px;font-weight:800;color:var(--gold)}
+.ov-name{font-size:15px;font-weight:800;color:var(--tx);text-decoration:none}
+.ov-name:hover{color:var(--gold)}
+.ov-code{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.ov-str{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+.ov-thesis{font-size:12px;line-height:1.7;margin:6px 0;color:var(--tx)}
+.ov-thesis b{color:var(--gold)}
+.ov-metrics{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.ov-m{font-size:10.5px;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:1px 6px;color:var(--sub);line-height:1.5}
+.ov-m b{color:var(--tx);font-weight:600}
+.ov-foot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sub);margin-top:6px}
+.ov-link{margin-left:auto;color:var(--gold);text-decoration:none;font-weight:700}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--sub);white-space:nowrap;line-height:1.55}
+.badge.exec{color:var(--green);border-color:rgba(57,229,140,.45);background:rgba(57,229,140,.12)}
+.badge.obs{color:var(--blue);border-color:rgba(90,167,255,.45);background:rgba(90,167,255,.12)}
+.badge.rk-high{color:var(--red);border-color:rgba(255,93,93,.5);background:rgba(255,93,93,.12)}
+.badge.rk-midhigh{color:var(--gold);border-color:rgba(255,197,61,.5);background:rgba(255,197,61,.10)}
+.badge.rk-mid{color:var(--sub)}
+.badge.rk-low{color:var(--green);border-color:rgba(57,229,140,.4);background:rgba(57,229,140,.10)}
+.badge.st-hi{color:var(--gold);border-color:rgba(255,197,61,.5);background:rgba(255,197,61,.12)}
+.badge.st-midhi{color:var(--blue);border-color:rgba(90,167,255,.45);background:rgba(90,167,255,.10)}
+.badge.st-mid{color:var(--tx)}
+.badge.st-midlow{color:var(--sub)}
+.badge.st-low{color:var(--green);border-color:rgba(57,229,140,.4);background:rgba(57,229,140,.08)}
+.rk-high{color:var(--red)}.rk-midhigh{color:var(--gold)}.rk-mid{color:var(--tx)}.rk-low{color:var(--green)}
+.st-hi{color:var(--gold)}.st-midhi{color:var(--blue)}.st-mid{color:var(--tx)}.st-midlow{color:var(--sub)}.st-low{color:var(--green)}
+.gatebox{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin:7px 0}
+.gb-h{font-size:12px;font-weight:800;color:var(--tx);margin-bottom:4px}
+.ks .kvrow,.lrow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:3px 8px;font-size:11.5px;line-height:1.65;padding:3px 0}
+.ks b,.lrow b{color:var(--sub);font-weight:500;white-space:nowrap}
+.ks span,.lrow span{min-width:0;overflow-wrap:anywhere;color:var(--tx)}
+.rule-ul{margin:4px 0 0;padding-left:18px;font-size:12px;line-height:1.7}
+.rule-ul li{margin:3px 0}
+.rule-ul li b{color:var(--gold)}
+.deep-card{padding:13px 12px}
+.stk-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.thesis{background:linear-gradient(135deg,rgba(255,197,61,.13),var(--card2) 78%);border:1px solid rgba(255,197,61,.38);border-radius:11px;padding:9px 10px;font-size:12.5px;line-height:1.75;margin:8px 0;color:var(--tx)}
+.thesis b{color:var(--gold)}
+.scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:5px;margin:7px 0}
+.score{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 7px}
+.score .sd{font-size:10.5px;color:var(--sub)}
+.score .ss{font-size:12px;color:var(--gold);letter-spacing:.5px;font-weight:700}
+.score .sn{font-size:9.8px;color:var(--sub);line-height:1.45}
+.deep-card h3{font-size:13px;margin:15px 0 6px;color:var(--tx);display:flex;align-items:center;gap:5px;border-left:3px solid var(--gold);padding-left:7px}
+.logicbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin:5px 0}
+.valbox{display:grid;gap:6px;margin:6px 0}
+.vrow{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.vhead{display:flex;align-items:baseline;gap:6px;font-size:11.5px;flex-wrap:wrap}
+.vk{color:var(--sub)}
+.vtag{font-size:10px;font-weight:700;padding:0 6px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.vtag.low{color:var(--red);border-color:rgba(255,93,93,.45);background:rgba(255,93,93,.08)}
+.vtag.mid{color:var(--sub)}
+.vtag.high{color:var(--green);border-color:rgba(57,229,140,.45);background:rgba(57,229,140,.08)}
+.vv{font-weight:800;color:var(--tx);margin-left:auto;font-variant-numeric:tabular-nums}
+.vbar{height:5px;border-radius:3px;background:var(--card);overflow:hidden;margin:5px 0 3px}
+.vbar span{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.vsub{font-size:10px;color:var(--sub);line-height:1.5}
+.deep-card .kv{grid-template-columns:86px minmax(0,1fr);gap:3px 9px}
+.deep-card .kv>b{width:86px;max-width:86px;white-space:normal}
+.risk-list{display:grid;gap:5px;margin:6px 0}
+.risk-item{display:grid;grid-template-columns:58px 44px minmax(0,1fr);gap:4px 6px;align-items:start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:11.5px;line-height:1.55}
+.risk-dim{font-weight:700;color:var(--tx)}
+.risk-lv{font-size:10px;font-weight:700;text-align:center;border-radius:999px;padding:1px 4px;border:1px solid var(--line2);white-space:nowrap}
+.risk-lv.high{color:var(--red);border-color:rgba(255,93,93,.5);background:rgba(255,93,93,.10)}
+.risk-lv.midhigh{color:var(--gold);border-color:rgba(255,197,61,.5);background:rgba(255,197,61,.10)}
+.risk-lv.mid{color:var(--sub)}
+.risk-lv.low{color:var(--green);border-color:rgba(57,229,140,.4);background:rgba(57,229,140,.08)}
+.risk-tx{min-width:0;overflow-wrap:anywhere;color:var(--tx)}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:5px;margin:6px 0}
+.lv{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.lvk{font-size:10px;color:var(--sub);line-height:1.4}
+.lvv{font-size:12px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.45}
+@media (max-width:420px){
+ .risk-item{grid-template-columns:52px 40px minmax(0,1fr)}
+ .deep-card .kv{grid-template-columns:1fr}
+ .deep-card .kv>b{width:auto;max-width:none;margin-top:4px}
+}
+</style>
+
+<style>
+/* ═══ AI 智能日报评估复盘（一次性）追加样式 ═══ */
+.vd{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);color:var(--sub);white-space:nowrap;line-height:1.55}
+.vd.hit{color:var(--green);border-color:rgba(57,229,140,.45);background:rgba(57,229,140,.12)}
+.vd.miss{color:var(--red);border-color:rgba(255,93,93,.5);background:rgba(255,93,93,.12)}
+.vd.part{color:var(--gold);border-color:rgba(255,197,61,.5);background:rgba(255,197,61,.10)}
+.ev-card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:7px 0}
+.ev-h{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:var(--tx);line-height:1.5}
+.ev-h .ev-t{flex:1 1 180px;min-width:0}
+.ev-body{font-size:12px;line-height:1.72;color:var(--tx);margin-top:5px;overflow-wrap:anywhere}
+.ev-body b{color:var(--gold)}
+.ev-src{font-size:10.5px;color:var(--sub);margin-top:5px;overflow-wrap:anywhere}
+.pc-range.up{color:var(--red)}
+.pc-range.dn{color:var(--green)}
+code{font-family:Consolas,Menlo,monospace;font-size:11px;background:rgba(127,127,127,.14);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.gatebox .ks .kvrow{grid-template-columns:112px minmax(0,1fr)}
+.gatebox .ks b{white-space:normal;line-height:1.5}
+@media (max-width:420px){.gatebox .ks .kvrow{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap ai-wrap">
+  <button type="button" class="fab fab-dir" id="fabDir" aria-label="打开目录">☰ 目录</button>
+  <button type="button" class="fab fab-top" id="fabTop" aria-label="回到顶部" title="回到顶部">↑</button>
+  <div class="toc-mask" id="tocMask"></div>
+  <aside class="toc-panel" id="tocPanel" role="dialog" aria-modal="true" aria-label="报告目录">
+    <div class="toc-hd"><b>📑 目录</b><button type="button" class="toc-close" id="tocClose" aria-label="关闭">✕</button></div>
+    <nav class="toc-body"><ol class="toc-list"></ol></nav>
+  </aside>
+
+  <div class="ai-topbar">
+    <span class="ai-brand">🧠 AI 智能日报 · 评估复盘</span>
+    <span class="ai-ver">AI-EVAL-1.5</span>
+  </div>
+  <h1>1228 复盘：主档 2,155–2,224 命中、超跌反抽非反转与持币都对，同庆楼清仓躲跌停；但低开高走路径与预期相反、通信设备硬排除错过净流入第一，信雅达清仓令撞 +3.99%——AI 专家逻辑 PASS（0 FAIL / 1 WARN）</h1>
+  <div class="ai-sub">
+    目标 <b style="color:var(--gold)">2026-12-28（周一）</b> · 数据基准 2026-12-28 收盘 · 生成 2026-12-28 19:20
+    <br>评估对象：AI 智能解读日报（目标 1228，2026-12-27 23:20 生成，数据基准 12-25 收盘 + 12-26/27 周末资讯）。对照：12-28 收盘 cache.db（腾讯 qt.gtimg 快照 19:06 写入 5,221 行、qfq）、pack_1228（19:09：情绪 27 / 涨停 53 / 跌停 59 / 炸板 16）、sector_flow_ths_daily 1228（19:08，476 行）、engine/aiz_pick.py --date 1228 复算、check_ai_daily_logic.py 门禁。
+  </div>
+  <div class="tagrow"><span class="tag tb">AI 专家视角</span><span class="tag tb">目标 1228</span><span class="tag tb">盘后评估</span><span class="tag tb">超跌反抽</span><span class="tag tb">多角度深评</span></div>
+  <div class="note" style="margin-top:8px"><b>怎么读本页</b>：这是盘后评估，不是预测。先看一句话与评分卡，再逐条对账「说对 / 说错」，然后看 AI 专家逻辑审查（门禁 L1–L6 + 实质一致性 + 翻转链），最后用 6 个镜头做深度评估（量化基准率 / 风控 / 行为金融 / 开源 GitHub / 短线风格 / 执行复盘）；每个镜头末尾都有一句「白话」，不熟悉术语也能看懂。</div>
+
+  <h2 id="sec-verdict" data-toc="🎯 结论速览">🎯 结论速览</h2>
+  <div class="thesis" style="font-size:13px"><b>一句话</b>：1228 是「低开探底 → 超跌反抽 → 缩量弱修复」日（创业板开 <b class="dn">2,177.17（-0.56%）</b> → 低 <b>2,169.23</b> → 高 <b>2,212.06</b> → 收 <b class="up">2,194.40（+0.23%）</b>；成交 <b>11,293 亿（-7.3%、0.73×20 日均）</b>、涨 <b>1,903</b> / 跌 <b>3,138</b>、中位 -0.51%；涨停 <b>53</b> / 跌停 <b>59</b> / 炸板 16、晋级 2/9=22.2%、最高 3 板、情绪 <b>30→27</b> 偏冷）。日报 <b class="up">主档 2,155–2,224 区间命中</b>（全天高低点与收盘全部落在区间内）、<b class="up">「成交&lt;1.3 万亿 + 涨停 30–60 + 跌停≥30 → 超跌反抽、不是反转」三项全中</b>、<b class="up">基准持币 + 不新开/观望</b> 与 <b class="up">清 6 只</b>（6 只中 5 只收跌，同庆楼开盘清仓躲过 -10.02% 跌停）方向对；但 <b class="dn">开盘路径「平开或小幅高开」被低开高走打脸</b>、<b class="dn">通信设备被列「硬排除」却成当日净流入第 1（+16.86 亿、+0.97%，CPO/PCB/光纤/元件齐回补）</b>、<b class="dn">信雅达清仓令撞 +3.99% 上涨</b>；AI 专家逻辑 <b class="up">PASS（0 FAIL / 1 WARN）</b>。</div>
+  <div class="statgrid"><div class="stat"><div class="sk">创业板 1228</div><div class="sv" style="font-size:12.5px">2,194.40 <span class="up">+0.23%</span></div></div><div class="stat"><div class="sk">日报主档</div><div class="sv" style="font-size:12.5px"><span class="up">命中</span> 2,155–2,224</div></div><div class="stat"><div class="sk">AI 专家逻辑</div><div class="sv" style="font-size:12.5px"><span class="up">PASS · 0 FAIL</span></div></div><div class="stat"><div class="sk">报告清仓令</div><div class="sv" style="font-size:12.5px">5 跌 1 涨 · 少亏约 290 元</div></div></div>
+  <div class="tldr"><ul><li><b>实际盘面</b>：创业板开 2,177.17（-0.56%）→ 低 2,169.23 → 高 2,212.06 → 收 <b class="up">2,194.40（+0.23%）</b>；上证 -0.11%（3,553.67）、深成 -0.34%（10,274.88）、科创50 <b class="dn">-1.83%</b>（1,212.07）、沪深300 -0.07%（3,899.96）、上证50 -0.10%（2,748.94）；成交 <b>11,293.0 亿（-7.3%、0.73×20 日均 1.554 万亿）</b>；涨 <b>1,903</b> / 跌 <b>3,138</b> / 平 174，中位 <b class="dn">-0.51%</b>；涨停 <b>53</b> / 跌停 <b>59</b> / 炸板 16（23.2%）、晋级率 2/9=22.2%、最高 3 板（天融信 / *ST如意）、竞价溢价 0.91%、赚钱效应 +1.78%、情绪 <b class="warn">30→27 偏冷</b>。</li><li><b>说对</b>：主档 <b>2,155–2,224 区间</b>命中（低 2,169.23 / 高 2,212.06 / 收 2,194.40）；量能三项「成交 &lt;1.3 万亿、涨停 30–60、跌停 ≥30 → 超跌反抽、不是反转」全部命中；基准持币 + 不新开/观望 对（科创50 -1.83%、中位 -0.51%、跌 3,138 家）；清 6 只 5 对 1 错——同庆楼开盘 11.79 → 收 11.13 跌停（-10.02%）躲过续跌，璞源 -3.17%、昆船 -1.86%、众生 -0.49%、芒果 -0.35%；机器人 / AI 继续回避对（机器人 -0.82% / -43.50 亿、人形 -1.04% / -45.34 亿、AI -0.87% / -46.05 亿）；网安「高开不追」对（启明星辰高开 +4.65% → 收 +1.09%、恒宝 -7.30%、爱丽家居 -10.02%）；AIZ 5 观察位不执行对（等权 -0.15%）。</li><li><b>说错</b>：开盘路径「平开或小幅高开」落空（实际低开 -0.56% 后高走，方向相反）；<b>通信设备被列「硬排除」</b>——实际通信设备 <b class="up">+0.97% / +16.86 亿（行业净流入第 1）</b>，CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、元件 +1.14% / +15.23 亿；<b>信雅达清仓令撞 +3.99%</b>（开 12.00 / 高 12.20 / 收 12.00，6 只中唯一上涨）；璞源跳空低开 -4.32% 开 16.61 直接低于触发价 17.20，「跌破即清」等于开盘卖在全天最低附近（低 16.58 / 收 16.81）；周末暖风下「高开」假设未兑现。</li><li><b>最关键的矛盾</b>：<code>H 仅涨跌家数</code> 是昨日收盘的 0/1 开关——12-25 涨 711 &lt; 跌 4,446 → 1228 基准持币；12-28 涨 1,903 &lt; 跌 3,138 → 1229 仍持币。用 2024-01-02~2026-12-28 全样本（n=723）检验：「涨&lt;跌」后次日创业板平均 <b class="up">+0.09%</b>（2026 年 +0.19%、胜率 54.3%），「涨&gt;跌」后 2026 年平均 <b class="dn">-0.53%</b>（胜率 38.5%）——<b>它是风控后视镜，不是方向预测器</b>；今天 +0.23% 正落在「涨&lt;跌后次日偏正」的统计里，单日 n=1 不构成调参依据。</li><li><b>AI 专家逻辑</b>：<code>check_ai_daily_logic.py</code> <b class="up">PASS（0 FAIL / 1 WARN）</b>：L1 pool=aiz_pool_1225 ✓；L2 翻转条件只写「涨家数 &gt; 跌家数」、未夹带成交额/MA20/MA10/ETF ✓；L3 基准持币与 variant_gate_ok=False 一致 ✓；L4 引用引擎原文 涨 711 / 跌 4,446、ETF 2.255 vs MA10 2.332 ✓；L6 防御/回避标注「独立判断，非引擎输出」✓；WARN = L5 etf_daily 最新 12-24 落后信号日 12-25（H 变体不计入生效闸门）。实质一致：今日 1,903 &lt; 3,138、创业板 2,194.40 &lt; MA10 2,289.25 → 闸门仍未过，翻转链未误触发。</li><li><b>账户 / 执行</b>：12-28 交割单尚未入账（journal.json 最新仍为 12-25 22:03），本页为<b>静态测算</b>：6 只持仓 12-25 收盘市值 90,694 元，若持有到 12-28 收盘 <b class="dn">-1,745 元（-1.92%）</b>，若开盘价清仓 <b class="dn">-1,455 元（-1.60%）</b> → <b>少亏约 290 元</b>；按报告触发位估算（众生 ~22.9 / 信雅达 12.0 等）约 -575 元（-0.63%），<b>少亏约 1,170 元（估算）</b>。最大功臣同庆楼；最大遗留风险仍是众生药业 41.0%（若仍未清，今日 -0.49% ≈ -242 元，41% 单票风险未解除）。</li></ul></div>
+
+  <h2 id="sec-score" data-toc="🗂 维度评分卡">🗂 维度评分卡</h2>
+  <div class="pred-cards">
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">指数方向 / 基准 stance</span><span class="vd hit" style="margin-left:auto">持币方向对 · 微红属反抽</span></div>
+      <div class="pc-row"><b>判断</b><span>基准持币（H 变体：涨 711 &lt; 跌 4,446 → 闸门未过）；执行档位：不新开 / 观望</span></div>
+      <div class="pc-row"><b>实际</b><span>创业板 <b class="up">+0.23%</b> 收 2,194.40（开 2,177.17 / 高 2,212.06 / 低 2,169.23）；上证 -0.11%、深成 -0.34%、科创50 <b class="dn">-1.83%</b>；涨 1,903 &lt; 跌 3,138、中位 -0.51% → 指数微红属超跌反抽，广度仍负</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">情景三档（主 / 次 / 尾）</span><span class="vd hit" style="margin-left:auto">主档命中 · 次档/尾部未触发</span></div>
+      <div class="pc-row"><b>判断</b><span>主档 2,155–2,224 区间震荡（反压 2,224.06 / 2,250.14）；次档 站上 2,250.14 → 2,260.97 / 2,302.07；尾部 跌破 2,155.01 → 2,129.49 → 2,112.74</span></div>
+      <div class="pc-row"><b>实际</b><span>高 2,212.06 &lt; 2,224.06、低 2,169.23 &gt; 2,155.01、收 2,194.40 → 全天在 2,155–2,224 区间内；次档 / 尾部均未触发</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">开盘路径 / 触发方式</span><span class="vd part" style="margin-left:auto">区间对 · 日内路径相反</span></div>
+      <div class="pc-row"><b>判断</b><span>平开或小幅高开；早盘反抽 2,224.06–2,250.14 不过 → 回落 2,155.01 上方震荡</span></div>
+      <div class="pc-row"><b>实际</b><span>低开 2,177.17（<b class="dn">-0.56%</b>）→ 探 2,169.23 → 高走 2,212.06 → 收 2,194.40；「低开高走」与「平/高开回落」方向相反，且 2,224.06 未触及</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">量能 / 广度 / 情绪</span><span class="vd hit" style="margin-left:auto">三项全落区间 · 反抽非反转命中</span></div>
+      <div class="pc-row"><b>判断</b><span>成交 &lt;1.3 万亿、涨停 30–60 家、跌停 ≥30 家 → 超跌反抽、不是反转</span></div>
+      <div class="pc-row"><b>实际</b><span>成交 <b>11,293 亿（-7.3%、0.73×20 日均 1.554 万亿）</b>；涨停 <b>53</b> / 跌停 <b>59</b> / 炸板 16（23.2%）、晋级 2/9=22.2%、最高 3 板、情绪 30→27、竞价溢价 0.91%、赚钱效应 +1.78%</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">风格 / 板块资金</span><span class="vd part" style="margin-left:auto">机器人/AI 回避对 · 通信硬排除错</span></div>
+      <div class="pc-row"><b>判断</b><span>防守 / 红利 只观察不追高；科技 + 机器人链 硬排除（半导体 / 通信设备 / 机器人链）；网安 / 题材 只做右侧确认、高开不追；光伏 / 锂电 只观察</span></div>
+      <div class="pc-row"><b>实际</b><span>行业净流入 41/90、概念 133/386。流入：通信设备 <b class="up">+0.97% / +16.86 亿（行业第 1）</b>、元件 +1.14% / +15.23 亿、CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿；流出：机器人 -0.82% / -43.50 亿、人形 -1.04% / -45.34 亿、AI -0.87% / -46.05 亿、AI应用 -1.16% / -45.76 亿、半导体 -0.96%（中芯 -5.15%）；银行 +0.14% / -4.49 亿、保险 -0.64% / -3.55 亿、高股息 +0.26% / +6.95 亿</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">持仓操作（6 只 + R爱康1）</span><span class="vd part" style="margin-left:auto">6 清 5 对 1 错 · 同庆楼躲跌停</span></div>
+      <div class="pc-row"><b>判断</b><span>清 众生药业 / 璞源材料 / 同庆楼 / 芒果超媒 / 昆船智能 / 信雅达 六只至 0%；R爱康1 不操作</span></div>
+      <div class="pc-row"><b>实际</b><span>同庆楼 <b class="dn">-10.02% 跌停</b>（开 11.79 → 收 11.13）、璞源 <b class="dn">-3.17%</b>（开 16.61 / 低 16.58 / 收 16.81）、昆船 <b class="dn">-1.86%</b>（低 19.63）、众生 <b class="dn">-0.49%</b>（高 23.29 / 低 22.21）、芒果 <b class="dn">-0.35%</b>；信雅达 <b class="up">+3.99%</b>（开 12.00 / 高 12.20 / 收 12.00，唯一上涨）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">AIZ 池与规则</span><span class="vd hit" style="margin-left:auto">0 执行合规 · 观察池 -0.15%</span></div>
+      <div class="pc-row"><b>判断</b><span>0 只严格突破候选 + 5 只观察位（生物股份 / 柏楚电子 / 华新建材 / 南凌科技 / 国科天成），全部不可买、不执行</span></div>
+      <div class="pc-row"><b>实际</b><span>5 只均未转严格（收上前 20 日高 + 量比≥1.5 均未满足：生物 14.87 &lt; 15.15 / 量比 0.83、柏楚 105.17 &lt; 107.60 / 0.88、华新 29.64 &lt; 29.80 / 1.36、南凌 16.96 &lt; 18.09 / 1.01、国科 72.89 &lt; 74.39 / 1.15）；等权 <b class="dn">-0.15%</b> vs 创业板 +0.23%（-0.38pct）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">翻转 / 作废条件</span><span class="vd hit" style="margin-left:auto">条件均未误触发</span></div>
+      <div class="pc-row"><b>判断</b><span>闸门翻转：涨家数 &gt; 跌家数 才可能转为通过；次档需 站上 2,250.14 + 成交 ≥1.3 万亿 + 涨停 ≥80 + 跌停 ≤15 + 涨 &gt; 跌；尾部：跌破 2,155.01</span></div>
+      <div class="pc-row"><b>实际</b><span>涨 1,903 &lt; 跌 3,138 → 闸门仍未过；最高 2,212.06 &lt; 2,250.14、成交 11,293 亿 &lt; 1.3 万亿、涨停 53 &lt; 80、跌停 59 &gt; 15 → 次档不成立；低 2,169.23 &gt; 2,155.01 → 尾部未触发；创业板 2,194.40 &lt; MA10 2,289.25 → 0 层闸门未过</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">AI 专家逻辑门禁</span><span class="vd hit" style="margin-left:auto">PASS · 0 FAIL / 1 WARN</span></div>
+      <div class="pc-row"><b>判断</b><span>L1–L6 必过（check_ai_daily_logic.py）</span></div>
+      <div class="pc-row"><b>实际</b><span>check_ai_daily_logic.py <b>PASS（0 FAIL / 1 WARN）</b>：L1 pool=aiz_pool_1225 ✓；L2 翻转条件只写「涨家数 &gt; 跌家数」✓；L3 基准持币与 variant_gate_ok=False 一致 ✓；L4 引擎原文 涨 711 / 跌 4,446、ETF 2.255 vs MA10 2.332 ✓；L6 防御 / 回避标注「独立判断，非引擎输出」✓；WARN = L5 etf_daily 最新 12-24 落后信号日 12-25（H 变体不计入生效闸门）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">外部变量 / 催化</span><span class="vd part" style="margin-left:auto">不改闸门对 · 高开假设落空</span></div>
+      <div class="pc-row"><b>判断</b><span>周末利好（工业利润 +14.8%、HBM4E 量产、中证协平准基金建议、工信部光伏/锂电产能调控、台积电提价、谐波涨价）→ 只改开盘情绪、不改闸门；网安高开不追；半导体 / 通信若高开按反抽不追</span></div>
+      <div class="pc-row"><b>实际</b><span>创业板低开 -0.56%（未高开）后高走；网安：启明星辰开 18.22（+4.65%）→ 高 19.00（+9.13%）→ 收 17.60（+1.09%），天融信一字 3 板 +10.04%、恒宝 -7.30%、爱丽家居 -10.02%；通信 / 光模块 / PCB / 光纤全天走强（通信设备 +0.97% / 净流入第 1）、半导体 -0.96%；指数仍在闸门下</span></div>
+    </div>
+  </div>
+  <div class="pred-note">判定口径：hit=与盘面一致；part=部分对 / 部分错；miss=与盘面相反或落空。评分卡 <b>6 命中 / 4 部分 / 0 落空</b>——这是「<b>区间与风控写对、路径与一条硬排除写错</b>」的一天：主档区间、量能三项、基准持币、清仓令、AIZ 不执行、翻转条件与逻辑门禁都对了；日内路径假设（低开高走 vs 平/高开回落）、通信设备硬排除、信雅达清仓令、周末利好→高开预期错了。单日 n=1 不构成调参依据（同昨日口径）。</div>
+
+  <h2 id="sec-actual" data-toc="📊 1228 实际 vs 日报预期">📊 1228 实际 vs 日报预期</h2>
+  <div class="ai-note">以下均为 2026-12-28 收盘口径（cache.db 腾讯快照 19:06 写入 5,221 行、qfq；pack_1228 19:09；sector_flow_ths_daily 1228 19:08；engine/aiz_pick.py --date 1228）。与日报（目标 1228，12-27 23:20 生成，数据基准 12-25 收盘 + 周末资讯）逐项对照。</div>
+  <div class="pred-cards">
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">指数路径 / 基准判断</span><span class="vd hit" style="margin-left:auto">基准持币对 · 微红属反抽</span></div>
+      <div class="pc-row"><b>预期</b><span>基准持币（H：涨 711 &lt; 跌 4,446 闸门未过）· 执行档位：不新开 / 观望；主档 2,155–2,224 区间震荡、反压 2,224.06 / 2,250.14</span></div>
+      <div class="pc-row"><b>实际</b><span>开 2,177.17（-0.56%）→ 低 2,169.23 → 高 2,212.06 → 收 <b class="up">2,194.40（+0.23%）</b>；上证 -0.11%（3,553.67）、深成 -0.34%（10,274.88）、科创50 <b class="dn">-1.83%</b>（1,212.07）、沪深300 -0.07%（3,899.96）、上证50 -0.10%（2,748.94）；涨 1,903 / 跌 3,138 / 平 174、中位 -0.51%</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">情景三档（主 / 次 / 尾）</span><span class="vd hit" style="margin-left:auto">主档命中 · 次档/尾部未触发</span></div>
+      <div class="pc-row"><b>预期</b><span>主档 2,155–2,224 区间震荡；次档 站上 2,250.14 → 2,260.97 / 2,302.07；尾部 跌破 2,155.01 → 2,129.49 → 2,112.74</span></div>
+      <div class="pc-row"><b>实际</b><span>最高 2,212.06 &lt; 2,224.06（未及反压）→ 最低 2,169.23 &gt; 2,155.01（未破前低）→ 收 2,194.40；全天在 2,155–2,224 区间内；2,250.14 / 2,155.01 均未触及</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">量能 / 广度 / 情绪</span><span class="vd hit" style="margin-left:auto">三项全落区间 · 反抽非反转命中</span></div>
+      <div class="pc-row"><b>预期</b><span>成交 &lt;1.3 万亿、涨停 30–60 家、跌停 ≥30 家 → 超跌反抽、不是反转</span></div>
+      <div class="pc-row"><b>实际</b><span>成交 <b>11,293 亿（-7.3%、0.73×20 日均 1.554 万亿）</b>；涨停 <b>53</b> / 跌停 <b>59</b> / 炸板 16（23.2%）、晋级 2/9=22.2%、最高 3 板（天融信 / *ST如意）、情绪 <b class="warn">30→27 偏冷</b>、竞价溢价 0.91%、赚钱效应 +1.78%；涨 1,903 / 跌 3,138、中位 -0.51%</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">风格 / 板块资金</span><span class="vd part" style="margin-left:auto">机器人/AI 回避对 · 通信硬排除错</span></div>
+      <div class="pc-row"><b>预期</b><span>防守 / 红利 只观察不追高；科技 + 机器人链 硬排除（半导体 / 通信设备 / 机器人链）；网安 / 题材 只做右侧确认、高开不追；光伏 / 锂电 只观察</span></div>
+      <div class="pc-row"><b>实际</b><span>行业净流入 41/90、概念 133/386（较 12-25 的 12/90、22/387 明显修复）。流入：通信设备 <b class="up">+0.97% / +16.86 亿（行业第 1）</b>、元件 +1.14% / +15.23 亿、CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、5G +22.99 亿、数据中心(AIDC) +21.90 亿；流出：机器人概念 <b class="dn">-0.82% / -43.50 亿</b>、人形机器人 -1.04% / -45.34 亿、人工智能 -0.87% / -46.05 亿、AI应用 -1.16% / -45.76 亿、半导体 -0.96% / -0.69 亿（中芯 -5.15%）；银行 +0.14% / -4.49 亿、保险 -0.64% / -3.55 亿、高股息 +0.26% / +6.95 亿、中特估 +0.68% / +12.26 亿、光伏设备 +0.33% / +4.78 亿、电池 +1.14% / +2.00 亿</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">持仓操作（6 只 + R爱康1）</span><span class="vd part" style="margin-left:auto">6 清 5 对 1 错（同庆楼躲跌停）</span></div>
+      <div class="pc-row"><b>预期</b><span>清 众生药业 / 璞源材料 / 同庆楼 / 芒果超媒 / 昆船智能 / 信雅达 六只至 0%；R爱康1 不操作</span></div>
+      <div class="pc-row"><b>实际</b><span>同庆楼 <b class="dn">-10.02% 跌停</b>（开 11.79 → 收 11.13）、璞源 <b class="dn">-3.17%</b>（开 16.61 / 高 17.83 / 低 16.58 / 收 16.81）、昆船 <b class="dn">-1.86%</b>（开 20.05 / 高 20.60 / 低 19.63 / 收 20.02）、众生 <b class="dn">-0.49%</b>（开 22.50 / 高 23.29 / 低 22.21 / 收 22.50）、芒果 <b class="dn">-0.35%</b>（开 22.37 / 高 22.94 / 收 22.53）；信雅达 <b class="up">+3.99%</b>（开 12.00 / 高 12.20 / 低 11.50 / 收 12.00，唯一上涨）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">AIZ 池与规则</span><span class="vd hit" style="margin-left:auto">0 执行合规 · 观察池 -0.15%</span></div>
+      <div class="pc-row"><b>预期</b><span>0 只严格突破候选 + 5 只观察位（生物股份 / 柏楚电子 / 华新建材 / 南凌科技 / 国科天成），全部不可买、不执行</span></div>
+      <div class="pc-row"><b>实际</b><span>5 只均未转严格（前 20 日高 + 量比≥1.5 未满足）：生物股份 -0.40%（量比 0.83，14.87 &lt; 15.15）、柏楚电子 -0.76%（0.88，105.17 &lt; 107.60）、华新建材 <b class="up">+1.13%</b>（1.36，29.64 &lt; 29.80 最接近）、南凌科技 -0.93%（1.01，16.96 &lt; 18.09）、国科天成 +0.21%（1.15，72.89 &lt; 74.39）；等权 <b class="dn">-0.15%</b> vs 创业板 +0.23%（跑输 0.38pct）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">翻转 / 作废条件</span><span class="vd hit" style="margin-left:auto">条件均未误触发</span></div>
+      <div class="pc-row"><b>预期</b><span>闸门翻转：涨家数 &gt; 跌家数 才可能转为通过；次档需 站上 2,250.14 + 成交 ≥1.3 万亿 + 涨停 ≥80 + 跌停 ≤15 + 涨 &gt; 跌；尾部：跌破 2,155.01</span></div>
+      <div class="pc-row"><b>实际</b><span>涨 1,903 &lt; 跌 3,138 → 生效闸门仍未过；最高 2,212.06 &lt; 2,250.14、成交 11,293 亿 &lt; 1.3 万亿、涨停 53 &lt; 80、跌停 59 &gt; 15 → 次档不成立；低 2,169.23 &gt; 2,155.01 → 尾部未触发；创业板 2,194.40 &lt; MA10 2,289.25 → 0 层闸门未过</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">AI 专家逻辑门禁</span><span class="vd hit" style="margin-left:auto">PASS · 0 FAIL / 1 WARN</span></div>
+      <div class="pc-row"><b>预期</b><span>L1–L6 必过（check_ai_daily_logic.py）</span></div>
+      <div class="pc-row"><b>实际</b><span>脚本 PASS：L1 pool=aiz_pool_1225 ✓；L2 翻转条件只写「涨家数 &gt; 跌家数」✓；L3 基准持币与 variant_gate_ok=False 一致 ✓；L4 引擎原文一致 ✓；L6 防御 / 回避标注「独立判断，非引擎输出」✓；WARN = L5 etf_daily 最新 12-24 落后信号日 12-25（H 变体不计入生效闸门）</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">外部变量 / 催化</span><span class="vd part" style="margin-left:auto">不改闸门对 · 高开假设落空</span></div>
+      <div class="pc-row"><b>预期</b><span>周末利好只改开盘情绪、不改闸门；网安高开不追；半导体 / 通信若高开按反抽不追</span></div>
+      <div class="pc-row"><b>实际</b><span>创业板低开 -0.56% 后高走（未高开）；网安：启明星辰 +4.65% 高开 → 收 +1.09%，天融信一字 3 板 +10.04%、恒宝 -7.30%、爱丽家居 -10.02%；通信 / CPO / PCB / 光纤全天走强，半导体 -0.96%；指数仍在闸门下</span></div>
+    </div>
+  </div>
+  <div class="pred-note">口径：指数 / 个股来自 cache.db 2026-12-28 收盘（qfq，腾讯 qt.gtimg 快照 19:06 写入 5,221 行）；涨停 / 跌停 / 炸板 / 连板 / 情绪来自 pack_1228（19:09：53 / 59 / 16 / 23.2% / 2/9=22.2% / 3 板 / 27 偏冷）；板块资金来自 sector_flow_ths_daily 2026-12-28（as_of 19:08:42，同花顺总口径，476 行）；成交额按全市场股票口径剔除指数行（11,293.0 亿，20 日均为 12-25 前 20 日均 1.554 万亿）；AIZ 观察池等权 -0.15% 按 12-25 收盘→12-28 收盘计（未计费）；量比按 kline_cache volume / rolling(5) 含当日复算。</div>
+
+  <h2 id="sec-right" data-toc="✅ 说对了什么">✅ 说对了什么</h2>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">1 · 主档「2,155–2,224 区间震荡」命中——全天高低收全部落在区间内</span><span class="vd hit">对</span></div>
+    <div class="ev-body">日报主档写「早盘反抽 2,224.06–2,250.14 不过 → 回落 2,155.01 上方震荡」。1228 创业板开 2,177.17、低 <b>2,169.23</b>、高 <b>2,212.06</b>、收 <b class="up">2,194.40</b>：2,224.06 未触及、2,155.01 未跌破，全天被框在 2,155–2,224 里；次档 2,250.14、尾部 2,155.01 均未触发。情景树再次证明比「猜单点」稳——方向节奏有偏差，但区间边界对了。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">2 · 「成交不足 1.3 万亿、涨停 30–60 家、跌停 ≥30 家 → 超跌反抽、不是反转」三项全中</span><span class="vd hit">对</span></div>
+    <div class="ev-body">实际：成交 <b>11,293 亿</b>（-7.3%，0.73×20 日均 1.554 万亿）&lt; 1.3 万亿 ✓；涨停 <b>53</b> 家（29→53）落在 30–60 ✓；跌停 <b>59</b> 家（90→59）≥30 ✓。同时涨 1,903 &lt; 跌 3,138、中位 -0.51%、晋级率 2/9=22.2%、最高仅 3 板、情绪 30→27 偏冷——「超跌反抽、不是反转」成立；若把 53 家涨停误读为反转，追进去很容易在 2,224 反压处吃面。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">3 · 基准持币 + 执行档位「不新开 / 观望」——广度仍负，不仓位是对的</span><span class="vd hit">对</span></div>
+    <div class="ev-body">日报写「基准 stance=持币（涨 711 &lt; 跌 4,446）；执行档位不新开 / 观望，0 层闸门未过」。1228 实际：创业板 +0.23% 只是超跌反抽，科创50 <b class="dn">-1.83%</b>、上证 -0.11%、中位 -0.51%、跌 3,138 家；收盘 2,194.40 &lt; MA10 2,289.25 且 涨 1,903 &lt; 跌 3,138 → 0 层闸门仍未过。持币避免了在下跌家数占 59% 的市场里加仓。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">4 · 清仓令：同庆楼开盘 11.79 → 收盘 11.13 跌停（-10.02%），躲过续跌；6 清 5 对</span><span class="vd hit">对</span></div>
+    <div class="ev-body">日报令清 6 只：同庆楼 -10.02% 跌停（开 11.79，-4.69% → 低 / 收 11.13）、璞源材料 -3.17%、昆船智能 -1.86%、众生药业 -0.49%、芒果超媒 -0.35%——5 只收跌；按 12-25 收盘市值 90,694 元计，持有到 12-28 收盘 <b class="dn">-1,745 元（-1.92%）</b>，开盘价清仓 <b class="dn">-1,455 元（-1.60%）</b>，<b>少亏约 290 元</b>。同庆楼单票开盘清仓避开约 5.6% 的续跌（约 528 元），是今天最有价值的一条指令。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">5 · 「机器人链 / AI 继续回避」对——资金仍在流出，未到 3–5 日转正</span><span class="vd hit">对</span></div>
+    <div class="ev-body">日报不接飞刀：机器人概念 <b class="dn">-0.82% / -43.50 亿</b>、人形机器人 -1.04% / -45.34 亿、人工智能 -0.87% / -46.05 亿、AI应用 -1.16% / -45.76 亿、半导体 -0.96% / -0.69 亿（中芯国际 -5.15%、海光 -2.70%、中微 -2.02%、寒武纪 -1.64%）；三花智控 -3.28%、双环传动 -1.66%、汇川 -1.49%、绿的 -0.47%。「3/5 日资金转正 + 涨停 ≥8 只」解除条件没有出现——不追是对的。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">6 · 「网安 / 题材只做右侧确认、高开不追」对——高开低走 + 高标补跌</span><span class="vd hit">对</span></div>
+    <div class="ev-body">近日报告写「网安事件密集 → 周一可能高开，但资金未转正 → 涨停 5 只只做右侧确认、高开不追（竞价 gap≥7% 不追）」。1228：启明星辰开 18.22（+4.65%）→ 高 19.00（+9.13%）→ 收 17.60（<b class="up">+1.09%</b>）典型高开低走；恒宝股份（3 板后）-7.30%、爱丽家居（3 板后）-10.02% 跌停、广东鸿图 -2.91%。天融信虽 3 板 +10.04%，但 9:25 一字涨停（gap&gt;7% 规则本就不追）——规则避免了追高吃面。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">7 · AIZ 5 只观察位「不执行」对——5 只均未转严格，等权 -0.15%</span><span class="vd hit">对</span></div>
+    <div class="ev-body">日报 5 只观察位（生物股份 / 柏楚电子 / 华新建材 / 南凌科技 / 国科天成）全部不可买。1228 实际：5 只都未满足「收盘 &gt; 前 20 日高 + 量比≥1.5」：生物 14.87 &lt; 15.15 / 0.83、柏楚 105.17 &lt; 107.60 / 0.88、华新 29.64 &lt; 29.80 / 1.36（最接近）、南凌 16.96 &lt; 18.09 / 1.01、国科 72.89 &lt; 74.39 / 1.15；等权 <b class="dn">-0.15%</b> vs 创业板 +0.23%（跑输 0.38pct）→ 不执行没损失。</div>
+  </div>
+
+  <h2 id="sec-wrong" data-toc="❌ 说错了什么">❌ 说错了什么</h2>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">1 · 开盘路径「平开或小幅高开」落空——实际低开 -0.56% 后高走，日内方向相反</span><span class="vd miss">错</span></div>
+    <div class="ev-body">日报用周末暖风（统计局 1-11 月工业利润 +14.8%、电子 +1.0 倍、光纤光缆 +6.6/1.7 倍；SK海力士 HBM4E 提前量产；中证协平准基金稳市建议）推「平开或小幅高开 → 反抽 2,224.06–2,250.14 不过 → 回落震荡」。实际开 <b class="dn">2,177.17（-0.56%）</b>，探 2,169.23 后单边上行至 2,212.06，收 2,194.40——「低开高走」与预设路径相反。区间对了，但「利好 = 高开」的映射在 12-28 失效。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">2 · 把「通信设备」列入硬排除——它当天是行业净流入第 1（+16.86 亿、+0.97%）</span><span class="vd miss">错</span></div>
+    <div class="ev-body">日报写「硬排除 = 半导体 / 通信设备 / 机器人链（3/5 日净流出，不接飞刀）」，依据是 12-25 通信设备 -35.86 亿、3 日 -128.05 / 5 日 -230.62 亿。1228 资金反转：通信设备 <b class="up">+0.97% / +16.86 亿（行业第 1）</b>、元件 +1.14% / +15.23 亿、CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、5G +22.99 亿、数据中心 +21.90 亿；光迅科技 +2.48%、中际旭创 +2.01%、生益科技 +2.25%、沪电股份 +1.49%、深南电路 +1.20%。把 3/5 日资金流当「硬排除」是近因外推——资金流是快变量，转折日会卖在起点。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">3 · 信雅达清仓令撞上涨 +3.99%——6 只中唯一上涨被清</span><span class="vd miss">错</span></div>
+    <div class="ev-body">日报令「反抽 11.64（MA5）–12.45（成本）不过 → 清仓；盘中跌破 11.42 → 立即清仓」。1228 信雅达开 12.00（+3.99%）、高 12.20、低 11.50、收 12.00（<b class="up">+3.99%</b>）——低 11.50 未破 11.42，全天在清仓区上方；「反抽不过 12.45 → 清仓」会让持仓在上涨日以约 12.0 卖出，错过从 11.54 到 12.00 的 +4%。与 1225 启明星辰 +9.98% 同类：清仓令对反弹票一刀切，连续第二日误杀。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">4 · 璞源材料跳空低开 -4.32%，「跌破 17.20 立即清仓」变成开盘卖在全天最低附近</span><span class="vd part">部分错</span></div>
+    <div class="ev-body">日报写「盘中跌破 17.20（12-25 低）→ 立即清仓（优先执行，不等收盘）」。1228 璞源直接开 16.61（<b class="dn">-4.32%</b>，低于触发价 17.20），按规则开盘即清 ≈ 16.61，接近全天最低 16.58（收盘 16.81，-3.17%）：方向对（收跌 3.17%）但执行价差约 -1.2%，规则把「盘中跌破」与「跳空低开」混为一谈。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">5 · 「半导体 / 通信若高开按反抽不追」半错——半导体对，通信/光模块链全天最强</span><span class="vd part">部分错</span></div>
+    <div class="ev-body">日报对周末 HBM4E / 台积电 2nm 提价 / 工业利润电子 +1.0 倍的判断是「周一半导体/通信若高开按反抽不追」。实际：半导体 <b class="dn">-0.96%</b>（中芯 -5.15%、中微 -2.02%、海光 -2.70%）——不追对；但通信 / 光模块 / PCB / 光纤链全天走强（通信设备 +0.97% 净流入第 1、CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、元件 +1.14%）——「反抽不追」错过当日最强回补方向。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">6 · 防守 / 红利「只观察不追高」与光伏 / 锂电「只观察」——偏保守但不算错</span><span class="vd part">部分错</span></div>
+    <div class="ev-body">日报对防守红利只观察不追高：银行 +0.14% 但 -4.49 亿、保险 -0.64% / -3.55 亿（不追对）；中特估 +0.68% / +12.26 亿、高股息 +0.26% / +6.95 亿小幅走强（踏空有限）。光伏 / 锂电产能调控写「只观察不追」：光伏设备 +0.33% / +4.78 亿、电池 +1.14% / +2.00 亿、固态电池 +0.70% / +6.22 亿——温和上涨被「只观察」略过。这几条属于风控口径下的合理保守，不构成方向性错误。</div>
+  </div>
+
+  <h2 id="sec-logic" data-toc="🧭 AI 专家逻辑审查">🧭 AI 专家逻辑审查</h2>
+  <div class="ai-note">AI 专家逻辑 = AIZ 最新版引擎（<code>aiz_pick.py</code>）：<code>trend_ok = ETF 159915 ≥ MA10</code>、<code>breadth_ok = 涨家数 &gt; 跌家数</code>；当前 H 变体<b>只认 breadth_ok</b>（H 仅涨跌家数）→ 生效闸门 <code>variant_gate_ok = breadth_ok</code>；<code>gate.ok = trend_ok 且 breadth_ok</code> 是完整闸门，H 变体下两者可能不同。生效闸门未过 → 基准持币（不新开）；通过 → 基准强势（按池执行）。1228 日报的写法、翻转条件、执行档位与引擎输出逐项对照如下。</div>
+  <div class="gatebox">
+    <div class="gb-h">引擎闸门 vs 日报写法（信号日 1225 → 目标 1228；1228 收盘后新池 → 1229）</div>
+    <div class="ks"><div class="kvrow"><b>引擎闸门定义</b><span>H 仅涨跌家数：<code>breadth_ok = 涨家数 &gt; 跌家数</code> → <code>variant_gate_ok = breadth_ok</code>；<code>trend_ok = ETF 159915 ≥ MA10</code>；<code>gate.ok = trend_ok 且 breadth_ok</code>（完整闸门）</span></div><div class="kvrow"><b>1225（信号日，生成 1228 日报）</b><span>涨 711 / 跌 4,446（涨少）；ETF 2.255 &lt; MA10 2.332（跌破）→ <code>breadth_ok=False</code>、<code>trend_ok=False</code> → <code>variant_gate_ok=False</code>、<code>gate.ok=False</code> → <b>基准持币</b>；<code>aiz_pool_1225</code>：0 只严格候选 + 5 只观察位</span></div><div class="kvrow"><b>1228 日报写法</b><span><code>forecast.stance = 「基准持币 · 执行档位：不新开 / 观望」</code>；翻转条件只写「涨家数 &gt; 跌家数 才可能转为通过（当前 711 &lt; 4,446 未过）」；成交 ≥1.3 万亿、MA5/MA10/MA20、2,224.06 等标注「独立判断 / 非引擎闸门条件」</span></div><div class="kvrow"><b>1228 收盘实际</b><span>涨 1,903 / 跌 3,138（涨少）→ <code>breadth_ok=False</code>；创业板 2,194.40 &lt; MA10 2,289.25 且 涨 1,903 &lt; 跌 3,138 → 0 层闸门未过；ETF 159915 的 etf_daily 最新仍为 12-24（2.255 vs MA10 2.332，L5 WARN），H 变体不计入生效闸门</span></div><div class="kvrow"><b>1228 收盘后新池（引擎 --date 1228 → 目标 1229）</b><span>引擎复算：<b>基准仍持币</b>（涨 1,903 &lt; 跌 3,138）；0 只严格 + 5 只观察位：时代电气 688187 / 中国化学 601117 / 申达股份 600626 / 恒工精密 301261 / 深圳燃气 601139（均不执行）</span></div><div class="kvrow"><b>账户执行档位（独立于引擎 stance）</b><span>0 层环境闸门：创业板 2,189.33 &lt; MA10 2,302.07 且 涨 711 &lt; 跌 4,446（信号日）→ 未过 → 不新开 / 观望；1228 收盘后 2,194.40 &lt; MA10 2,289.25 且 涨 1,903 &lt; 跌 3,138 → 仍 未过</span></div></div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">静态门禁 PASS（0 FAIL / 1 WARN）</span><span class="vd hit">合规</span></div>
+    <div class="ev-body">运行 <code>check_ai_daily_logic.py reports/data_ai_1228s.py</code>：<code>pool=aiz_pool_1225.json variant=H_breakout20_breadthgate variant_gate_ok=False gate.ok=False</code>；L1–L6 全过。唯一 WARN：L5 <code>etf_daily 159915</code> 最新 2026-12-24 落后信号日 2026-12-25（ETF 行情只到 12-24）——H 变体只认涨跌家数，ETF 行值不参与生效闸门，不改变结论。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">L2 / L3：翻转条件与基准 stance 严格按 H 变体书写</span><span class="vd hit">合规</span></div>
+    <div class="ev-body">L2：全文凡「闸门修复 / 翻转」处只写「涨家数 &gt; 跌家数」，未夹带成交额 / 万亿 / MA20 / MA10 / ETF——量能 ≥1.3 万亿只出现在情景触发与「独立判断」语境。L3：<code>forecast.stance</code> 写「基准持币」，与 <code>variant_gate_ok=False</code> 一致，未把引擎 stance 改写成强势或模糊措辞。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">L4：引擎原文与引用一致</span><span class="vd hit">合规</span></div>
+    <div class="ev-body">日报引用「涨 711 / 跌 4,446」「ETF 2.255 vs MA10 2.332」「成交 12,183.4 亿、0.78×20 日均 1.554 万亿」与 aiz_pool_1225.json / cache.db 逐项核对一致（12-25 实际 12,183.43 亿、涨 711、跌 4,446）。L6：防御 / 回避 / 只观察等风格判断均明确标注「独立判断，非引擎输出」，没有把风格指令塞进 AIZ 口径。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">实质一致性①：翻转条件与 1228 实际结果一致</span><span class="vd hit">一致</span></div>
+    <div class="ev-body">日报写「涨家数 &gt; 跌家数 才可能翻回通过」。1228 实际 涨 1,903 &lt; 跌 3,138 → 未翻回通过；引擎 --date 1228 复算仍为<b>基准持币</b>、0 严格 + 5 观察。日报的条件句与引擎输出方向一致，没有出现「条件写涨跌家数、实际却改口看指数/成交额」的口径漂移。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">实质一致性②：0 层闸门与量能标注没有混为一谈</span><span class="vd hit">一致</span></div>
+    <div class="ev-body">日报把「0 层环境闸门 = 创业板收盘 ≥MA10 2,302.07 且 涨家数 &gt; 跌家数」与「量能确认 ≥1.3 万亿（独立判断，非引擎闸门条件）」分写。1228 实际：创业板 2,194.40 &lt; MA10（今日 2,289.25）且 涨 1,903 &lt; 跌 3,138，仍 未过；成交 11,293 亿 &lt; 1.3 万亿；两项都不支持「闸门转正」。规则边界清晰。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">实质判断的失手：硬排除通信设备（独立判断，非引擎输出）</span><span class="vd part">部分错</span></div>
+    <div class="ev-body">报告把「半导体 / 通信设备 / 机器人链」一起「硬排除」，并把「通信设备 3 日 -128.05 / 5 日 -230.62 亿」当依据——这句是<b>独立判断</b>（日报自己标注了「独立判断，非引擎输出」），规则上不违规，但实质判断错了：1228 通信设备 +0.97% / +16.86 亿（行业净流入第 1），CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、元件 +1.14% / +15.23 亿。说明「合规」不等于「判断正确」：引擎闸门管的是仓位开不开，资金流硬排除是编辑判断，需要更稳的证据。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">规则自洽但有边界风险：「跌破即清」对跳空低开不友好</span><span class="vd part">提醒</span></div>
+    <div class="ev-body">璞源材料 1228 开 16.61（-4.32%），直接低于盘中触发价 17.20（12-25 低）——按「盘中跌破 → 立即清仓」的规则，开盘就是「跌破」，实际成交只能接近开盘 / 全日最低 16.58（收 16.81）。规则本身一致，但把「盘中跌破」与「跳空低开」混为一谈，缺少「集合竞价跳空 &gt;3% 时等开盘 5–15 分钟反抽再执行」的对称条款（现有规则只有「高开 &gt;1.5% 不追」）。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">总体判定：规则合规 PASS，实质 6 成对——「符合 AI 专家逻辑」= 是，但非「判断全对」</span><span class="vd hit">PASS</span></div>
+    <div class="ev-body">规则层：<b>PASS（0 FAIL / 1 WARN）</b>，闸门、翻转、量能、基准 stance 全部按 H 变体书写，无自造条件。实质层：8 个评分维度 <b>6 命中 / 4 部分 / 0 落空</b>——主档区间、量能三项、基准持币、清仓令、AIZ 观察、翻转链都对；路径、通信硬排除、信雅达清仓、跳空执行有错。结论：<b>今天的日报符合 AI 专家逻辑（流程与口径），但独立判断的质量参差</b>，规则合规不等于判断正确。</div>
+  </div>
+  <div class="gb-h" style="margin-top:10px">AIZ 1225 池（目标 1228）5 只观察位 · 1228 实际表现与规则核对（等权 -0.15% vs 创业板 +0.23%）</div>
+  <div class="pred-cards">
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">生物股份</span><span class="ov-code">600201</span><span class="badge obs">观察·不可买</span><span class="pc-range dn">-0.40%</span></div>
+      <div class="pc-row"><b>实际</b><span>开 14.90 → 高 15.17 / 低 14.81 → 收 14.87（<b class="dn">-0.40%</b>）；量比 0.83（缩量），前 20 日高 15.15（12-25 口径）→ 收盘 14.87 &lt; 15.15，未转严格；成交 2.43 亿。</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">柏楚电子</span><span class="ov-code">688188</span><span class="badge obs">观察·不可买</span><span class="pc-range dn">-0.76%</span></div>
+      <div class="pc-row"><b>实际</b><span>开 105.97 → 高 106.99 / 低 104.58 → 收 105.17（<b class="dn">-0.76%</b>）；量比 0.88，前 20 日高 107.60 → 收盘 105.17 &lt; 107.60，未转严格；成交 3.11 亿。</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">华新建材</span><span class="ov-code">600801</span><span class="badge obs">观察·不可买</span><span class="pc-range up">+1.13%</span></div>
+      <div class="pc-row"><b>实际</b><span>开 29.08 → 高 29.76 / 低 28.73 → 收 29.64（<b class="up">+1.13%</b>）；量比 1.36（最接近），前 20 日高 29.80 → 收盘 29.64 &lt; 29.80，差 0.5% 未转严格；成交 3.90 亿。</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">南凌科技</span><span class="ov-code">300921</span><span class="badge obs">观察·不可买</span><span class="pc-range dn">-0.93%</span></div>
+      <div class="pc-row"><b>实际</b><span>开 17.70 → 高 17.99 / 低 16.38 → 收 16.96（<b class="dn">-0.93%</b>）；量比 1.01，前 20 日高 18.09 → 收盘 16.96 &lt; 18.09，未转严格；成交 6.00 亿。</span></div>
+    </div>
+    <div class="pred-card">
+      <div class="pc-h"><span class="pc-name">国科天成</span><span class="ov-code">301571</span><span class="badge obs">观察·不可买</span><span class="pc-range up">+0.21%</span></div>
+      <div class="pc-row"><b>实际</b><span>开 74.93 → 高 76.30 / 低 71.88 → 收 72.89（<b class="up">+0.21%</b>）；量比 1.15，前 20 日高 74.39 → 收盘 72.89 &lt; 74.39，未转严格；成交 3.56 亿。</span></div>
+    </div>
+  </div>
+
+  <h2 id="sec-lens" data-toc="🔬 多角度深度评估">🔬 多角度深度评估</h2>
+  <div class="ai-note">同一份日报，换 6 个镜头看：前两个回答「这些判断在统计上站不站得住 / 风控值多少钱」，中间三个回答「为什么会被带偏、开源界怎么做、短线专家怎么看」，最后一个回答「执行层面到底有没有用」。每个镜头末尾都有一句「白话」，不熟悉术语也能看懂。</div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">01 · 量化基准率镜头：「涨家数 &gt; 跌家数」这个 1-bit 闸门，历史上到底是不是方向信号？</span><span class="vd part">风控后视镜 · 非方向预测器</span></div>
+<div class="ev-body"><b>做法</b>：用 cache.db 全市场日线（5,221 只、剔除指数）统计 2024-01-02 至 2026-12-28 每个交易日的涨 / 跌家数，再看<b>下一个交易日创业板指</b>的涨跌（n=723 个信号日）。检验 H 闸门「涨家数 &gt; 跌家数 = 强势」到底有没有方向预测力。</div><div class="ev-body"><b>结果</b>：全样本次日创业板均值 <b>+0.05%</b>、胜率 48.4%；「涨 &gt; 跌」后次日均值 <b>0.00%</b>、胜率 <b>44.9%</b>（n=352）；「涨 &lt; 跌」后次日均值 <b>+0.09%</b>、胜率 <b>51.8%</b>（n=371）。2026 年分化更极端：「涨 &gt; 跌」后次日均值 <b class="dn">-0.53%</b>、胜率 <b>38.5%</b>（n=109）；「涨 &lt; 跌」后次日均值 <b class="up">+0.19%</b>、胜率 <b>54.3%</b>（n=129）。</div><div class="ev-body"><b>解读</b>：12-25 涨 711 &lt; 跌 4,446 → 12-28 基准持币；12-28 创业板收 <b class="up">+0.23%</b>，正落在「涨&lt;跌后次日平均 +0.19%」的样本规律里。这不是说持币错了——而是说这个 1-bit 开关是<b>风控后视镜</b>（刚普跌完，先躲尾部风险），不是方向水晶球；拿它做执行闸门合理，拿它预测明天涨跌会失望。</div><div class="ev-body"><b>白话</b>：这个开关不是告诉你「明天涨还是跌」，是「现在市场不稳，先别重仓」。别拿它当水晶球，拿它当安全带。</div><div class="ev-src">数据：cache.db kline_cache 2024-01-02~2026-12-28 全市场日线（剔除指数）；次日收益 = 创业板指收盘 / 前收 - 1；n=723。统计为样本描述，不构成策略收益承诺。</div>  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">02 · 风控镜头：清 6 只 + 不新开，今天到底省了多少钱？</span><span class="vd hit">少亏 290 元（开盘清）</span></div>
+<div class="ev-body"><b>做法</b>：以 12-25 收盘 6 只持仓市值 90,694 元为基数（众生 49,742 / 璞源 15,624 / 同庆楼 9,896 / 芒果 9,044 / 昆船 4,080 / 信雅达 2,308），对比两种结果：① 原地持有到 12-28 收盘；② 12-28 开盘价清仓。</div><div class="ev-body"><b>结果</b>：持有 <b class="dn">-1,745 元（-1.92%）</b>；开盘清 <b class="dn">-1,455 元（-1.60%）</b> → 清仓比持有<b>少亏 290 元</b>。若按报告触发位估算（众生反抽 ~22.9、信雅达 12.0、昆船 20.05，璞源 / 同庆楼 / 芒果开盘价）约 <b>-575 元（-0.63%）</b> → 比持有少亏约 <b>1,170 元</b>（估算，未计费用 / 滑点）。</div><div class="ev-body"><b>拆到个股</b>：同庆楼开 11.79（-4.69%）→ 收 11.13 跌停（-10.02%），开盘清避开约 5.6% 续跌（≈528 元），是最大功臣；璞源 -3.17%、昆船 -1.86%、众生 -0.49%、芒果 -0.35% 都收跌。唯一反例：信雅达 +3.99%（清仓令错杀）。而如果不清、继续扛着 74.7% 仓位，41% 的众生（今日 -0.49% ≈ -242 元）仍是最大回撤来源。</div><div class="ev-body"><b>白话</b>：今天这份「先保命」的指令值约 300–1,200 块——不多，是因为市场只是弱反抽；但要是同庆楼继续跌停、或 41% 的众生补跌，作用会大得多。风控的价值不在今天赚多少，而在防止某一天亏到爬不起来。</div><div class="ev-src">12-25 收盘价 / 12-28 开高低收来自 cache.db（腾讯快照 5,221 行、qfq）；费用 / 滑点未计；「触发位估算」为静态假设，不代表实际成交。</div>  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">03 · 行为金融镜头：为什么主档对了、路径错了？——三个认知偏差</span><span class="vd part">近因 · 锚定 · 处置效应</span></div>
+<div class="ev-body"><b>近因 / 外推偏差</b>：把 12-25 之前 3/5 日资金流（通信设备 3 日 -128.05 / 5 日 -230.62 亿）当「硬排除」依据，结果 12-28 通信设备 +0.97% / +16.86 亿、行业净流入第 1，CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、元件 +15.23 亿集体回补。资金流是快变量，3/5 日窗口在转折日容易「卖在起点」。</div><div class="ev-body"><b>锚定 / 预设偏差</b>：周末利好（工业利润 +14.8%、HBM4E 提前量产、中证协平准基金建议）→ 预设「平开或小幅高开」；实际低开 -0.56%（2,177.17）后高走。消息只改变情绪预期，不决定开盘价——「利好 = 高开」的默认假设在 12-28 失效，区间虽然对了，日内节奏判断反了。</div><div class="ev-body"><b>处置效应 / 一致性偏差</b>：连续两天清仓令撞上涨（1225 启明星辰 +9.98%、1228 信雅达 +3.99%）。规则「反抽不过就清」对反弹票一视同仁，缺少「强势票留一半 / 上移止盈」的例外；同时报告在 <code>counter</code> 段主动写「为什么可能踏空」——这是很好的校准习惯（承认自己可能错）。</div><div class="ev-body"><b>白话</b>：人最容易犯三个错：① 拿最近几天的流向当永远；② 看到利好就以为一定高开；③ 跌怕了就想全清。报告三条都沾了一点，但它用「区间 + 条件句 + 自我反驳」把伤害控制住了。</div><div class="ev-src">报告 forecast.scenarios / rules.counter / rules.invalid；资金流 sector_flow_ths_daily（12-25、12-28）；行为金融概念为通用框架。</div>  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">04 · 开源 GitHub 镜头：Qlib / LEAN / Freqtrade 会怎么处理这套逻辑？</span><span class="vd part">分层风控 · 少用 1-bit 开关</span></div>
+<div class="ev-body"><b>Microsoft Qlib</b>（github.com/microsoft/qlib）：数据→模型→策略→回测的流水线，内置风险模型、组合优化与基准相对评估（超额收益 / 信息比率 / 最大回撤）。它会把广度、资金流做成<b>特征或约束</b>，而不是硬编码的 0/1 开关——我们的 H 闸门是「涨 &gt; 跌 = 开、否则关」，建议向打分 / 权重演化（如 breadth 分位、连续仓位上限）。</div><div class="ev-body"><b>QuantConnect LEAN</b>（github.com/QuantConnect/Lean）：内置风控模型 <code>MaximumDrawdownPercentPortfolio</code>、<code>MaximumDrawdownPercentPerSecurity</code>、<code>TrailingStopRiskManagementModel</code>、<code>MaximumSectorExposureRiskManagementModel</code> 等。如果套上「单票 ≤5%」「行业敞口上限」，像众生 41%、机器人链重仓的状态会被<b>自动拦截</b>，不用靠日报每天提醒。</div><div class="ev-body"><b>Freqtrade</b>（github.com/freqtrade/freqtrade）：<code>protections</code> 的 <code>StoplossGuard</code> / <code>CooldownPeriod</code> / <code>MaxDrawdown</code> / <code>LowProfitPairs</code>——连续止损或回撤超阈值后<b>暂停交易、冷却一段时间</b>，和「0 层闸门不新开」同构，但多了冷却期与分币种锁定；我们的闸门每天可能翻转，缺少冷却。</div><div class="ev-body"><b>vectorbt</b>（github.com/polakowo/vectorbt）：向量化回测 + 手续费 / 滑点 + 参数扫描，能把「3/5 日资金流硬排除」「量比 1.5」「涨停 ≥80」这些阈值拿历史数据扫一遍，而不是凭经验拍板；<b>FinRL</b>（github.com/AI4Finance-Foundation/FinRL）用 turbulence index 在动荡期降仓 / 持币，与「基准持币」思想一致；<b>OpenBB</b>（github.com/OpenBB-finance/OpenBB）强调开源数据可复现——我们的日报注明来源与时点，这点做得好。</div><div class="ev-body"><b>白话</b>：开源界不迷信「一个开关定生死」：要么把信号做成打分，要么用仓位 / 止损 / 冷却层层兜底，要么先回测参数再上线。我们的日报纪律很细，但「一刀切硬排除」和「日频翻转的 0/1 闸门」最该向开源界学习。</div><div class="ev-src">公开资料摘要：github.com/microsoft/qlib；github.com/QuantConnect/Lean；github.com/freqtrade/freqtrade（protections）；github.com/polakowo/vectorbt；github.com/AI4Finance-Foundation/FinRL；github.com/OpenBB-finance/OpenBB。仅作方法论对照，不含收益承诺。</div>  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">05 · 短线风格镜头：涨停 53、跌停 59、情绪 27——冰点修复第 1 天，反抽不是反转</span><span class="vd part">弱修复 · 高度压制</span></div>
+<div class="ev-body"><b>数据</b>：情绪 <b>30→27</b> 仍偏冷；涨停 <b>29→53</b>、跌停 <b>90→59</b>（腰斩）、炸板 16（23.2%）、晋级率 <b>2/9=22.2%</b>（昨 3/9）、最高 <b>3 板</b>（昨 4 板，广东鸿图 -2.91% 断板）；竞价溢价 0.91%（昨 1.83%）、赚钱效应 <b class="up">+1.78%</b>（昨 -1.18%）。</div><div class="ev-body"><b>结构</b>：天融信 3 板（后量子密码 + 网络安全 + AI 安全，9:25 封板）、*ST如意 3 板；2 板 5 只（浙江东方 / 华宏科技 / 梅雁吉祥 / 榕基软件 / 安妮股份）；题材分散——量子科技 2、超跌反弹 2、可控核聚变 2、要约收购 2。昨日高标恒宝股份 -7.30%、爱丽家居 -10.02% 跌停 → 高位接力亏钱效应重；天融信虽 3 板但一字板不可买。</div><div class="ev-body"><b>判读</b>：涨停回升 + 跌停腰斩 = 情绪从「恐慌」回到「偏冷修复」；但涨停 53 &lt; 跌停 59、量能 1.13 万亿继续缩、晋级率 22.2% 偏低 → 只是反抽，不是反转。操作口径：只做低位 / 首板确认，不追高标；明天看三件事——① 能否站上 2,224.06 反压；② 涨停能否 ≥60 且跌停 ≤30；③ 晋级率能否回到 30%+。</div><div class="ev-body"><b>白话</b>：今天像「大病初愈下床走了两步」：跌停少了、涨停多了，但人还是虚的（量缩、晋级低、高位股补跌）。别把反抽当牛市，也别在 2,224 附近追高。</div><div class="ev-src">pack_1228（2026-12-28 19:09 生成）：情绪 27 偏冷 / 涨停 53 / 跌停 59 / 炸板 16 / 晋级 2/9=22.2% / 最高 3 板 / 竞价溢价 0.91% / 赚钱效应 +1.78%；涨停结构来自 fuyao 涨停池 + 涨跌停原因。</div>  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">06 · 执行复盘镜头：报告给的是「清仓清单」，不是「买入清单」</span><span class="vd part">5 对 1 错 · 静态少亏</span></div>
+<div class="ev-body"><b>报告指令 vs 盘面</b>：6 只清仓令执行后验证 5 对 1 错——同庆楼 -10.02%（跌停）、璞源 -3.17%、昆船 -1.86%、众生 -0.49%、芒果 -0.35% 收跌；信雅达 +3.99% 收涨（唯一错）。静态测算：持有 -1,745 元 vs 开盘清 -1,455 元，<b>少亏 290 元</b>；按触发位估算少亏约 1,170 元。</div><div class="ev-body"><b>三个执行问题</b>：① 信雅达 +3.99% 被清（连续第二日同类误杀，前一日启明星辰 +9.98%）；② 璞源跳空低开 -4.32%（开 16.61，低于触发价 17.20）→「盘中跌破立即清仓」变成开盘价清仓，卖在全天最低 16.58 附近（收 16.81）→ 规则应补「集合竞价跳空 &gt;3% 等开盘 5–15 分钟反抽再卖」；③ 12-28 用户交割单尚未入账（journal.json 最新仍为 12-25 22:03）→ 无法核对是否执行、实际成交价与滑点，执行层面待四件套补齐。</div><div class="ev-body"><b>白话</b>：报告今天像教练喊「先别买了，把危险仓位处理掉」：听懂了一半是好事（同庆楼跌停前跑），但一刀切也把信雅达卖在了上涨日、把璞源卖在了开盘最低。执行规则要更细：低开别恐慌砍，强势反弹票留个后手。</div><div class="ev-src">报告 holdings.cards（6 只）；cache.db 12-28 行情；journal.json b1225-basket（12-25 22:03，closed；12-28 未入账）。</div>  </div>
+
+  <h2 id="sec-exec" data-toc="💼 执行复盘：报告 vs 用户">💼 执行复盘：报告 vs 用户</h2>
+  <div class="ai-note">账户口径：以 12-25 收盘 b1225-basket 台账为基准（总资产 121,405.59；持仓 90,694 + R爱康1 1,100；现金 5,611.59；逆回购 24,000 于 12-28 到期）。<b>12-28 用户交割单尚未入账</b>（journal.json 最新仍为 12-25 22:03）——以下为报告指令的静态测算，不是实际成交。</div>
+  <div class="statgrid"><div class="stat"><div class="sk">6 只清仓令</div><div class="sv" style="font-size:12.5px">5 跌 1 涨</div><div class="sn">同庆楼 -10.02% 跌停 · 信雅达 +3.99%</div></div><div class="stat"><div class="sk">持有 vs 开盘清</div><div class="sv" style="font-size:12.5px">-1,745 vs -1,455 元</div><div class="sn">持有 -1.92% vs 开盘清 -1.60% → 少亏 290 元</div></div><div class="stat"><div class="sk">最大功臣</div><div class="sv" style="font-size:12.5px">同庆楼 跌停</div><div class="sn">开 11.79 清 → 收 11.13，避开约 5.6% 续跌</div></div><div class="stat"><div class="sk">实际交割</div><div class="sv" style="font-size:12.5px">未入账</div><div class="sn">journal 最新 12-25 22:03；今日未录</div></div></div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">报告清仓令 vs 盘面：6 清 5 对 1 错</span><span class="vd part">5 对 1 错</span></div>
+    <div class="ev-body">报告令清 6 只（众生 / 璞源 / 同庆楼 / 芒果 / 昆船 / 信雅达）至 0%。1228 实际：同庆楼 <b class="dn">-10.02%</b> 跌停（开 11.79，-4.69%）、璞源 <b class="dn">-3.17%</b>（开 16.61，低 16.58）、昆船 <b class="dn">-1.86%</b>（低 19.63）、众生 <b class="dn">-0.49%</b>（高 23.29 / 低 22.21）、芒果 <b class="dn">-0.35%</b>；信雅达 <b class="up">+3.99%</b>（开 12.00 / 高 12.20 / 收 12.00）——清仓方向对 5 只、错 1 只。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">带触发价的清仓规则在「跳空低开」日会卖在最低附近</span><span class="vd part">规则缺陷</span></div>
+    <div class="ev-body">璞源材料 12-25 收 17.36 → 12-28 开 16.61（<b class="dn">-4.32%</b>），一开盘就低于报告触发价 17.20 → 按「盘中跌破 17.20 立即清仓、不等收盘」只能在开盘 / 16.58 附近卖出（收盘 16.81，-3.17%）。方向对，但执行价差约 -1.2%；同庆楼、芒果也属同类跳空低开（同庆楼开 -4.69%，但后续直奔跌停，早卖是对的）。建议加一条对称规则：集合竞价跳空 &gt;3% 时不追杀，等开盘 5–15 分钟反抽 / 分时均价再执行；同时给「强势反弹票」留一半仓位 / 上移止盈的例外（针对信雅达类）。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">如果按报告执行（静态）：比原地持有少亏 290–1,170 元</span><span class="vd hit">静态测算</span></div>
+    <div class="ev-body">6 只 12-25 收盘市值 90,694 元：① 原地持有到 12-28 收盘 = <b class="dn">88,949 元（-1,745 / -1.92%）</b>；② 12-28 开盘价清仓 = <b class="dn">89,239 元（-1,455 / -1.60%）</b> → 少亏 290 元；③ 按报告触发位估算（众生 ~22.9、信雅达 12.0、昆船 20.05、璞源 / 同庆楼 / 芒果开盘价）≈ 90,119 元（<b>-575 / -0.63%</b>）→ 少亏约 1,170 元（估算，未计费用 / 滑点）。总资产静态：121,405.59 → 约 119,950（开盘清口径）或 119,660（持有口径）。</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">仍未处理的头号风险：众生药业 41.0% 单票</span><span class="vd part">待执行</span></div>
+    <div class="ev-body">日报指出 12-25 报告令清后众生 2,200 股一股未清（49,742 元、41.0%、8.2 倍于 5% 硬上限 6,070 元）。1228 众生收 22.50（-0.49%，高 23.29 / 低 22.21）——盘面没给大惩罚，但 41% 单票依然是最大回撤来源：跌 10% 就亏约 4,974 元（总资产 -4.1%）。今日若仍未清，明天继续按「反抽不过 23.66 / 跌破 22.32」处理；同时 12-28 交割单需补录以核对实际执行。</div>
+  </div>
+  <div class="pred-note">口径：交割单来自 journal b1225-basket（12-25 22:03，closed），12-28 未入账；12-28 行情来自 cache.db 腾讯快照 5,221 行；静态测算未计交易费用、滑点与实际成交价；「触发位估算」假设按报告卡片价位成交，仅作说明，不代表实际收益。</div>
+
+  <h2 id="sec-updates" data-toc="🛠 已完成的更新">🛠 已完成的更新</h2>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">1 · 12-28 收盘数据补齐</span><span class="vd hit">已更新</span></div>
+    <div class="ev-body">腾讯 qt.gtimg 全市场快照 5,221 行写入 cache.db（2026-12-28，qfq）：上证 3,553.67 / 创业板 2,194.40 / 科创50 1,212.07 / 深成 10,274.88 / 沪深300 3,899.96；成交 11,293.0 亿，涨 1,903 / 跌 3,138 / 平 174，中位 -0.51%。</div>
+    <div class="ev-src">文件：server/data/_tx_full_1228.json；cache.db kline_cache 2026-12-28</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">2 · pack_1228 数据包生成（19:09）</span><span class="vd hit">已更新</span></div>
+    <div class="ev-body">情绪 27 偏冷（30→27）；涨停 53 / 跌停 59 / 炸板 16（23.2%）；晋级率 2/9=22.2%；最高 3 板（天融信 / *ST如意）；竞价溢价 0.91%；赚钱效应 +1.78%。em_flow 接口失败回退 12-27 缓存（东财口径），资金结论已改用同花顺口径 sector_flow_ths_daily 1228。</div>
+    <div class="ev-src">文件：server/data/morning_packs/pack_1228.json（data_day 2026-12-28）</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">3 · 同花顺板块资金 1228 归档</span><span class="vd hit">已更新</span></div>
+    <div class="ev-body">476 行（行业 90 / 概念 386；净流入行业 41/90、概念 133/386）；通信设备 +0.97% / +16.86 亿（行业第 1）、CPO +37.78 亿、PCB +26.61 亿、光纤 +21.12 亿、元件 +1.14% / +15.23 亿；机器人概念 -43.50 亿、人形机器人 -45.34 亿、人工智能 -46.05 亿。</div>
+    <div class="ev-src">文件：cache.db sector_flow_ths_daily date=2026-12-28（as_of 19:08:42）</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">4 · AIZ 引擎 1228→1229 复算</span><span class="vd hit">已更新</span></div>
+    <div class="ev-body">engine/aiz_pick.py --date 1228：涨 1,903 &lt; 跌 3,138 → breadth_ok=False → 基准仍持币；0 只严格 + 5 只观察位（时代电气 688187 / 中国化学 601117 / 申达股份 600626 / 恒工精密 301261 / 深圳燃气 601139）。</div>
+    <div class="ev-src">文件：engine/aiz_pick.py --date 1228（未 --write，仅复算核对）</div>
+  </div>
+  <div class="ev-card">
+    <div class="ev-h"><span class="ev-t">5 · 本页（移动端）生成并发布到站点</span><span class="vd hit">已更新</span></div>
+    <div class="ev-body">移动端优先评估复盘页（390px 自适应、带浮动目录）已渲染为 reports/analysis/AI智能日报评估复盘_20261228_目标1228.html，并写入站点 index.html「分析」列表。</div>
+    <div class="ev-src">文件：D:\复盘2\dailyReport\reports\analysis\AI智能日报评估复盘_20261228_目标1228.html</div>
+  </div>
+
+  <div class="ai-footer" id="sec-sources" data-toc="📎 口径、来源与声明">
+    <b>数据来源与时点</b>
+    <ul><li>AI 智能解读日报（目标 1228）：server/reports/data_ai_1228s.py（生成 2026-12-27 23:20，数据基准 12-25 收盘 + 12-26/27 周末资讯）；发布页 reports/smart/20261228_pm.html</li><li>12-28 收盘：cache.db kline_cache（腾讯 qt.gtimg 快照 19:06 写入 5,221 行、qfq；指数 idx_399006 / idx_000001 / idx_000688 / idx_000300 等）</li><li>情绪 / 涨停 / 连板 / 炸板：pack_1228.json（2026-12-28 19:09：情绪 27 / 涨停 53 / 跌停 59 / 炸板 16 / 晋级 2/9=22.2% / 最高 3 板 / 竞价溢价 0.91% / 赚钱效应 +1.78%）</li><li>板块资金：cache.db sector_flow_ths_daily date=2026-12-28（as_of 19:08:42，同花顺总口径，476 行；行业 90 / 概念 386）</li><li>AIZ 引擎：engine/aiz_pick.py --date 1228 复算（1228→1229 仍持币，0 严格 + 5 观察）；aiz_pool_1225.json（signal 1225 → target 1228）</li><li>持仓 / 账户：journal.json b1225-basket（2026-12-25 22:03，closed）、portfolios.json；12-28 交割单未入账</li><li>AI 专家逻辑门禁：reports/template/check_ai_daily_logic.py reports/data_ai_1228s.py → PASS（0 FAIL / 1 WARN：L5 etf_daily 最新 12-24 落后信号日 12-25）</li><li>历史基准率：cache.db kline_cache 2024-01-02~2026-12-28 全市场日线（剔除指数）→ 涨跌家数与次日创业板收益统计（n=723 信号日）</li></ul>
+    <div style="margin-top:7px"><b>数据缺口 / 口径限制</b></div>
+    <ul><li>12-28 用户交割单未入账（journal.json 最新仍为 12-25 22:03）：无法核对是否执行 6 只清仓、实际成交价、账户收益与交易差；本页执行部分为静态测算。</li><li>无 12-28 盘中分时数据：无法核验「开盘 30 分钟收不回 2,155.01 / 站上 2,224.06」等分时触发细节；开 / 高 / 低 / 收来自日线快照。</li><li>etf_daily 159915 最新仍为 12-24（L5 WARN）：「ETF 2.255 vs MA10 2.332」是 12-25 报告沿用 12-24 的旧值；H 变体只用涨跌家数，不影响生效闸门，但 ETF 最新价未取。</li><li>东财 em_flow 接口 12-28 失败（ConnectionError）→ pack_1228 的 em_flow 回退 12-27 15:47 缓存（stale）；本页板块资金统一使用同花顺口径 sector_flow_ths_daily 1228，两口径不可混用。</li><li>涨停 / 跌停数据源差异：fuyao 池为 53 / 59 / 16（日报与 pack 口径），东财 akshare 为 44 / 46 / 16；本页与日报保持 fuyao 口径一致。</li><li>量比按 kline_cache volume / rolling(5)（含当日）复算，与盘中量比口径可能略有差异；AIZ 观察位「未转严格」以 12-28 收盘价与库内前 20 日高为准（前 20 日高随交易日滚动：如生物股份 12-25 口径 14.51 → 12-28 口径 15.15）。</li><li>静态测算未计费用、滑点与实际成交价；「触发位估算」为假设，不代表实际收益。</li></ul>
+    <div style="margin-top:7px"><b>声明</b>：仅供研究参考，不构成投资建议。本页为盘后评估，不改写 AI 智能日报原预测结论；AIZ 历史回测不代表未来收益；历史基准率统计仅为样本描述，不代表未来；静态测算非实际成交收益。</div>
+    <div style="margin-top:5px;font-size:10.5px;color:var(--sub)">本页为一次性专题《AI 智能日报评估复盘（目标 1228）》；发布日期 2026-12-28。</div>
+  </div>
+</div>
+<script>
+(function(){
+  var panel = document.getElementById('tocPanel'), mask = document.getElementById('tocMask');
+  var list = panel ? panel.querySelector('.toc-list') : null;
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+  var items = els.map(function(el){
+    return { id: el.id, text: el.getAttribute('data-toc'), level: el.getAttribute('data-toc-level') || '1' };
+  }).filter(function(it){ return it.id; });
+  if (list && items.length) {
+    list.innerHTML = items.map(function(it){
+      var cls = it.level === '2' ? ' class="toc-sub"' : '';
+      return '<li><a href="#' + it.id + '"' + cls + '><span class="toc-dot"></span>' + it.text + '</a></li>';
+    }).join('');
+  }
+  function openToc(){
+    if (panel) panel.classList.add('open');
+    if (mask) mask.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeToc(){
+    if (panel) panel.classList.remove('open');
+    if (mask) mask.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  var d = document.getElementById('fabDir'), t = document.getElementById('fabTop'), c = document.getElementById('tocClose');
+  if (d) d.addEventListener('click', openToc);
+  if (c) c.addEventListener('click', closeToc);
+  if (mask) mask.addEventListener('click', closeToc);
+  if (t) t.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+  if (panel) panel.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    closeToc();
+  });
+  document.addEventListener('keydown', function(e){ if (e && e.key === 'Escape') closeToc(); });
+})();
+</script>
+</body>
+</html>
