@@ -441,6 +441,12 @@ select{background:var(--card-solid);color:var(--tx);border:1px solid var(--line)
 
   <!-- 7 sector -->
   <h2 id="sec-sector" data-toc="🧩 板块与资金对立复盘">🧩 板块与资金对立复盘：赚在哪、亏在哪</h2>
+  <h3>复盘标签分类（V2 近一年 122 笔成交）</h3>
+  <div id="tbl-cats"></div>
+  <div class="small">标签按「D 日实际板块/资金/alpha + 最终盈亏」机械分类：盈利且板块涨+资金前20%+alpha>0=全对；盈利但板块跌=个股独立走强；亏损且板块跌=错·逆板块（其中资金后20%=错·板块弱+资金流出）；亏损但板块涨=错·板块对但个股弱。完整分类原文见页脚文件。</div>
+  <h3>卖法分布（钱在哪一步落袋 / 认错）</h3>
+  <div id="tbl-exits"></div>
+  <div class="small">近一年 122 笔：<b>55 笔靠「E 开盘浮盈先卖」落袋</b>（占 45%），24 笔靠 +5% 目标（12 笔盘中、12 笔跳空开盘），10 笔止损（9 笔盘中、1 笔 D 收盘确认后 E 开盘），33 笔收盘卖（兜底，含 6 盈 27 亏）。</div>
   <div class="small">下表按「D 日实际发生」分组（事后复盘口径）。<b>行业当天涨跌</b> = 个股所属行业当日等权涨幅；<b>资金代理分位</b> = 当日行业涨跌（70% 权重）+ 行业成交额相对 20 日均量（30% 权重）的横截面排名；<b>个股 alpha</b> = 个股当日涨跌 − 所属行业当日均涨跌。近一年与 3 年（2024–2026）都列出，避免只看一段。</div>
   <div id="tbl-cond"></div>
   <div class="bsp"><b>三条从复盘里长出来的结论</b>：<br>
@@ -657,6 +663,28 @@ select{background:var(--card-solid);color:var(--tx);border:1px solid var(--line)
     D.examples.winners.slice(0,3).forEach(function(x){ all.push(exRow(x)); });
     D.examples.losers.slice(0,3).forEach(function(x){ all.push(exRow(x)); });
     $('ex-all').innerHTML=all.join('');
+  })();
+
+  // ---------- cats & exits ----------
+  (function(){
+    var cats=D.review_stats.cats, order=['全对·板块强+资金顺+个股强','方向对·板块/资金一般','板块对·个股弱仍盈利','逆板块·个股独立走强','错·板块对但个股弱','错·逆板块','错·板块弱+资金流出'];
+    var keys=order.filter(function(k){return cats[k];}).concat(Object.keys(cats).filter(function(k){return order.indexOf(k)<0;}));
+    var rows=keys.map(function(k){ var v=cats[k]; return [k, v.n, v.win_pct+'%', (v.avg>0?'+':'')+v.avg+'%']; });
+    rows.push(['<b>合计</b>', D.review_stats.filled, (100*D.review_stats.wins/D.review_stats.filled).toFixed(1)+'%', '+'+D.variants.V2.last.avg+'%']);
+    $('tbl-cats').innerHTML=mkTable(['复盘标签','笔数','胜率','单笔均值'], rows);
+  })();
+  (function(){
+    var e=D.review_stats.exits;
+    var defs={
+      open_profit:['开盘浮盈先卖','E 日开盘 > 买入价（任何浮盈）→ 开盘卖；胜率开关，55 笔'],
+      target_open:['开盘跳空≥+5%卖','E 日开盘 ≥ 买入价×1.05 → 开盘卖'],
+      target_intraday:['盘中触及+5%卖','E 日最高 ≥ 买入价×1.05 → 目标价卖'],
+      close:['E 日收盘卖','不触目标/止损，收盘兜底（含 6 盈 27 亏）'],
+      stop_intraday:['盘中止损','E 日最低 ≤ 买入价×0.93 → 止损价卖'],
+      stop_dclose:['D 收盘破止损→E 开盘卖','D 日收盘 ≤ 买入价×0.93 → E 日开盘卖']
+    };
+    var rows=Object.keys(defs).map(function(k){ return [defs[k][0], e[k]||0, defs[k][1]]; });
+    $('tbl-exits').innerHTML=mkTable(['卖法','笔数','规则（白话）'], rows);
   })();
 
   // ---------- daily review ----------
